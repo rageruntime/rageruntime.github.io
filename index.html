@@ -6119,10 +6119,40 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
            LOAD APPS FROM FIRESTORE
         ====================================================== */
 
+                let staticCatalogCache = null;
+        async function fetchStaticCatalog() {
+            if (staticCatalogCache) return staticCatalogCache;
+            const res = await fetch(`data/catalog.json?v=${Date.now()}`, { cache: "no-store" });
+            if (!res.ok) throw new Error("catalog.json not found");
+            staticCatalogCache = await res.json();
+            return staticCatalogCache;
+        }
+
         async function loadApps() {
 
             const gamesGrid =
                 document.getElementById("gamesGrid");
+
+            try {
+                const catalog = await fetchStaticCatalog();
+                if (Array.isArray(catalog?.apps) && catalog.apps.length) {
+                    const apps = catalog.apps.map(data => ({
+                        ...data,
+                        contentType: data.contentType || inferContentType(data),
+                        source: "FistEngine",
+                        sourceLabel: "",
+                        external: false,
+                        downloadLabel: "Download"
+                    }));
+                    window.apkCityApps = apps;
+                    setupSearch(apps);
+                    setupCatalogNavigation();
+                    const count = document.getElementById("appCount");
+                    if (count) count.textContent = apps.length + "+";
+                    return;
+                }
+            } catch (_) {}
+
 
 
             if (!gamesGrid) {
@@ -6783,12 +6813,33 @@ card.dataset.size = String(app.size || "");
         }
 
 
-        /* =====================================================
-           APP DETAILS VIEW
+                /* =====================================================
+           STATIC PAGE ROUTER & DETAILS VIEW
         ====================================================== */
 
+        function getStaticProductUrl(item) {
+            if (item && item.staticUrl) return item.staticUrl;
+            const isWatch = Boolean(item?.isWatchEntertainment || item?.collectionType === "watch_entertainment");
+            const isEnt = isWatch || Boolean(item?.isEntertainment || item?.collectionType === "entertainment");
+            const folder = isWatch ? "watch" : (isEnt ? "download" : "products");
+            const rawTitle = String(item?.name || item?.title || "untitled");
+            const slug = rawTitle
+                .toLowerCase()
+                .normalize("NFKD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "")
+                .slice(0, 75) || `item-${String(item?.id || "page").toLowerCase()}`;
+            return `${folder}/${slug}.html`;
+        }
+
         function openAppDetails(app) {
+            if (app && !app.external) {
+                window.location.href = getStaticProductUrl(app);
+                return;
+            }
             activeDetailsProduct = app;
+
             const detailsWishlistButtons = document.querySelectorAll(".details-wishlist-toggle");
             detailsWishlistButtons.forEach(button => { button.dataset.wishlistKey = wishlistKey(app); });
             updateWishlistUI();
@@ -10577,8 +10628,33 @@ renderTopHeroBanner();
             return [...list].sort((a, b) => (b.sortOrder - a.sortOrder) || (Number(b.featured) - Number(a.featured)) || (Number(b.recommended) - Number(a.recommended)) || String(a.title).localeCompare(String(b.title)));
         }
 
-        function startEntertainmentListener() {
+                function startEntertainmentListener() {
+            fetchStaticCatalog().then(catalog => {
+                if (!catalog) return;
+                if (Array.isArray(catalog.entertainment)) {
+                    entertainmentLoadError = null;
+                    downloadEntertainmentItems = sortEntertainmentList(
+                        catalog.entertainment.map(d => ({ ...d, isWatchEntertainment: false }))
+                    );
+                    if (entertainmentSectionType === "download") {
+                        entertainmentItems = downloadEntertainmentItems;
+                        renderEntertainmentCatalog();
+                    }
+                }
+                if (Array.isArray(catalog.watch_entertainment)) {
+                    watchEntertainmentItems = sortEntertainmentList(
+                        catalog.watch_entertainment.map(d => ({ ...d, isWatchEntertainment: true }))
+                    );
+                    if (entertainmentSectionType === "watch") {
+                        entertainmentItems = watchEntertainmentItems;
+                        renderEntertainmentCatalog();
+                    }
+                }
+                refreshDualMarquees();
+            }).catch(() => {});
+
             if (typeof onSnapshot !== "function") return;
+
             if (unsubscribeEntertainment) unsubscribeEntertainment();
             if (unsubscribeWatchEntertainment) unsubscribeWatchEntertainment();
 
