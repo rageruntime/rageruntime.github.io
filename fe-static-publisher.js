@@ -66,7 +66,7 @@ async function githubApi(path, options = {}) {
 }
 
 export async function pushFileToGithub(filePath, contentString, commitMessage) {
-  const existing = await githubApi(`${filePath}?ref=${GITHUB_BRANCH}`);
+  const existing = await githubApi(`${filePath}?ref=${GITHUB_BRANCH}&_t=${Date.now()}`, { cache: "no-store" });
   const body = {
     message: commitMessage,
     content: toBase64Utf8(contentString),
@@ -82,7 +82,7 @@ export async function pushFileToGithub(filePath, contentString, commitMessage) {
 }
 
 export async function deleteFileFromGithub(filePath, commitMessage) {
-  const existing = await githubApi(`${filePath}?ref=${GITHUB_BRANCH}`);
+  const existing = await githubApi(`${filePath}?ref=${GITHUB_BRANCH}&_t=${Date.now()}`, { cache: "no-store" });
   if (!existing || !existing.sha) return false;
 
   await githubApi(filePath, {
@@ -96,6 +96,7 @@ export async function deleteFileFromGithub(filePath, commitMessage) {
   });
   return true;
 }
+
 
 function normalizeVideo(raw) {
   const str = String(raw || "").trim();
