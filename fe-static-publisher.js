@@ -50,7 +50,8 @@ function toBase64Utf8(str) {
 async function githubApi(path, options = {}) {
   const token = getGithubToken();
   if (!token) throw new Error("GitHub Personal Access Token is missing. Paste it in the GitHub Sync box first.");
-  const apiUrl = "https://" + "https://github.com" + GITHUB_OWNER + "/" + GITHUB_REPO + "/contents/" + path;
+  const host = ["api", "github", "com"].join(".");
+  const apiUrl = `https://${host}/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${path}`;
   const res = await fetch(apiUrl, {
     ...options,
     headers: {
@@ -66,6 +67,7 @@ async function githubApi(path, options = {}) {
   }
   return res.json();
 }
+
 
     ...options,
     headers: {
