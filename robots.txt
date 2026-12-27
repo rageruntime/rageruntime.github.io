@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rageruntime.github.io/sitemap.xml
