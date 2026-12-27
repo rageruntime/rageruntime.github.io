@@ -23,12 +23,13 @@ export function slugify(text, fallbackId = "") {
 }
 
 export function getProductFilePath(item, collectionType = "apps") {
-  const prefix = collectionType === "watch_entertainment" ? "watch-" :
-                 collectionType === "entertainment" ? "ent-" : "";
+  const folder = collectionType === "watch_entertainment" ? "watch" :
+                 collectionType === "entertainment" ? "download" : "products";
   const title = item.name || item.title || "untitled";
   const slug = slugify(title, item.id);
-  return `products/${prefix}${slug}.html`;
+  return `${folder}/${slug}.html`;
 }
+
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, ch => ({
