@@ -1491,12 +1491,14 @@ Manage all applications published on AppExio.
     </strong>
     <input id="ghPatInput" type="password" placeholder="Paste your GitHub Fine-Grained Token (Contents: Read & Write)" style="height:38px;">
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
     <button type="button" class="btn btn-secondary" id="ghSaveTokenBtn" style="height:38px;">Save Token</button>
-    <button type="button" class="btn btn-primary" id="ghBulkExportBtn" style="height:38px;">
-      <i class="fa-solid fa-cloud-arrow-up"></i> Export All Cards to HTML
-    </button>
+    <button type="button" class="btn btn-primary" id="ghExportAppsBtn" style="height:38px;">Export Apps</button>
+    <button type="button" class="btn btn-primary" id="ghExportDownloadBtn" style="height:38px;">Export Download Ent</button>
+    <button type="button" class="btn btn-primary" id="ghExportWatchBtn" style="height:38px;">Export Watch Ent</button>
+    <button type="button" class="btn btn-secondary" id="ghUpdateCatalogBtn" style="height:38px;">Sync catalog.json &amp; Sitemap</button>
   </div>
+
 </section>
 
 
@@ -2210,13 +2212,14 @@ AppExio Verified
     id="saveAppBtn"
 >
 
-<i class="fa-solid fa-plus"></i>
+<i class="fa-solid fa-cloud-arrow-up"></i>
 
 <span id="saveAppText">
-ADD APP
+ADD &amp; PUBLISH APP
 </span>
 
 </button>
+
 
 
 <button
@@ -3051,18 +3054,19 @@ function showAddForm() {
         .textContent =
             "Basic Information";
 
-    saveAppText.textContent =
-        "ADD APP";
+        saveAppText.textContent =
+        "ADD & PUBLISH APP";
 
     saveAppBtn.innerHTML = `
 
-        <i class="fa-solid fa-plus"></i>
+        <i class="fa-solid fa-cloud-arrow-up"></i>
 
         <span id="saveAppText">
-            ADD APP
+            ADD &amp; PUBLISH APP
         </span>
 
     `;
+
 
 }
 
@@ -3151,15 +3155,16 @@ function editApp(id) {
             "Edit Application";
 
 
-    saveAppBtn.innerHTML = `
+        saveAppBtn.innerHTML = `
 
-        <i class="fa-solid fa-floppy-disk"></i>
+        <i class="fa-solid fa-cloud-arrow-up"></i>
 
         <span>
-            UPDATE APP
+            UPDATE &amp; PUBLISH APP
         </span>
 
     `;
+
 
 
     setValue(
@@ -3385,16 +3390,21 @@ async function saveApp() {
             );
 
 
-                        showToast(
-                "✓ App added successfully!"
+                                    showToast(
+                "✓ App saved! Publishing HTML to GitHub..."
             );
 
         }
 
         await syncItemToGithub(data, "apps");
-        await rebuildCatalogJson(allApps, allEntertainment, allWatchEntertainment);
+        const updatedAppsList = editingAppId
+            ? allApps.map(a => a.id === editingAppId ? { ...a, ...data } : a)
+            : [{ id: String(Date.now()), ...data }, ...allApps];
+        await rebuildCatalogJson(updatedAppsList, allEntertainment, allWatchEntertainment);
+        showToast("✓ App published live to GitHub & Sitemap!");
 
         clearForm(false);
+
 
 
         showApplications();
@@ -3412,22 +3422,23 @@ async function saveApp() {
             error.message
         );
 
-    } finally {
+        } finally {
 
         saveAppBtn.disabled =
             false;
 
         saveAppBtn.innerHTML = editingAppId
             ? `
-                <i class="fa-solid fa-floppy-disk"></i>
-                <span>UPDATE APP</span>
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>UPDATE &amp; PUBLISH APP</span>
               `
             : `
-                <i class="fa-solid fa-plus"></i>
-                <span>ADD APP</span>
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <span>ADD &amp; PUBLISH APP</span>
               `;
 
     }
+
 
 }
 
@@ -4457,9 +4468,20 @@ async function feEntAdminSave(event) {
             await addDoc(collection(db, activeEntCollection), { ...data, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
             showToast("✓ Title published successfully.");
         }
-        await syncItemToGithub(data, activeEntCollection);
-        await rebuildCatalogJson(allApps, allEntertainment, allWatchEntertainment);
+                await syncItemToGithub(data, activeEntCollection);
+        const isWatchCol = activeEntCollection === "watch_entertainment";
+        const baseEnt = isWatchCol ? allWatchEntertainment : allEntertainment;
+        const updatedEntList = editingEntertainmentId
+            ? baseEnt.map(e => e.id === editingEntertainmentId ? { ...e, ...data } : e)
+            : [{ id: String(Date.now()), ...data }, ...baseEnt];
+        await rebuildCatalogJson(
+            allApps,
+            isWatchCol ? allEntertainment : updatedEntList,
+            isWatchCol ? updatedEntList : allWatchEntertainment
+        );
+        showToast("✓ Title published live to GitHub & Sitemap!");
         editingEntertainmentId = null;
+
 
         feEntAdminClearForm();
         feEntAdminShow("list", activeEntCollection);
@@ -4734,36 +4756,52 @@ document.getElementById("ghSaveTokenBtn")?.addEventListener("click", () => {
     showToast("✓ GitHub token saved in this browser.");
 });
 
-document.getElementById("ghBulkExportBtn")?.addEventListener("click", async () => {
+async function runCategoryExport(btnId, defaultLabel, items, colType) {
     if (!getGithubToken()) { showToast("Paste and save your GitHub token first."); return; }
-    const btn = document.getElementById("ghBulkExportBtn");
+    const btn = document.getElementById(btnId);
     btn.disabled = true;
     try {
         let count = 0;
-        for (const item of allApps) {
-            btn.textContent = `Exporting Apps (${++count}/${allApps.length})...`;
-            await syncItemToGithub(item, "apps");
+        for (const item of items) {
+            btn.textContent = `Exporting (${++count}/${items.length})...`;
+            await syncItemToGithub(item, colType);
         }
-        count = 0;
-        for (const item of allEntertainment) {
-            btn.textContent = `Exporting Download Ent (${++count}/${allEntertainment.length})...`;
-            await syncItemToGithub(item, "entertainment");
-        }
-        count = 0;
-        for (const item of allWatchEntertainment) {
-            btn.textContent = `Exporting Watch Ent (${++count}/${allWatchEntertainment.length})...`;
-            await syncItemToGithub(item, "watch_entertainment");
-        }
-        btn.textContent = "Updating catalog.json...";
+        btn.textContent = "Updating catalog & sitemap...";
         await rebuildCatalogJson(allApps, allEntertainment, allWatchEntertainment);
-        showToast("✓ All existing cards exported to GitHub /products/!");
+        showToast(`✓ Exported ${items.length} ${defaultLabel} pages & updated sitemap.xml!`);
     } catch (err) {
         showToast("GitHub Sync Error: " + err.message);
     } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Export All Cards to HTML';
+        btn.textContent = defaultLabel;
+    }
+}
+
+document.getElementById("ghExportAppsBtn")?.addEventListener("click", () =>
+    runCategoryExport("ghExportAppsBtn", "Export Apps", allApps, "apps")
+);
+document.getElementById("ghExportDownloadBtn")?.addEventListener("click", () =>
+    runCategoryExport("ghExportDownloadBtn", "Export Download Ent", allEntertainment, "entertainment")
+);
+document.getElementById("ghExportWatchBtn")?.addEventListener("click", () =>
+    runCategoryExport("ghExportWatchBtn", "Export Watch Ent", allWatchEntertainment, "watch_entertainment")
+);
+document.getElementById("ghUpdateCatalogBtn")?.addEventListener("click", async () => {
+    if (!getGithubToken()) { showToast("Paste and save your GitHub token first."); return; }
+    const btn = document.getElementById("ghUpdateCatalogBtn");
+    btn.disabled = true;
+    btn.textContent = "Syncing...";
+    try {
+        await rebuildCatalogJson(allApps, allEntertainment, allWatchEntertainment);
+        showToast("✓ data/catalog.json & sitemap.xml updated!");
+    } catch (err) {
+        showToast("GitHub Sync Error: " + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = "Sync catalog.json & Sitemap";
     }
 });
+
 
 </script>
 
