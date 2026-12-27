@@ -363,11 +363,43 @@ export async function rebuildCatalogJson(apps = [], entertainment = [], watchEnt
     collectionType: col,
     staticUrl: getProductFilePath(item, col)
   });
+
+  const mappedApps = apps.map(i => formatEntry(i, "apps"));
+  const mappedEnt = entertainment.map(i => formatEntry(i, "entertainment"));
+  const mappedWatch = watchEntertainment.map(i => formatEntry(i, "watch_entertainment"));
+
   const payload = {
     updatedAt: new Date().toISOString(),
-    apps: apps.map(i => formatEntry(i, "apps")),
-    entertainment: entertainment.map(i => formatEntry(i, "entertainment")),
-    watch_entertainment: watchEntertainment.map(i => formatEntry(i, "watch_entertainment"))
+    apps: mappedApps,
+    entertainment: mappedEnt,
+    watch_entertainment: mappedWatch
   };
+
   await pushFileToGithub("data/catalog.json", JSON.stringify(payload, null, 2), "Update static catalog index");
+
+  // Build sitemap.xml with homepage + all static product/watch/download pages
+  const host = ["rageruntime", "github", "io"].join(".");
+  const baseUrl = `https://${host}`;
+  const today = new Date().toISOString().split("T")[0];
+
+  const staticPages = [
+    { loc: `${baseUrl}/`, priority: "1.0" },
+    { loc: `${baseUrl}/about-us.html`, priority: "0.6" },
+    { loc: `${baseUrl}/contact.html`, priority: "0.6" },
+    { loc: `${baseUrl}/rage-download.html`, priority: "0.8" }
+  ];
+
+  const allProductPages = [...mappedApps, ...mappedEnt, ...mappedWatch].map(entry => ({
+    loc: `${baseUrl}/${entry.staticUrl}`,
+    priority: "0.8"
+  }));
+
+  const urlsXml = [...staticPages, ...allProductPages]
+    .map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`)
+    .join("\n");
+
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://sitemaps.org">\n${urlsXml}\n</urlset>`;
+
+  await pushFileToGithub("sitemap.xml", sitemapXml, `Update sitemap.xml (${allProductPages.length} pages)`);
 }
+
