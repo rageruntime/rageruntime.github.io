@@ -1,68 +1,6 @@
 {
-  "updatedAt": "2026-12-27T23:55:13.205Z",
+  "updatedAt": "2026-12-27T23:56:24.066Z",
   "apps": [
-    {
-      "id": "1WWUV07IYc2frsxqqFh5",
-      "version": "latest",
-      "downloads": "Android",
-      "homepage": "",
-      "videos": [],
-      "size": "",
-      "verified": true,
-      "developer": "Joseph Sullivan",
-      "tags": [
-        "Adventure",
-        "Android",
-        "Singleplayer",
-        "Horror",
-        "3D",
-        "the-rake",
-        "granny",
-        "slendrina",
-        "dvloper"
-      ],
-      "name": "Slendrina: Asylum",
-      "rating": 4.5,
-      "createdAt": {
-        "type": "firestore/timestamp/1.0",
-        "seconds": 1798415394,
-        "nanoseconds": 965000000
-      },
-      "category": "Games",
-      "igdbId": "734834",
-      "description": "",
-      "topHeroBanner": false,
-      "android": "Android",
-      "contentType": "Games",
-      "detailsBackground": "https://media.rawg.io/media/screenshots/529/529567f6aad1ece98239d0cc80ccdf48.jpg",
-      "gameEngine": "",
-      "releaseDate": "Feb 7, 2022",
-      "franchise": "",
-      "gameModes": "Adventure",
-      "featured": false,
-      "screenshots": [
-        "https://media.rawg.io/media/screenshots/ba7/ba769477e682d3f84d0b41d1c6240e91.jpg",
-        "https://media.rawg.io/media/screenshots/529/529567f6aad1ece98239d0cc80ccdf48.jpg",
-        "https://media.rawg.io/media/screenshots/bde/bde13c73819abba6a1ede5f9dab3cdd1.jpg",
-        "https://media.rawg.io/media/screenshots/ff2/ff20a9964cbafdd31cf0c1c084c9aa37.jpg",
-        "https://media.rawg.io/media/screenshots/ebf/ebfe3fc4b97dd088ea3d6193b90610db.jpg",
-        "https://media.rawg.io/media/screenshots/b93/b93047ed60c02adf4563a921fab332ae.jpg"
-      ],
-      "publisher": "Joseph Sullivan",
-      "icon": "https://media.rawg.io/media/screenshots/ba7/ba769477e682d3f84d0b41d1c6240e91.jpg",
-      "updatedAt": {
-        "type": "firestore/timestamp/1.0",
-        "seconds": 1798415710,
-        "nanoseconds": 658000000
-      },
-      "ageRating": "",
-      "homepageSection": "popular",
-      "apk": "https://dl.strem.io/android/v1.13.0-androidTV/com.stremio.one-1.13.0-102348576-armeabi-v7a.apk",
-      "storyline": "WarningThis game is not made by me, It's was made by DVloper, It's just a reupload of the game because it's got deleted on Play Store\nDescriptionSlendrina is back in a new scary adventure!\nShe is more evil than usual. It almost seems as if she is protecting something. So be extra careful when you turn around. You must also be prepared to meet Slendrinas mother wandering in the corridors. If you see her, then run! You can hide in closets and behind some things, but do not let her see you!\nTry to find 8 pages of an old medical book in the abandoned asylum.\nYou also need to find keys to open certain doors\nand health potions that give you a little more health when you have been injured.\nIf you like Slendrina the Cellar and House of Slendrina, then you will love this horror game.CreditsCreator: DVloperWarningThis game is not made by me, It's was made by DVloper, It's just a reupload of the game because it's got deleted on Play Store\nDescriptionSlendrina is back in a new scary adventure!\nShe is more evil than usual. It almost seems as if she is protecting something. So be extra careful when you turn around. You must also be prepared to meet Slendrinas mother wandering in the corridors. If you see her, then run! You can hide in closets and behind some things, but do not let her see you!\nTry to find 8 pages of an old medical book in the abandoned asylum.\nYou also need to find keys to open certain doors\nand health potions that give you a little more health when you have been injured.\nIf you like Slendrina the Cellar and House of Slendrina, then you will love this horror game.CreditsCreator: DVloperWarningThis game is not made by me, It's was made by DVloper, It's just a reupload of the game because it's got deleted on Play Store\nDescriptionSlendrina is back in a new scary adventure!\nShe is more evil than usual. It almost seems as if she is protecting something. So be extra careful when you turn around. You must also be prepared to meet Slendrinas mother wandering in the corridors. If you see her, then run! You can hide in closets and behind some things, but do not let her see you!\nTry to find 8 pages of an old medical book in the abandoned asylum.\nYou also need to find keys to open certain doors\nand health potions that give you a little more health when you have been injured.\nIf you like Slendrina the Cellar and House of Slendrina, then you will love this horror game.CreditsCreator: DVloper",
-      "whatsNew": "WarningThis game is not made by me, It's was made by DVloper, It's just a reupload of the game because it's got deleted on Play Store\nDescriptionSlendrina is back in a new scary adventure!\nShe is more evil than usual. It almost seems as if she is protecting something. So be extra careful when you turn around. You must also be prepared to meet Slendrinas mother wandering in the corridors. If you see her, then run! You can hide in closets and behind some things, but do not let her see you!\nTry to find 8 pages of an old medical book in the abandoned asylum.\nYou also need to find keys to open certain doors\nand health potions that give you a little more health when you have been injured.\nIf you like Slendrina the Cellar and House of Slendrina, then you will love this horror game.CreditsCreator: DVloper\n\nWarningThis game is not made by me, It's was made by DVloper, It's just a reupload of the game because it's got deleted on Play Store\nDescriptionSlendrina is back in a new scary adventure!\nShe is more evil than usual. It almost seems as if she is protecting something. So be extra careful when you turn around. You must also be prepared to meet Slendrinas mother wandering in the corridors. If you see her, then run! You can hide in closets and behind some things, but do not let her see you!\nTry to find 8 pages of an old medical book in the abandoned asylum.\nYou also need to find keys to open certain doors\nand health potions that give you a little more health when you have been injured.\nIf you like Slendrina the Cellar and House of Slendrina, then you will love this horror game.CreditsCreator: DVloper",
-      "collectionType": "apps",
-      "staticUrl": "products/slendrina-asylum.html"
-    },
     {
       "id": "WjFBbCYFIKlxPoBwQXFs",
       "icon": "https://i.pinimg.com/736x/4d/bf/df/4dbfdfda92f40a47a9513fa61a41f073.jpg",
