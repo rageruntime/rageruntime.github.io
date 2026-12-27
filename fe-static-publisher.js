@@ -1,7 +1,3 @@
-// ============================================================================
-// fe-static-publisher.js — PART 1 OF 2
-// RAGE Static HTML Generator & GitHub Repo Sync Engine
-// ============================================================================
 
 const GITHUB_OWNER = "rageruntime";
 const GITHUB_REPO = "rageruntime.github.io";
@@ -100,109 +96,92 @@ export async function deleteFileFromGithub(filePath, commitMessage) {
   return true;
 }
 
-function buildVideoEmbedHtml(videos, fallbackImg, title) {
-  const list = (Array.isArray(videos) ? videos : []).filter(Boolean);
-  if (!list.length) {
-    return fallbackImg
-      ? `<img src="${escapeHtml(fallbackImg)}" alt="${escapeHtml(title)}" style="width:100%;height:100%;object-fit:contain;">`
-      : `<div style="display:grid;place-items:center;height:100%;color:#8fa8bb;">No preview media available</div>`;
-  }
-  const first = String(list[0]).trim();
-    const ytHost = ["www", "youtube-nocookie", "com"].join(".");
-  const ytMatch = first.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
-  if (ytMatch) {
-    return `<iframe src="https://${ytHost}/embed/${ytMatch[1]}?rel=0" title="${escapeHtml(title)} Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
-  }
+function normalizeVideo(raw) {
+  const str = String(raw || "").trim();
+  if (!str) return null;
+  const ytHost = ["www", "youtube-nocookie", "com"].join(".");
+  const ytMatch = str.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
+  if (ytMatch) return { kind: "embed", src: `https://${ytHost}/embed/${ytMatch[1]}?rel=0` };
   const vimeoHost = ["player", "vimeo", "com"].join(".");
-  const vimeoMatch = first.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (vimeoMatch) {
-    return `<iframe src="https://${vimeoHost}/video/${vimeoMatch[1]}" title="${escapeHtml(title)} Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
-  }
-
-  return `<video src="${escapeHtml(first)}" poster="${escapeHtml(fallbackImg || "")}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#03060c;"></video>`;
+  const vimeoMatch = str.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeoMatch) return { kind: "embed", src: `https://${vimeoHost}/video/${vimeoMatch[1]}` };
+  return { kind: "direct", src: str };
 }
-// ============================================================================
-// fe-static-publisher.js — PART 2A
-// Data Preparation & Static HTML Head / Styles
-// ============================================================================
-
 export function generateProductHtml(item, collectionType = "apps") {
-  const isEntertainment = collectionType === "entertainment" || collectionType === "watch_entertainment";
+  const isEnt = collectionType === "entertainment" || collectionType === "watch_entertainment";
   const isWatch = collectionType === "watch_entertainment";
   const title = item.name || item.title || "Untitled";
   const slugPath = getProductFilePath(item, collectionType);
-    const siteHost = ["rageruntime", "github", "io"].join(".");
+  const siteHost = ["rageruntime", "github", "io"].join(".");
   const canonicalUrl = `https://${siteHost}/${slugPath}`;
-
   const cover = item.icon || item.coverUrl || item.backgroundUrl || "../logo.png";
   const bg = item.detailsBackground || item.backgroundUrl || (item.screenshots && item.screenshots[0]) || cover;
-  const desc = item.description || "Download and explore full details on RAGE.";
+  const desc = item.description || "Explore full details, previews, and download options on RAGE.";
   const tags = Array.isArray(item.tags) ? item.tags : [];
   const shots = Array.isArray(item.screenshots) ? item.screenshots.filter(Boolean) : [];
-  const videos = [item.trailerUrl, ...(Array.isArray(item.videos) ? item.videos : [])].filter(Boolean);
+  const rawVideos = [item.trailerUrl, ...(Array.isArray(item.videos) ? item.videos : [])].filter(Boolean);
+  const mediaList = rawVideos.map(normalizeVideo).filter(Boolean);
   const primaryUrl = item.apk || item.downloadUrl || "#";
   const mirrors = Array.isArray(item.downloadLinks) ? item.downloadLinks.filter(Boolean) : [];
 
-  const actionButtonHtml = isWatch
-    ? `<button type="button" class="btn-primary" onclick="openWatchPrompt('${escapeHtml(primaryUrl)}', '${escapeHtml(title)}')"><i class="fa-solid fa-play"></i> Play in RAGE</button>`
+  const actionBtnHtml = isWatch
+    ? `<button type="button" class="details-download" onclick="openWatchPrompt('${escapeHtml(primaryUrl)}', '${escapeHtml(title)}')"><i class="fa-solid fa-play"></i> Play</button>`
     : (primaryUrl && primaryUrl !== "#"
-        ? `<a class="btn-primary" href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>`
+        ? `<a class="details-download" href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>`
         : "");
 
-  const mirrorsHtml = mirrors.map((m, idx) => {
-    const label = (typeof m === "object" ? m.label : "") || (isWatch ? `Play Server ${idx + 1}` : `Mirror ${idx + 1}`);
+  const mirrorsHtml = mirrors.map((m, i) => {
+    const label = (typeof m === "object" ? m.label : "") || (isWatch ? `Play Server ${i + 1}` : `Mirror ${i + 1}`);
     const url = typeof m === "object" ? m.url : m;
     if (!url) return "";
     return isWatch
-      ? `<button type="button" class="btn-mirror" onclick="openWatchPrompt('${escapeHtml(url)}', '${escapeHtml(title)}')"><i class="fa-solid fa-play"></i> ${escapeHtml(label)}</button>`
-      : `<a class="btn-mirror" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> ${escapeHtml(label)}</a>`;
+      ? `<button type="button" class="details-download-mirror" onclick="openWatchPrompt('${escapeHtml(url)}', '${escapeHtml(title)}')"><i class="fa-solid fa-play"></i> ${escapeHtml(label)}</button>`
+      : `<a class="details-download-mirror" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> ${escapeHtml(label)}</a>`;
   }).join("");
 
-  const screenshotsHtml = shots.length ? `
-    <section class="panel-box">
-      <div class="sec-head"><span>GALLERY</span><h2>Screenshots &amp; Artwork</h2></div>
-      <div class="shots-grid">${shots.map(s => `<img src="${escapeHtml(s)}" alt="${escapeHtml(title)} screenshot" loading="lazy" onerror="this.remove()">`).join("")}</div>
-    </section>` : "";
+  const downloadsBoxHtml = `
+    <div id="feDownloadsContainer">
+      <div class="ae-product-hero-action">
+        ${actionBtnHtml}
+        ${mirrorsHtml ? `<div class="details-download-mirrors">${mirrorsHtml}</div>` : ""}
+        ${item.homepage ? `<a class="details-official-link" href="${escapeHtml(item.homepage)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Official Website</a>` : ""}
+        <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
+      </div>
+    </div>`;
 
-  const tagsHtml = tags.length ? `
-    <div class="tags-row">${tags.map(t => `<span>${escapeHtml(t)}</span>`).join("")}</div>` : "";
+  const firstMedia = mediaList[0];
+  const videoStageHtml = firstMedia
+    ? (firstMedia.kind === "embed"
+        ? `<iframe id="stageFrame" src="${escapeHtml(firstMedia.src)}" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
+        : `<video id="stageVideo" src="${escapeHtml(firstMedia.src)}" poster="${escapeHtml(bg)}" controls playsinline preload="metadata"></video>`)
+    : `<img id="stageImg" src="${escapeHtml(shots[0] || bg)}" alt="${escapeHtml(title)}" style="width:100%;height:100%;object-fit:contain;">`;
 
-  const infoRows = isEntertainment ? [
-    ["Category", item.category],
-    ["Released", item.year],
-    ["Quality", item.quality],
-    ["Language", item.language],
-    ["Runtime", item.runtime],
-    ["Country", item.country],
-    ["Status", item.status],
-    ["Cast", item.cast]
-  ] : [
-    ["Developer", item.developer],
-    ["Publisher", item.publisher],
-    ["Version", item.version],
-    ["Size", item.size],
-    ["Platform", item.android || item.contentType],
-    ["Released", item.releaseDate],
-    ["Age Rating", item.ageRating],
-    ["Compatible", item.downloads]
-  ];
+  const playlistHtml = mediaList.length > 1
+    ? `<div class="ae-video-playlist">${mediaList.map((m, idx) => `<button type="button" class="ae-video-chip${idx === 0 ? " active" : ""}" onclick="switchMedia('${m.kind}', '${escapeHtml(m.src)}', this)"><i class="fa-solid fa-play"></i> Preview ${idx + 1}</button>`).join("")}</div>`
+    : "";
 
-  const metaChipsHtml = infoRows
-    .filter(([, val]) => Boolean(String(val || "").trim()))
-    .map(([k, v]) => `<div class="meta-chip"><span>${escapeHtml(k)}</span><strong>${escapeHtml(String(v))}</strong></div>`)
-    .join("");
+  const shotsRailHtml = shots.length
+    ? `<div class="ae-screenshot-rail">${shots.map((s, idx) => `<button type="button" class="ae-screenshot-thumb" onclick="switchMedia('img', '${escapeHtml(s)}', this)"><img src="${escapeHtml(s)}" alt="Thumb ${idx + 1}" loading="lazy"></button>`).join("")}</div>`
+    : "";
 
-  const specsOrNotes = isEntertainment ? item.whatsNew : (item.whatsNew || item.storyline);
-  const specsHtml = specsOrNotes ? `
-    <section class="panel-box">
-      <div class="sec-head"><span>${isEntertainment ? "NOTES" : "SYSTEM REQUIREMENTS & DETAILS"}</span><h2>${isEntertainment ? "Additional Information" : "Requirements & What's New"}</h2></div>
-      <p class="pre-text">${escapeHtml(specsOrNotes)}</p>
-    </section>` : "";
-// ============================================================================
-// fe-static-publisher.js — PART 2B
-// HTML Document Head & Responsive Product Page CSS
-// ============================================================================
+  const appMetaChips = [
+    ["Developer", item.developer], ["Publisher", item.publisher], ["Version", item.version],
+    ["Size", item.size], ["Platform", item.android || item.contentType], ["Released", item.releaseDate],
+    ["Age Rating", item.ageRating], ["Compatible", item.downloads]
+  ].filter(([, v]) => Boolean(String(v || "").trim()))
+   .map(([k, v]) => `<div class="fe-ag-meta-chip"><span>${escapeHtml(k)}</span><strong>${escapeHtml(String(v))}</strong></div>`).join("");
 
+  const entInfoItems = [
+    ["Full Name", title], ["Category", item.category], ["Released", item.year],
+    ["Quality", item.quality], ["Language", item.language], ["Runtime", item.runtime],
+    ["Country", item.country], ["Status", item.status], ["Cast", item.cast]
+  ].filter(([, v]) => Boolean(String(v || "").trim()))
+   .map(([k, v]) => `<li><strong>${escapeHtml(k)}:</strong> ${escapeHtml(String(v))}</li>`).join("");
+
+  const specsContent = isEnt ? item.whatsNew : (item.whatsNew || item.storyline);
+  const fontsHost = ["fonts", "googleapis", "com"].join(".");
+  const gstaticHost = ["fonts", "gstatic", "com"].join(".");
+  const cdnHost = ["cdnjs", "cloudflare", "com"].join(".");
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -218,109 +197,152 @@ export function generateProductHtml(item, collectionType = "apps") {
 <meta property="og:description" content="${escapeHtml(desc.slice(0, 160))}">
 <meta property="og:url" content="${canonicalUrl}">
 <meta property="og:image" content="${escapeHtml(cover)}">
-<link rel="preconnect" href="https://${["fonts", "googleapis", "com"].join(".")}">
-<link rel="preconnect" href="https://${["fonts", "gstatic", "com"].join(".")}" crossorigin>
-<link href="https://${["fonts", "googleapis", "com"].join(".")}/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://${["cdnjs", "cloudflare", "com"].join(".")}/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080b13;color:#eaf1ff;font-family:Inter,system-ui,sans-serif;line-height:1.5;min-height:100vh}
-a{color:inherit;text-decoration:none}
-.bg-layer{position:fixed;inset:0 0 auto;height:680px;z-index:0;pointer-events:none;overflow:hidden}
-.bg-layer img{width:100%;height:100%;object-fit:cover;opacity:.38;filter:blur(2px) saturate(1.1);transform:scale(1.03)}
-.bg-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,19,.35),#080b13 95%)}
-.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 clamp(16px,4vw,48px);background:rgba(8,12,22,.88);border-bottom:1px solid rgba(211,226,255,.12);backdrop-filter:blur(20px)}
-.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:900;letter-spacing:.5px}
-.brand img{width:30px;height:30px;object-fit:contain}
-.back-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid rgba(211,226,255,.2);border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;font-weight:700}
-.back-btn:hover{border-color:#6ce7dc;background:rgba(108,231,220,.14)}
-.wrap{position:relative;z-index:1;width:min(100% - 32px,1180px);margin:26px auto 60px;display:grid;gap:20px}
-.hero-card{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding:28px;border:1px solid rgba(210,226,255,.16);border-radius:20px;background:rgba(14,20,34,.88);backdrop-filter:blur(22px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
-.poster-col{display:flex;flex-direction:column;gap:10px}
-.poster-col img{width:100%;aspect-ratio:${isEntertainment ? "2/3" : "3/4"};object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:#101726}
-.btn-primary{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;padding:0 16px;border:1.5px solid rgba(108,231,220,.65);border-radius:11px;background:linear-gradient(110deg,#6ce7dc,#a4e5bc);color:#07131b;font-size:13px;font-weight:900;text-transform:uppercase;cursor:pointer}
-.btn-primary:hover{filter:brightness(1.07)}
-.mirrors-list{display:flex;flex-wrap:wrap;gap:8px}
-.btn-mirror{flex:1 1 calc(50% - 4px);display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid rgba(108,231,220,.3);border-radius:9px;background:rgba(108,231,220,.08);color:#d6f8f4;font-size:11px;font-weight:700;cursor:pointer}
-.btn-mirror:hover{background:rgba(108,231,220,.18);color:#fff}
-.kicker{color:#6ce7dc;font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:6px}
-h1{margin:0 0 8px;font-size:clamp(26px,3.5vw,42px);font-weight:900;line-height:1.08;letter-spacing:-1px}
-.sub-dev{color:#9eb0c9;font-size:13px;margin-bottom:14px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.pill{padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:700}
-.pill.star{color:#ffd27e;border-color:rgba(255,185,68,.3);background:rgba(255,185,68,.12)}
-.desc{color:#c7d3e6;font-size:13px;line-height:1.8;white-space:pre-line;margin:0 0 18px}
-.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-bottom:16px}
-.meta-chip{padding:10px 12px;border-radius:10px;background:rgba(8,13,24,.65);border:1px solid rgba(210,226,255,.1)}
-.meta-chip span{display:block;color:#7f91af;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
-.meta-chip strong{font-size:12px;color:#f3f7ff}
-.tags-row{display:flex;flex-wrap:wrap;gap:6px}
-.tags-row span{padding:5px 9px;border-radius:7px;background:rgba(27,39,61,.8);border:1px solid rgba(168,192,236,.15);color:#b9cae8;font-size:11px}
-.panel-box{padding:22px;border:1px solid rgba(210,226,255,.13);border-radius:18px;background:rgba(14,20,34,.85)}
-.sec-head span{color:#6ce7dc;font-size:9px;font-weight:900;letter-spacing:1.6px}
-.sec-head h2{margin:4px 0 14px;font-size:18px;font-weight:800}
-.video-stage{position:relative;width:100%;aspect-ratio:16/9;background:#04070d;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
-.shots-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.shots-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.14)}
-.pre-text{margin:0;color:#c7d3e6;font-size:12px;line-height:1.8;white-space:pre-wrap}
-.footer{text-align:center;padding:24px;color:#7d8ba5;font-size:11px;border-top:1px solid rgba(211,226,255,.1)}
-@media(max-width:760px){.hero-card{grid-template-columns:1fr;padding:18px}.poster-col img{max-width:210px;margin:auto}}
-</style>
+<link rel="preconnect" href="https://${fontsHost}">
+<link rel="preconnect" href="https://${gstaticHost}" crossorigin>
+<link href="https://${fontsHost}/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://${cdnHost}/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="../product-page.css">
 </head>
-// ============================================================================
-// fe-static-publisher.js — PART 2C (FINAL)
-// HTML Body Template & GitHub Catalog Sync Exports
-// ============================================================================
-
 <body>
-<div class="bg-layer"><img src="${escapeHtml(bg)}" alt="" onerror="this.parentElement.remove()"><div class="bg-shade"></div></div>
-<header class="topbar">
-  <a class="brand" href="../index.html"><img src="../favicon.png" alt="RAGE"><span>RAGE</span></a>
-  <a class="back-btn" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Back to Store</a>
-</header>
-<main class="wrap">
-  <section class="hero-card">
-    <div class="poster-col">
-      <img src="${escapeHtml(cover)}" alt="${escapeHtml(title)}" onerror="this.src='../logo.png'">
-      ${actionButtonHtml}
-      ${mirrorsHtml ? `<div class="mirrors-list">${mirrorsHtml}</div>` : ""}
-      ${item.homepage ? `<a class="btn-mirror" href="${escapeHtml(item.homepage)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Official Website</a>` : ""}
+<div class="ae-product-page${isEnt ? " is-ent-layout" : ""}">
+  <div class="ae-product-background"><img src="${escapeHtml(bg)}" alt="" onerror="this.parentElement.style.display='none'"><div class="ae-product-background-shade"></div></div>
+  <header class="ae-product-topbar">
+    <a class="ae-product-brand" href="../index.html"><img src="../logo.png" alt="RAGE" onerror="this.src='../favicon.png'"><span>RAGE</span></a>
+    <a class="details-close" href="../index.html"><i class="fa-solid fa-arrow-left"></i><span>Back</span></a>
+  </header>
+  <main class="ae-product-main">
+    <div class="fe-mm-main-col">
+      <section class="ae-product-hero">
+        <div class="fe-ag-poster-col">
+          <img class="details-icon" src="${escapeHtml(cover)}" alt="${escapeHtml(title)}" onerror="this.src='../logo.png'">
+          <button type="button" class="fe-ag-trailer-jump" onclick="document.getElementById('feProductMediaSection').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-play"></i><span>Watch preview</span></button>
+          ${!isEnt ? downloadsBoxHtml : ""}
+        </div>
+        <div class="ae-product-hero-copy">
+          <div class="product-breadcrumb"><span>RAGE STORE</span><i class="fa-solid fa-chevron-right"></i><strong>${isEnt ? "ENTERTAINMENT" : "PRODUCT DETAILS"}</strong></div>
+          ${isEnt ? `
+          <div class="fe-mm-post-tags"><i class="fa-solid fa-tags"></i> ${escapeHtml([item.quality, item.year, item.language, item.category, ...tags].filter(Boolean).join(", "))}</div>
+          <h2 class="fe-mm-post-title">${isWatch ? "Watch" : "Download"} ${escapeHtml(title)}${item.year ? ` (${escapeHtml(item.year)})` : ""}</h2>
+          <div class="fe-mm-post-meta">
+            <span><i class="fa-regular fa-calendar"></i><strong>${escapeHtml(item.year || "2026")}</strong></span>
+            <span><i class="fa-solid fa-film"></i><strong>${escapeHtml(item.quality || "HD")}</strong></span>
+            <span><i class="fa-solid fa-language"></i><strong>${escapeHtml(item.language || "Original")}</strong></span>
+          </div>
+          <p class="fe-mm-intro-check"><i class="fa-solid fa-square-check"></i>${isWatch ? "Stream" : "Download"} <strong>${escapeHtml(title)}</strong> with full details, media previews, and available links below.</p>
+          <div class="fe-mm-site-note"><strong>RAGE Entertainment</strong> — Discover movies, anime, dramas, and series with their available details and previews.</div>
+          <div class="fe-mm-poster-card">
+            <img src="${escapeHtml(cover)}" alt="${escapeHtml(title)}" onerror="this.src='../logo.png'">
+            <div class="fe-mm-poster-info">
+              <h2>${escapeHtml(title)}</h2>
+              <div class="fe-mm-poster-sub">${escapeHtml([item.category, item.runtime, item.country].filter(Boolean).join(" | "))}</div>
+              ${item.rating ? `<div class="fe-mm-rating-row"><i class="fa-solid fa-star"></i><span>Rating: ${escapeHtml(String(item.rating))}</span></div>` : ""}
+              <p class="fe-mm-poster-bio">${escapeHtml(item.tagline || desc.slice(0, 220))}</p>
+              ${downloadsBoxHtml}
+            </div>
+          </div>
+          <h3 class="fe-mm-section-heading">Title Info</h3>
+          <ul class="fe-mm-info-list">${entInfoItems}</ul>` : `
+          <section class="ae-product-heading">
+            <div class="details-title">
+              <div class="ae-product-kicker">RAGE STORE LISTING</div>
+              <h1>${escapeHtml(title)}</h1>
+              <div class="details-developer">${escapeHtml(item.developer || "RAGE Publisher")}</div>
+              <div class="fe-ag-pills">
+                <span class="fe-ag-pill version">${item.version ? `V ${escapeHtml(item.version)}` : "LATEST"}</span>
+                <span class="fe-ag-pill">${escapeHtml(item.size || "Free")}</span>
+                <span class="fe-ag-pill">${escapeHtml(item.android || item.contentType || "PC / Android")}</span>
+                ${item.rating ? `<span class="fe-ag-pill rating"><i class="fa-solid fa-star"></i> ${escapeHtml(String(item.rating))}</span>` : ""}
+                <span class="details-badge">${escapeHtml(item.category || "Apps")}</span>
+              </div>
+            </div>
+          </section>`}
+          <section class="details-section" id="detailsDescriptionSection">
+            ${isEnt ? `<div class="ae-section-heading"><span>STORYLINE</span><h2>Storyline:</h2></div>` : ""}
+            <p id="detailsDescription">${escapeHtml(desc)}</p>
+          </section>
+          ${!isEnt ? `<div class="fe-ag-meta-grid">${appMetaChips}</div>` : ""}
+          ${tags.length ? `<div class="details-tags">${tags.map(t => `<span>${escapeHtml(t)}</span>`).join("")}</div>` : ""}
+        </div>
+      </section>
+      <section class="ae-product-showcase" id="feProductMediaSection">
+        <div class="ae-product-media-column">
+          <div class="ae-media-label"><span>MEDIA &amp; GAMEPLAY</span><span>PREVIEW</span></div>
+          <div class="ae-video-stage" id="detailsVideoStage">${videoStageHtml}</div>
+          ${playlistHtml}
+          ${shotsRailHtml}
+        </div>
+      </section>
+      ${shots.length ? `
+      <section class="details-section ae-screenshots-section">
+        <div class="ae-section-heading"><span>GALLERY</span><h2>Screenshots &amp; artwork</h2></div>
+        <div class="details-screenshots">${shots.map(s => `<img src="${escapeHtml(s)}" alt="${escapeHtml(title)} screenshot" loading="lazy" onerror="this.remove()">`).join("")}</div>
+      </section>` : ""}
     </div>
-    <div>
-      <div class="kicker">${isEntertainment ? "RAGE ENTERTAINMENT" : "RAGE STORE LISTING"}</div>
-      <h1>${escapeHtml(title)}</h1>
-      <div class="sub-dev">${escapeHtml(isEntertainment ? [item.year, item.language].filter(Boolean).join(" · ") : (item.developer || "RAGE Publisher"))}</div>
-      <div class="pills">
-        ${item.rating ? `<span class="pill star"><i class="fa-solid fa-star"></i> ${escapeHtml(String(item.rating))}</span>` : ""}
-        ${item.category ? `<span class="pill">${escapeHtml(String(item.category))}</span>` : ""}
-        ${item.version ? `<span class="pill">v${escapeHtml(String(item.version))}</span>` : ""}
-        ${item.size ? `<span class="pill">${escapeHtml(String(item.size))}</span>` : ""}
+    <aside class="fe-mm-sidebar">
+      ${specsContent ? `
+      <div class="fe-mm-widget ${isEnt ? "fe-mm-storyline-widget" : "fe-mm-specs-widget"}">
+        <h4 class="fe-mm-widget-title"><i class="fa-solid ${isEnt ? "fa-book-open" : "fa-microchip"}"></i> ${isEnt ? "Additional Notes" : "System Requirements"}</h4>
+        <p class="fe-mm-sidebar-text">${escapeHtml(specsContent)}</p>
+      </div>` : ""}
+      <div class="fe-mm-widget">
+        <h4 class="fe-mm-widget-title">About RAGE</h4>
+        <p class="fe-mm-about-copy">RAGE brings games, apps, PC software and entertainment together in one place. Explore titles, check available details and previews, and discover something new.</p>
+        <a class="fe-mm-text-link" href="../index.html"><i class="fa-solid fa-compass"></i> Explore the store <i class="fa-solid fa-arrow-right"></i></a>
       </div>
-      <p class="desc">${escapeHtml(desc)}</p>
-      <div class="meta-grid">${metaChipsHtml}</div>
-      ${tagsHtml}
+      <div class="fe-mm-widget">
+        <h4 class="fe-mm-widget-title">Follow RAGE</h4>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link">
+          <span class="fe-mm-social-icon"><i class="fa-brands fa-x-twitter"></i></span>
+          <span><strong>X / Twitter</strong><small>@rageruntime · News and updates</small></span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link fe-mm-social-instagram">
+          <span class="fe-mm-social-icon"><i class="fa-brands fa-instagram"></i></span>
+          <span><strong>Instagram</strong><small>Updates and store highlights</small></span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+      <div class="fe-mm-widget">
+        <h4 class="fe-mm-widget-title">Useful Pages</h4>
+        <nav class="fe-mm-page-links">
+          <a href="../index.html"><i class="fa-solid fa-store"></i><span>Store Home</span><i class="fa-solid fa-chevron-right"></i></a>
+          <a href="../privacy-policy.html"><i class="fa-solid fa-shield-halved"></i><span>Privacy Policy</span><i class="fa-solid fa-chevron-right"></i></a>
+          <a href="../terms.html"><i class="fa-solid fa-file-contract"></i><span>Terms of Service</span><i class="fa-solid fa-chevron-right"></i></a>
+          <a href="../contact.html"><i class="fa-regular fa-envelope"></i><span>Contact &amp; Support</span><i class="fa-solid fa-chevron-right"></i></a>
+        </nav>
+      </div>
+    </aside>
+  </main>
+  <footer class="ae-product-footer"><span>RAGE Store · Discover your next favourite.</span><span>Publisher details and download availability may change.</span></footer>
+</div>
+<div class="fe-got-backdrop" id="feGotModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="fe-got-modal">
+    <button type="button" class="fe-got-close" onclick="document.getElementById('feGotModal').classList.remove('open')"><i class="fa-solid fa-xmark"></i></button>
+    <h2 style="margin:0 0 10px;">Launch in RAGE?</h2>
+    <p style="margin:0;color:#a8b9ce;">Streaming <strong id="feGotName" style="color:#fff;">this title</strong> requires the RAGE PC App.</p>
+    <div class="fe-got-actions">
+      <a href="#" id="feGotYes" class="fe-got-choice yes"><strong>Yes, Open RAGE</strong><span style="font-size:11px;color:#8fa2b8;">Launch installed PC app</span></a>
+      <a href="../rage-download.html" class="fe-got-choice no"><strong>No, Download Client</strong><span style="font-size:11px;color:#8fa2b8;">Get RAGE for Windows PC</span></a>
     </div>
-  </section>
-  <section class="panel-box">
-    <div class="sec-head"><span>MEDIA &amp; PREVIEW</span><h2>Trailer &amp; Gameplay</h2></div>
-    <div class="video-stage">${buildVideoEmbedHtml(videos, bg, title)}</div>
-  </section>
-  ${specsHtml}
-  ${screenshotsHtml}
-</main>
-<footer class="footer">© 2026 RAGE · Runtime for Apps, Games &amp; Entertainment</footer>
+  </div>
+</div>
 <script>
-function openWatchPrompt(streamUrl, title) {
-  if (!streamUrl || streamUrl === "#") return;
-  const proto = "fistengine://watch?url=" + encodeURIComponent(streamUrl) + "&title=" + encodeURIComponent(title);
-  if (confirm("Launch \\"" + title + "\\" in the RAGE Desktop Client?\\n\\nClick OK if RAGE PC App is installed, or Cancel to download the client.")) {
-    window.location.href = proto;
-  } else {
-    window.location.href = "../rage-download.html";
-  }
+function switchMedia(kind, src, btn) {
+  const stage = document.getElementById("detailsVideoStage");
+  if (!stage) return;
+  document.querySelectorAll(".ae-video-chip, .ae-screenshot-thumb").forEach(el => el.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  if (kind === "embed") stage.innerHTML = '<iframe src="' + src + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  else if (kind === "direct") stage.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
+  else stage.innerHTML = '<img src="' + src + '" style="width:100%;height:100%;object-fit:contain;">';
 }
-</script>
+function openWatchPrompt(url, title) {
+  if (!url || url === "#") return;
+  document.getElementById("feGotName").textContent = title;
+  document.getElementById("feGotYes").href = "fistengine://watch?url=" + encodeURIComponent(url) + "&title=" + encodeURIComponent(title);
+  document.getElementById("feGotModal").classList.add("open");
+}
+<\/script>
 </body>
 </html>`;
 }
@@ -339,17 +361,11 @@ export async function rebuildCatalogJson(apps = [], entertainment = [], watchEnt
     collectionType: col,
     staticUrl: getProductFilePath(item, col)
   });
-
   const payload = {
     updatedAt: new Date().toISOString(),
     apps: apps.map(i => formatEntry(i, "apps")),
     entertainment: entertainment.map(i => formatEntry(i, "entertainment")),
     watch_entertainment: watchEntertainment.map(i => formatEntry(i, "watch_entertainment"))
   };
-
-  await pushFileToGithub(
-    "data/catalog.json",
-    JSON.stringify(payload, null, 2),
-    `Update static catalog index (${apps.length + entertainment.length + watchEntertainment.length} items)`
-  );
+  await pushFileToGithub("data/catalog.json", JSON.stringify(payload, null, 2), "Update static catalog index");
 }
