@@ -206,10 +206,10 @@ export function generateProductHtml(item, collectionType = "apps") {
 <body>
 <div class="ae-product-page${isEnt ? " is-ent-layout" : ""}">
   <div class="ae-product-background"><img src="${escapeHtml(bg)}" alt="" onerror="this.parentElement.style.display='none'"><div class="ae-product-background-shade"></div></div>
-  <header class="ae-product-topbar">
+    <header class="ae-product-topbar">
     <a class="ae-product-brand" href="../index.html"><img src="../logo.png" alt="RAGE" onerror="this.src='../favicon.png'"><span>RAGE</span></a>
-    <a class="details-close" href="../index.html"><i class="fa-solid fa-arrow-left"></i><span>Back</span></a>
   </header>
+
   <main class="ae-product-main">
     <div class="fe-mm-main-col">
       <section class="ae-product-hero">
