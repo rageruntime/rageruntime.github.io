@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probably Stolen - Cyberpunk Shopkeeper Sim — RAGE</title>
+<meta name="description" content="Probably Stolen is a single-player cyberpunk shopkeeping and smuggling simulation game developed by Questing Goose Studio and published by tinyBuild.
+
+Core Game">
+<link rel="canonical" href="https://rageruntime.github.io/products/probably-stolen-cyberpunk-shopkeeper-sim.html">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RAGE">
+<meta property="og:title" content="Probably Stolen - Cyberpunk Shopkeeper Sim — RAGE">
+<meta property="og:description" content="Probably Stolen is a single-player cyberpunk shopkeeping and smuggling simulation game developed by Questing Goose Studio and published by tinyBuild.
+
+Core Game">
+<meta property="og:url" content="https://rageruntime.github.io/products/probably-stolen-cyberpunk-shopkeeper-sim.html">
+<meta property="og:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0iuG4Ca8K8HN-TiwHlfgUmAzNNWLIdV8cyzYAM6uO6Q&amp;s=10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b13;color:#eaf1ff;font-family:Inter,system-ui,sans-serif;line-height:1.5;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.bg-layer{position:fixed;inset:0 0 auto;height:680px;z-index:0;pointer-events:none;overflow:hidden}
+.bg-layer img{width:100%;height:100%;object-fit:cover;opacity:.38;filter:blur(2px) saturate(1.1);transform:scale(1.03)}
+.bg-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,19,.35),#080b13 95%)}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 clamp(16px,4vw,48px);background:rgba(8,12,22,.88);border-bottom:1px solid rgba(211,226,255,.12);backdrop-filter:blur(20px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:900;letter-spacing:.5px}
+.brand img{width:30px;height:30px;object-fit:contain}
+.back-btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid rgba(211,226,255,.2);border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;font-weight:700}
+.back-btn:hover{border-color:#6ce7dc;background:rgba(108,231,220,.14)}
+.wrap{position:relative;z-index:1;width:min(100% - 32px,1180px);margin:26px auto 60px;display:grid;gap:20px}
+.hero-card{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;padding:28px;border:1px solid rgba(210,226,255,.16);border-radius:20px;background:rgba(14,20,34,.88);backdrop-filter:blur(22px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.poster-col{display:flex;flex-direction:column;gap:10px}
+.poster-col img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:#101726}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:46px;padding:0 16px;border:1.5px solid rgba(108,231,220,.65);border-radius:11px;background:linear-gradient(110deg,#6ce7dc,#a4e5bc);color:#07131b;font-size:13px;font-weight:900;text-transform:uppercase;cursor:pointer}
+.btn-primary:hover{filter:brightness(1.07)}
+.mirrors-list{display:flex;flex-wrap:wrap;gap:8px}
+.btn-mirror{flex:1 1 calc(50% - 4px);display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid rgba(108,231,220,.3);border-radius:9px;background:rgba(108,231,220,.08);color:#d6f8f4;font-size:11px;font-weight:700;cursor:pointer}
+.btn-mirror:hover{background:rgba(108,231,220,.18);color:#fff}
+.kicker{color:#6ce7dc;font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:6px}
+h1{margin:0 0 8px;font-size:clamp(26px,3.5vw,42px);font-weight:900;line-height:1.08;letter-spacing:-1px}
+.sub-dev{color:#9eb0c9;font-size:13px;margin-bottom:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:700}
+.pill.star{color:#ffd27e;border-color:rgba(255,185,68,.3);background:rgba(255,185,68,.12)}
+.desc{color:#c7d3e6;font-size:13px;line-height:1.8;white-space:pre-line;margin:0 0 18px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-bottom:16px}
+.meta-chip{padding:10px 12px;border-radius:10px;background:rgba(8,13,24,.65);border:1px solid rgba(210,226,255,.1)}
+.meta-chip span{display:block;color:#7f91af;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.meta-chip strong{font-size:12px;color:#f3f7ff}
+.tags-row{display:flex;flex-wrap:wrap;gap:6px}
+.tags-row span{padding:5px 9px;border-radius:7px;background:rgba(27,39,61,.8);border:1px solid rgba(168,192,236,.15);color:#b9cae8;font-size:11px}
+.panel-box{padding:22px;border:1px solid rgba(210,226,255,.13);border-radius:18px;background:rgba(14,20,34,.85)}
+.sec-head span{color:#6ce7dc;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.sec-head h2{margin:4px 0 14px;font-size:18px;font-weight:800}
+.video-stage{position:relative;width:100%;aspect-ratio:16/9;background:#04070d;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.shots-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.shots-grid img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.14)}
+.pre-text{margin:0;color:#c7d3e6;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.footer{text-align:center;padding:24px;color:#7d8ba5;font-size:11px;border-top:1px solid rgba(211,226,255,.1)}
+@media(max-width:760px){.hero-card{grid-template-columns:1fr;padding:18px}.poster-col img{max-width:210px;margin:auto}}
+</style>
+</head>
+// ============================================================================
+// fe-static-publisher.js — PART 2C (FINAL)
+// HTML Body Template & GitHub Catalog Sync Exports
+// ============================================================================
+
+<body>
+<div class="bg-layer"><img src="https://gaming-cdn.com/img/products/23573/pcover/1400x500/23573.jpg?v=1793624865" alt="" onerror="this.parentElement.remove()"><div class="bg-shade"></div></div>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../favicon.png" alt="RAGE"><span>RAGE</span></a>
+  <a class="back-btn" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Back to Store</a>
+</header>
+<main class="wrap">
+  <section class="hero-card">
+    <div class="poster-col">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0iuG4Ca8K8HN-TiwHlfgUmAzNNWLIdV8cyzYAM6uO6Q&amp;s=10" alt="Probably Stolen - Cyberpunk Shopkeeper Sim" onerror="this.src='../logo.png'">
+      <a class="btn-primary" href="https://ankergames.net/game/probably-stolen-cyberpunk-shopkeeper-sim" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
+      
+      
+    </div>
+    <div>
+      <div class="kicker">RAGE STORE LISTING</div>
+      <h1>Probably Stolen - Cyberpunk Shopkeeper Sim</h1>
+      <div class="sub-dev">Questing Goose Studio</div>
+      <div class="pills">
+        <span class="pill star"><i class="fa-solid fa-star"></i> 3.9</span>
+        <span class="pill">Games</span>
+        <span class="pill">vV 100-REV6</span>
+        <span class="pill">0.04 GB</span>
+      </div>
+      <p class="desc">Probably Stolen is a single-player cyberpunk shopkeeping and smuggling simulation game developed by Questing Goose Studio and published by tinyBuild.
+
+Core Gameplay
+
+• Run a Store: You operate a gray-market storefront inside a towering, dystopian space station, managing inventory, appraising items, haggling with customers, and dodging eviction from rising rent.
+• Craft &amp; Smuggle: You handle goods ranging from fruit and water to high-powered weapons, using equipment like 3D printers and chemical processors while dealing with faction loyalties and security risks.
+• Stop Rogue AI: You must identify and eliminate &quot;AUGs&quot;—humans possessed and controlled by rogue AI chips—before they cause trouble, often keeping a loaded gun behind the counter.</p>
+      <div class="meta-grid"><div class="meta-chip"><span>Developer</span><strong>Questing Goose Studio</strong></div><div class="meta-chip"><span>Version</span><strong>V 100-REV6</strong></div><div class="meta-chip"><span>Size</span><strong>0.04 GB</strong></div><div class="meta-chip"><span>Platform</span><strong>PC</strong></div><div class="meta-chip"><span>Compatible</span><strong>Windows 10/11</strong></div></div>
+      
+    <div class="tags-row"><span>Probably Stolen - Cyberpunk Shopkeeper Sim</span><span>games</span><span>cyberpunk</span><span>probably stolen</span></div>
+    </div>
+  </section>
+  <section class="panel-box">
+    <div class="sec-head"><span>MEDIA &amp; PREVIEW</span><h2>Trailer &amp; Gameplay</h2></div>
+    <div class="video-stage"><img src="https://gaming-cdn.com/img/products/23573/pcover/1400x500/23573.jpg?v=1793624865" alt="Probably Stolen - Cyberpunk Shopkeeper Sim" style="width:100%;height:100%;object-fit:contain;"></div>
+  </section>
+  
+  
+    <section class="panel-box">
+      <div class="sec-head"><span>GALLERY</span><h2>Screenshots &amp; Artwork</h2></div>
+      <div class="shots-grid"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUX8JRXY6yMoOSh4riX2K7FYt_GwY7wazJFVtcLRBDBA&amp;s=10" alt="Probably Stolen - Cyberpunk Shopkeeper Sim screenshot" loading="lazy" onerror="this.remove()"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3_OOLTU5uArQh8R7x-qlkYv9fhfZu7Xkzqsa-sVmsMQ&amp;s=10" alt="Probably Stolen - Cyberpunk Shopkeeper Sim screenshot" loading="lazy" onerror="this.remove()"></div>
+    </section>
+</main>
+<footer class="footer">© 2026 RAGE · Runtime for Apps, Games &amp; Entertainment</footer>
+<script>
+function openWatchPrompt(streamUrl, title) {
+  if (!streamUrl || streamUrl === "#") return;
+  const proto = "fistengine://watch?url=" + encodeURIComponent(streamUrl) + "&title=" + encodeURIComponent(title);
+  if (confirm("Launch \"" + title + "\" in the RAGE Desktop Client?\n\nClick OK if RAGE PC App is installed, or Cancel to download the client.")) {
+    window.location.href = proto;
+  } else {
+    window.location.href = "../rage-download.html";
+  }
+}
+</script>
+</body>
+</html>
