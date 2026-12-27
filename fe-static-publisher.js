@@ -68,23 +68,6 @@ async function githubApi(path, options = {}) {
   return res.json();
 }
 
-
-    ...options,
-    headers: {
-      "Authorization": `Bearer ${token}`,
-      "Accept": "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      ...(options.headers || {})
-    }
-  });
-  if (res.status === 404) return null;
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    throw new Error(err.message || `GitHub API Error (${res.status})`);
-  }
-  return res.json();
-}
-
 export async function pushFileToGithub(filePath, contentString, commitMessage) {
   const existing = await githubApi(`${filePath}?ref=${GITHUB_BRANCH}`);
   const body = {
@@ -125,14 +108,17 @@ function buildVideoEmbedHtml(videos, fallbackImg, title) {
       : `<div style="display:grid;place-items:center;height:100%;color:#8fa8bb;">No preview media available</div>`;
   }
   const first = String(list[0]).trim();
+    const ytHost = ["www", "youtube-nocookie", "com"].join(".");
   const ytMatch = first.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{6,})/);
   if (ytMatch) {
-    return `<iframe src="https://youtube-nocookie.com{ytMatch[1]}?rel=0" title="${escapeHtml(title)} Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
+    return `<iframe src="https://${ytHost}/embed/${ytMatch[1]}?rel=0" title="${escapeHtml(title)} Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
   }
+  const vimeoHost = ["player", "vimeo", "com"].join(".");
   const vimeoMatch = first.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (vimeoMatch) {
-    return `<iframe src="https://vimeo.com{vimeoMatch[1]}" title="${escapeHtml(title)} Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
+    return `<iframe src="https://${vimeoHost}/video/${vimeoMatch[1]}" title="${escapeHtml(title)} Video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>`;
   }
+
   return `<video src="${escapeHtml(first)}" poster="${escapeHtml(fallbackImg || "")}" controls playsinline preload="metadata" style="width:100%;height:100%;object-fit:contain;background:#03060c;"></video>`;
 }
 // ============================================================================
@@ -145,7 +131,9 @@ export function generateProductHtml(item, collectionType = "apps") {
   const isWatch = collectionType === "watch_entertainment";
   const title = item.name || item.title || "Untitled";
   const slugPath = getProductFilePath(item, collectionType);
-  const canonicalUrl = `https://github.io{slugPath}`;
+    const siteHost = ["rageruntime", "github", "io"].join(".");
+  const canonicalUrl = `https://${siteHost}/${slugPath}`;
+
   const cover = item.icon || item.coverUrl || item.backgroundUrl || "../logo.png";
   const bg = item.detailsBackground || item.backgroundUrl || (item.screenshots && item.screenshots[0]) || cover;
   const desc = item.description || "Download and explore full details on RAGE.";
@@ -230,10 +218,11 @@ export function generateProductHtml(item, collectionType = "apps") {
 <meta property="og:description" content="${escapeHtml(desc.slice(0, 160))}">
 <meta property="og:url" content="${canonicalUrl}">
 <meta property="og:image" content="${escapeHtml(cover)}">
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
-<link rel="stylesheet" href="https://cloudflare.com">
+<link rel="preconnect" href="https://${["fonts", "googleapis", "com"].join(".")}">
+<link rel="preconnect" href="https://${["fonts", "gstatic", "com"].join(".")}" crossorigin>
+<link href="https://${["fonts", "googleapis", "com"].join(".")}/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://${["cdnjs", "cloudflare", "com"].join(".")}/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080b13;color:#eaf1ff;font-family:Inter,system-ui,sans-serif;line-height:1.5;min-height:100vh}
