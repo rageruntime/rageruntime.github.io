@@ -293,12 +293,12 @@ export function generateProductHtml(item, collectionType = "apps") {
       </div>
       <div class="fe-mm-widget">
         <h4 class="fe-mm-widget-title">Follow RAGE</h4>
-        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link">
+        <a href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link">
           <span class="fe-mm-social-icon"><i class="fa-brands fa-x-twitter"></i></span>
           <span><strong>X / Twitter</strong><small>@rageruntime · News and updates</small></span>
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
         </a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link fe-mm-social-instagram">
+        <a href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link fe-mm-social-instagram">
           <span class="fe-mm-social-icon"><i class="fa-brands fa-instagram"></i></span>
           <span><strong>Instagram</strong><small>Updates and store highlights</small></span>
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -382,11 +382,14 @@ export async function rebuildCatalogJson(apps = [], entertainment = [], watchEnt
   const baseUrl = `https://${host}`;
   const today = new Date().toISOString().split("T")[0];
 
-  const staticPages = [
+    const staticPages = [
     { loc: `${baseUrl}/`, priority: "1.0" },
+    { loc: `${baseUrl}/rage-download.html`, priority: "0.8" },
+    { loc: `${baseUrl}/ledgerOS-rage.html`, priority: "0.7" },
     { loc: `${baseUrl}/about-us.html`, priority: "0.6" },
-    { loc: `${baseUrl}/contact.html`, priority: "0.6" },
-    { loc: `${baseUrl}/rage-download.html`, priority: "0.8" }
+    { loc: `${baseUrl}/contact.html`, priority: "0.5" },
+    { loc: `${baseUrl}/privacy-policy.html`, priority: "0.4" },
+    { loc: `${baseUrl}/terms.html`, priority: "0.4" }
   ];
 
   const allProductPages = [...mappedApps, ...mappedEnt, ...mappedWatch].map(entry => ({
@@ -398,8 +401,10 @@ export async function rebuildCatalogJson(apps = [], entertainment = [], watchEnt
     .map(u => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${u.priority}</priority>\n  </url>`)
     .join("\n");
 
-  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://sitemaps.org">\n${urlsXml}\n</urlset>`;
+  const schemaNs = ["www", "sitemaps", "org"].join(".");
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://${schemaNs}/schemas/sitemap/0.9">\n${urlsXml}\n</urlset>`;
 
   await pushFileToGithub("sitemap.xml", sitemapXml, `Update sitemap.xml (${allProductPages.length} pages)`);
 }
+
 
