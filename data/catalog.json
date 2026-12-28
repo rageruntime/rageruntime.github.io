@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T08:34:48.025Z",
+  "updatedAt": "2026-12-28T08:36:53.775Z",
   "apps": [
     {
       "id": "WjFBbCYFIKlxPoBwQXFs",
@@ -63,10 +63,12 @@
     },
     {
       "id": "OrEVoSY5CTx0pD4aI9H6",
-      "contentType": "PC Software",
-      "topHeroBanner": false,
+      "whatsNew": "MINIMUM:\nOS: Windows 10\nProcessor: Intel® Core™ i7-7700 or AMD™ Ryzen 5 2500x\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 960 (3GB), Intel® Arc™ A380, or ATI Radeon™ RX 470\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: A GPU with at least 3GB of VRAM is required\n\nRECOMMENDED:\nOS: Windows 10\nProcessor: Intel® Core™ i5-10500 or AMD™ Ryzen 5 3700X\nMemory: 16 GB RAM\nGraphics: NVIDIA® GeForce® RTX 2060, Intel® Arc™ A770, or ATI Radeon™ RX 5600XT\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid State Storage is recommended",
+      "gameEngine": "",
+      "publisher": "",
+      "releaseDate": "",
+      "android": "PC",
       "downloads": "Windows 10/11",
-      "featured": false,
       "tags": [
         "path of Exile 2",
         "path of exile",
@@ -76,39 +78,46 @@
         "exile",
         "path of exile 2 windows"
       ],
-      "icon": "https://i.pinimg.com/736x/4d/bf/df/4dbfdfda92f40a47a9513fa61a41f073.jpg",
-      "apk": "https://web.poecdn.com/protected/downloads-poe2/PathOfExile2Installer.exe?key=2nWVeFmEjuqgOv8Y8HTLqA",
-      "whatsNew": "MINIMUM:\nOS: Windows 10\nProcessor: Intel® Core™ i7-7700 or AMD™ Ryzen 5 2500x\nMemory: 8 GB RAM\nGraphics: NVIDIA® GeForce® GTX 960 (3GB), Intel® Arc™ A380, or ATI Radeon™ RX 470\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: A GPU with at least 3GB of VRAM is required\n\nRECOMMENDED:\nOS: Windows 10\nProcessor: Intel® Core™ i5-10500 or AMD™ Ryzen 5 3700X\nMemory: 16 GB RAM\nGraphics: NVIDIA® GeForce® RTX 2060, Intel® Arc™ A770, or ATI Radeon™ RX 5600XT\nDirectX: Version 12\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid State Storage is recommended",
       "rating": 4.8,
-      "detailsBackground": "https://www.gamewallpapers.com/img_script/wallpaper_dir/img.php?src=wallpaper_path_of_exile_2_08_2560x1080.jpg&height=506&sharpen",
-      "verified": true,
+      "storyline": "",
+      "ageRating": "",
+      "updatedAt": {
+        "type": "firestore/timestamp/1.0",
+        "seconds": 1798447011,
+        "nanoseconds": 323000000
+      },
+      "apk": "https://web.poecdn.com/protected/downloads-poe2/PathOfExile2Installer.exe?key=2nWVeFmEjuqgOv8Y8HTLqA",
+      "homepageSection": "popular",
+      "videos": [
+        "https://youtu.be/NpK-q2hoazc?si=JJW6gj8sDNUzjp9C",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/extras/b0133caf3b90a0529d57ae1b0ce4d026.webm?t=1797031047"
+      ],
+      "featured": false,
+      "name": "Path of Exile 2",
+      "icon": "https://i.pinimg.com/736x/4d/bf/df/4dbfdfda92f40a47a9513fa61a41f073.jpg",
+      "description": "Path of Exile 2 is a next-generation Action RPG from Grinding Gear Games, featuring co-op for up to six players. Set in the land of Wraeclast, a dark continent filled with unique cultures, ancient secrets, and monstrous dangers, Path of Exile 2 follows the resurgence of a sinister threat long thought to have been destroyed. As this threat creeps back into civilisation, it drives people mad and sickens the land with Corruption..\n\nPath of Exile 2 features a brand new campaign with six acts, 200 distinct environments, 800 monsters and over 100 bosses.",
+      "contentType": "Games",
       "screenshots": [
         "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/29a8f70e50291aa9fab22a51ec8334f3eedeb267/ss_29a8f70e50291aa9fab22a51ec8334f3eedeb267.1920x1080.jpg?t=1797031047",
         "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/31cafb888d499f04022bf47c6bb6ae879ed139ae/ss_31cafb888d499f04022bf47c6bb6ae879ed139ae.1920x1080.jpg?t=1797031047",
         "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/e91a68cabd08ce676bb1a554a0205ac8b0ca6221/ss_e91a68cabd08ce676bb1a554a0205ac8b0ca6221.1920x1080.jpg?t=1797031047"
       ],
       "size": "24.92 mb",
+      "verified": true,
+      "homepage": "",
+      "igdbId": "",
+      "franchise": "",
       "version": "1.0.0",
-      "android": "PC",
       "category": "Games",
-      "homepageSection": "popular",
-      "name": "Path of Exile 2",
-      "description": "Path of Exile 2 is a next-generation Action RPG from Grinding Gear Games, featuring co-op for up to six players. Set in the land of Wraeclast, a dark continent filled with unique cultures, ancient secrets, and monstrous dangers, Path of Exile 2 follows the resurgence of a sinister threat long thought to have been destroyed. As this threat creeps back into civilisation, it drives people mad and sickens the land with Corruption.\n\nPath of Exile 2 features a brand new campaign with six acts, 200 distinct environments, 800 monsters and over 100 bosses.",
-      "updatedAt": {
-        "type": "firestore/timestamp/1.0",
-        "seconds": 1797959827,
-        "nanoseconds": 404000000
-      },
-      "videos": [
-        "https://youtu.be/NpK-q2hoazc?si=JJW6gj8sDNUzjp9C",
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/extras/b0133caf3b90a0529d57ae1b0ce4d026.webm?t=1797031047"
-      ],
       "developer": "Windows",
+      "gameModes": "",
+      "topHeroBanner": false,
       "createdAt": {
         "type": "firestore/timestamp/1.0",
         "seconds": 1797723819,
         "nanoseconds": 322000000
       },
+      "detailsBackground": "https://www.gamewallpapers.com/img_script/wallpaper_dir/img.php?src=wallpaper_path_of_exile_2_08_2560x1080.jpg&height=506&sharpen",
       "collectionType": "apps",
       "staticUrl": "products/path-of-exile-2.html"
     },
