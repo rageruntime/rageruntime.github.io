@@ -37,7 +37,8 @@
       <div class="ae-product-hero-action">
         <a class="details-download" href="https://apps.microsoft.com/detail/9nmpj99vjbwv" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
         
-        
+                
+
         <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
       </div>
     </div>
@@ -81,13 +82,23 @@
         <div class="details-screenshots"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6gcH3PMbulH7nwlKpr4KEdw0NiZxN4BAwFZC6Mzn2IQ&amp;s=10" alt="Phone Link screenshot" loading="lazy" onerror="this.remove()"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsVB139Ut33UyJoXN0pPwrEpaQlh3Q7G3bNmfHQQTRnA&amp;s=10" alt="Phone Link screenshot" loading="lazy" onerror="this.remove()"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfpd3pYdxACflxVn1VZ0WLeBi-7iIvYr0XoFE_pbLf2g&amp;s=10" alt="Phone Link screenshot" loading="lazy" onerror="this.remove()"></div>
       </section>
     </div>
-    <aside class="fe-mm-sidebar">
+        <aside class="fe-mm-sidebar">
+      <div class="fe-mm-widget">
+        <h4 class="fe-mm-widget-title">Search Store</h4>
+        <form class="fe-mm-search-form" onsubmit="event.preventDefault();const q=this.querySelector('input').value.trim();if(q)window.location.href='../index.html?q='+encodeURIComponent(q);">
+          <input type="search" placeholder="Search games, apps, software..." aria-label="Search">
+          <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <p class="fe-mm-search-hint">Search across Games, Apps and PC Software in the RAGE store.</p>
+      </div>
+      
       
       <div class="fe-mm-widget fe-mm-specs-widget">
-        <h4 class="fe-mm-widget-title"><i class="fa-solid fa-microchip"></i> System Requirements</h4>
+        <h4 class="fe-mm-widget-title"><i class="fa-solid fa-microchip" style="color:#6ce7dc;"></i> System Requirements</h4>
         <p class="fe-mm-sidebar-text">Bug fixes
 connection boast</p>
       </div>
+
       <div class="fe-mm-widget">
         <h4 class="fe-mm-widget-title">About RAGE</h4>
         <p class="fe-mm-about-copy">RAGE brings games, apps, PC software and entertainment together in one place. Explore titles, check available details and previews, and discover something new.</p>
