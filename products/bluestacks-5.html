@@ -37,7 +37,8 @@
       <div class="ae-product-hero-action">
         <a class="details-download" href="https://cloud.bluestacks.com/api/getdownloadnow?platform=win&amp;win_version=10&amp;mac_version=&amp;client_uuid=e7f7537e-9187-4fcf-bc21-3cd7c7c5eac2&amp;app_pkg=&amp;platform_cloud=%257B%2522description%2522%253A%2522Chrome%2520151.0.0.0%2520on%2520Windows%252010%252064-bit%2522%252C%2522layout%2522%253A%2522Blink%2522%252C%2522manufacturer%2522%253Anull%252C%2522name%2522%253A%2522Chrome%2522%252C%2522prerelease%2522%253Anull%252C%2522product%2522%253Anull%252C%2522ua%2522%253A%2522Mozilla%252F5.0%2520(Windows%2520NT%252010.0%253B%2520Win64%253B%2520x64)%2520AppleWebKit%252F537.36%2520(KHTML%252C%2520like%2520Gecko)%2520Chrome%252F151.0.0.0%2520Safari%252F537.36%2522%252C%2522version%2522%253A%2522151.0.0.0%2522%252C%2522os%2522%253A%257B%2522architecture%2522%253A64%252C%2522family%2522%253A%2522Windows%2522%252C%2522version%2522%253A%252210%2522%257D%257D&amp;preferred_lang=en&amp;utm_source=&amp;utm_medium=&amp;gaCookie=GA1.1.768062801.1786816419&amp;gclid=&amp;clickid=&amp;msclkid=&amp;affiliateId=&amp;offerId=&amp;transaction_id=&amp;aff_sub=&amp;first_landing_page=&amp;referrer=&amp;download_page_referrer=https%3A%2F%2Fwww.bluestacks.com%2F&amp;utm_campaign=bluestacks-5-page-en&amp;user_id=experiment_variant&amp;exit_utm_campaign=bsx-install-button-home-en&amp;incompatible=false&amp;bluestacks_version=bs5&amp;device_memory=8&amp;device_cpu_cores=4&amp;extra_data=%7B%22campainId%22%3A%2264e70d1408c6f7001a1a397f%22%2C%22deviceDetails%22%3A%22windows%22%2C%22renderer%22%3A%22ANGLE%20(Intel%2C%20Intel(R)%20HD%20Graphics%20520%20(0x00001916)%20Direct3D11%20vs_5_0%20ps_5_0%2C%20D3D11)%22%7D" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
         
-        
+                
+
         <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
       </div>
     </div>
@@ -77,8 +78,20 @@
       </section>
       
     </div>
-    <aside class="fe-mm-sidebar">
+        <aside class="fe-mm-sidebar">
+            <div class="fe-mm-widget">
+        <h4 class="fe-mm-widget-title">Search Store</h4>
+        <form class="fe-mm-search-form" id="feSidebarSearchForm">
+          <input type="search" id="feSidebarSearchInput" placeholder="Search games, apps, software..." aria-label="Search" autocomplete="off">
+          <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <p class="fe-mm-search-hint" id="feSidebarSearchHint">Search across Games, Apps and PC Software in the RAGE store.</p>
+        <div class="fe-mm-search-results" id="feSidebarSearchResults" hidden></div>
+      </div>
+
       
+      
+
       <div class="fe-mm-widget">
         <h4 class="fe-mm-widget-title">About RAGE</h4>
         <p class="fe-mm-about-copy">RAGE brings games, apps, PC software and entertainment together in one place. Explore titles, check available details and previews, and discover something new.</p>
@@ -172,10 +185,50 @@ function openWatchPrompt(url, title) {
   const currentTags = new Set(["bluestaks","blue staks","emulators","games","pc"]);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
   try {
-    const res = await fetch("../data/catalog.json");
+        const res = await fetch("../data/catalog.json");
     if (!res.ok) return;
     const cat = await res.json();
     const pool = Array.isArray(cat[currentCol]) ? cat[currentCol] : [];
+
+    // Wire up live & Enter search within this exact section
+    const sForm = document.getElementById("feSidebarSearchForm");
+    const sInput = document.getElementById("feSidebarSearchInput");
+    const sBox = document.getElementById("feSidebarSearchResults");
+    const sHint = document.getElementById("feSidebarSearchHint");
+    const runSectionSearch = (limit = 6) => {
+      const q = (sInput?.value || "").trim().toLowerCase();
+      if (!q) {
+        if (sBox) { sBox.hidden = true; sBox.innerHTML = ""; }
+        if (sHint) sHint.hidden = false;
+        return;
+      }
+      if (sHint) sHint.hidden = true;
+      const matches = pool.filter(p => {
+        const hay = [
+          p.name, p.title, p.category, p.developer, p.language, p.year,
+          ...(Array.isArray(p.tags) ? p.tags : [])
+        ].filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      }).slice(0, limit);
+      if (!sBox) return;
+      sBox.hidden = false;
+      if (!matches.length) {
+        sBox.innerHTML = '<div class="fe-mm-sr-empty">No matching titles found in this section.</div>';
+        return;
+      }
+      sBox.innerHTML = matches.map(p => {
+        const n = p.name || p.title || "Untitled";
+        const im = p.icon || p.coverUrl || p.backgroundUrl || "../logo.png";
+        const mt = [p.category, p.year || p.version, p.quality || p.size].filter(Boolean).join(" · ");
+        return '<a class="fe-mm-sr-item" href="../' + esc(p.staticUrl) + '">' +
+          '<img src="' + esc(im) + '" alt="' + esc(n) + '" onerror="this.src=\'../logo.png\'">' +
+          '<div class="fe-mm-sr-info"><div class="fe-mm-sr-title">' + esc(n) + '</div><div class="fe-mm-sr-meta">' + esc(mt) + '</div></div>' +
+        '</a>';
+      }).join("");
+    };
+    sInput?.addEventListener("input", () => runSectionSearch(6));
+    sForm?.addEventListener("submit", e => { e.preventDefault(); runSectionSearch(15); });
+
     const scored = pool
       .filter(p => p && p.staticUrl && p.staticUrl !== currentSlug)
       .map(p => {
