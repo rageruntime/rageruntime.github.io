@@ -272,3 +272,108 @@ img, video, iframe { max-width: 100%; }
   .ae-product-footer { flex-direction: column; gap: 6px; }
 }
 
+/* ============================================================================
+   RIGHT SIDEBAR — YOU MAY ALSO LIKE (1 PER ROW, 6 CARDS)
+============================================================================ */
+.fe-rel-sub {
+  margin: -5px 0 12px;
+  color: #93a4be;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.fe-rel-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+.fe-rel-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 9px;
+  border: 1px solid rgba(210, 226, 255, 0.13);
+  border-radius: 11px;
+  background: rgba(16, 24, 40, 0.76);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.fe-rel-card:hover {
+  border-color: rgba(108, 231, 220, 0.55);
+  background: rgba(24, 36, 58, 0.92);
+  transform: translateY(-1px);
+}
+.fe-rel-card img {
+  width: 56px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0d1422;
+}
+.fe-rel-body {
+  min-width: 0;
+}
+.fe-rel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.fe-rel-cat {
+  color: #7dd3fc;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fe-rel-top i {
+  color: #7796b4;
+  font-size: 9px;
+  flex: none;
+}
+.fe-rel-title {
+  margin: 0 0 3px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fe-rel-meta {
+  color: #9eb0c9;
+  font-size: 9px;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fe-rel-tags {
+  color: #6ce7dc;
+  font-size: 8.5px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fe-rel-tags i {
+  margin-right: 4px;
+  font-size: 8px;
+}
+.fe-rel-desc {
+  margin: 0;
+  color: #b7c5dc;
+  font-size: 9.5px;
+  line-height: 1.42;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
