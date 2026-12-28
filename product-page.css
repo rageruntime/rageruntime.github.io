@@ -159,12 +159,14 @@ img, video, iframe { max-width: 100%; }
 }
 .details-download-mirror:hover { color: #ffffff; text-shadow: 0 0 12px rgba(108,231,220,.55); }
 .details-official-link {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  width: 100%; min-height: 40px; padding: 0 13px;
-  border: 1px solid rgba(211,226,255,.15); border-radius: 10px;
-  background: rgba(255,255,255,.055); color: #d6e4ff; font-size: 10px; font-weight: 750;
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 36px; padding: 6px 14px; margin-top: 4px;
+  border: 1px solid #2ec93a; border-radius: 3px;
+  background: #0e8a16; color: #051306; font-size: 12px; font-weight: 800;
+  letter-spacing: .2px; transition: filter .18s, transform .18s;
 }
-.details-official-link:hover { border-color: rgba(108,231,220,.42); color: #fff; background: rgba(108,231,220,.09); }
+.details-official-link:hover { filter: brightness(1.1); transform: translateY(-1px); color: #020a03; }
+
 .ae-safe-note { display: flex; align-items: flex-start; gap: 7px; color: rgba(214,227,244,.7); font-size: 9px; line-height: 1.55; }
 .ae-safe-note i { color: #84e7d5; margin-top: 2px; }
 
@@ -229,6 +231,13 @@ img, video, iframe { max-width: 100%; }
 
 /* Right Sidebar Widgets */
 .fe-mm-sidebar { display: flex; flex-direction: column; gap: 12px; min-width: 0; width: 100%; }
+.fe-mm-search-form { display: flex; align-items: stretch; border: 1px solid rgba(215,230,255,.16); border-radius: 10px; overflow: hidden; background: rgba(7,12,22,.82); }
+.fe-mm-search-form input { flex: 1; min-width: 0; height: 38px; padding: 0 12px; border: 0; outline: 0; background: transparent; color: #eef5ff; font-size: 11px; }
+.fe-mm-search-form input::placeholder { color: #7f91af; }
+.fe-mm-search-form button { width: 42px; border: 0; border-left: 1px solid rgba(215,230,255,.12); background: rgba(108,231,220,.14); color: #6ce7dc; cursor: pointer; display: grid; place-items: center; font-size: 13px; }
+.fe-mm-search-form button:hover { background: rgba(108,231,220,.26); color: #fff; }
+.fe-mm-search-hint { margin: 9px 0 0; color: #93a4be; font-size: 10px; line-height: 1.55; }
+
 .fe-mm-widget {
   padding: 15px; border: 1px solid rgba(214,229,255,.14); border-radius: 13px;
   background: rgba(12,19,33,.56); box-shadow: 0 13px 30px rgba(0,0,0,.13), inset 0 1px rgba(255,255,255,.055);
