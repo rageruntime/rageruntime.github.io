@@ -277,15 +277,139 @@ img, video, iframe { max-width: 100%; }
 
 
 @media (max-width: 1000px) {
-  .ae-product-main { grid-template-columns: minmax(0,1fr); }
+  .ae-product-main { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 700px) {
-  .ae-product-main { width: calc(100% - 22px); padding: 15px 0 35px; }
-  .ae-product-page:not(.is-ent-layout) .ae-product-hero { grid-template-columns: minmax(0,1fr); }
-  .ae-product-page:not(.is-ent-layout) .details-icon { width: min(100%, 240px); margin: 0 auto; }
-  .fe-mm-poster-card { grid-template-columns: 105px minmax(0,1fr); gap: 12px; }
-  .ae-product-footer { flex-direction: column; gap: 6px; }
+
+@media (max-width: 768px) {
+  .ae-product-topbar {
+    height: 54px;
+    padding: 0 14px;
+  }
+  .ae-product-brand { font-size: 14px; }
+  .ae-product-brand img { width: 26px; height: 26px; }
+
+  .ae-product-main {
+    width: calc(100% - 20px);
+    padding: 14px 0 36px;
+    gap: 14px;
+  }
+  .fe-mm-main-col {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  /* Store Hero — Sleek Mobile App-Store Layout */
+  .ae-product-page:not(.is-ent-layout) .ae-product-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .ae-product-page:not(.is-ent-layout) .fe-ag-poster-col {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+  .ae-product-page:not(.is-ent-layout) .details-icon {
+    width: 108px;
+    aspect-ratio: 3/4;
+    border-radius: 8px;
+    margin: 0;
+  }
+  .ae-product-page:not(.is-ent-layout) .fe-ag-trailer-jump {
+    min-height: 36px;
+    font-size: 10px;
+  }
+  .ae-product-page:not(.is-ent-layout) #feDownloadsContainer {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
+  .product-breadcrumb { margin-bottom: 10px; font-size: 8px; }
+  .details-title h1 {
+    font-size: clamp(22px, 6.2vw, 30px);
+    letter-spacing: -0.6px;
+    line-height: 1.12;
+  }
+  .details-developer { font-size: 11px; margin-bottom: 10px; }
+  .fe-ag-pills { gap: 5px; margin: 8px 0 12px; }
+  .fe-ag-pill, .details-badge { min-height: 24px; padding: 3px 8px; font-size: 8.5px; }
+  #detailsDescription { font-size: 12.5px; line-height: 1.72; }
+
+  /* 2-Column Compact Metadata Chips */
+  .fe-ag-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin: 14px 0 12px;
+  }
+  .fe-ag-meta-chip {
+    min-height: 54px;
+    padding: 9px 10px;
+    gap: 4px;
+  }
+
+  /* Entertainment Poster Card on Mobile */
+  .fe-mm-post-title { font-size: 20px; line-height: 1.3; }
+  .fe-mm-poster-card {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .fe-mm-poster-info h2 { font-size: 17px; }
+  .fe-mm-poster-bio { font-size: 10.5px; line-height: 1.6; }
+  .fe-mm-info-list { padding-left: 16px; font-size: 10.5px; line-height: 1.8; }
+
+  /* Media, Screenshots & Swipeable Mobile Carousels */
+  .ae-product-showcase, .ae-product-overview, .ae-screenshots-section {
+    margin-top: 14px;
+    padding: 13px;
+    border-radius: 12px;
+  }
+  .details-screenshots {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 6px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .details-screenshots img {
+    flex: 0 0 82%;
+    max-width: 310px;
+    scroll-snap-align: start;
+  }
+
+  /* Sidebar & Swipeable "You May Also Like" Cards */
+  .fe-mm-sidebar { gap: 10px; }
+  .fe-mm-widget { padding: 13px; border-radius: 12px; }
+  .fe-rel-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 6px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .fe-rel-card {
+    flex: 0 0 265px;
+    scroll-snap-align: start;
+  }
+
+  /* Launch in RAGE Modal on Mobile */
+  .fe-got-modal { padding: 22px 18px 18px; }
+  .fe-got-head h2 { font-size: 19px; }
+  .fe-got-actions { grid-template-columns: 1fr; gap: 9px; }
+  .fe-got-foot { flex-direction: column; gap: 4px; text-align: center; }
+
+  .ae-product-footer {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    padding: 16px 14px;
+  }
 }
+
 
 /* ============================================================================
    RIGHT SIDEBAR — YOU MAY ALSO LIKE (1 PER ROW, 6 CARDS)
