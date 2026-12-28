@@ -35,7 +35,7 @@
           
     <div id="feDownloadsContainer">
       <div class="ae-product-hero-action">
-        <a class="details-download" href="https://ia903201.us.archive.org/16/items/fist-engine-setup-14.2.12/FistEngine%20Setup%2014.2.12.exe" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
+        <a class="details-download" href="https://ia600904.us.archive.org/11/items/rage-setup-14.3.31/RAGE%20Setup%2014.3.31.exe" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
         
                 <a class="details-official-link" href="https://rageruntime.github.io/rage-download.html" target="_blank" rel="noopener noreferrer">Official Website</a>
 
@@ -52,8 +52,8 @@
               <h1>RAGE</h1>
               <div class="details-developer">RAGE</div>
               <div class="fe-ag-pills">
-                <span class="fe-ag-pill version">V 14.3.30</span>
-                <span class="fe-ag-pill">121.9 MB</span>
+                <span class="fe-ag-pill version">V 14.3.31</span>
+                <span class="fe-ag-pill">122.6 MB</span>
                 <span class="fe-ag-pill">PC</span>
                 <span class="fe-ag-pill rating"><i class="fa-solid fa-star"></i> 4.7</span>
                 <span class="details-badge">Apps</span>
@@ -71,7 +71,7 @@ Find desktop software and useful computer tools. Explore available options for p
 Explore games, discover featured selections, and browse available previews to find your next gaming experience.
 RAGE helps you discover software and access publisher-provided downloads or official sources where available. Review the publisher, compatibility, version information, and download details before installing any application.</p>
           </section>
-          <div class="fe-ag-meta-grid"><div class="fe-ag-meta-chip"><span>Developer</span><strong>RAGE</strong></div><div class="fe-ag-meta-chip"><span>Publisher</span><strong>RAGE</strong></div><div class="fe-ag-meta-chip"><span>Version</span><strong>14.3.30</strong></div><div class="fe-ag-meta-chip"><span>Size</span><strong>121.9 MB</strong></div><div class="fe-ag-meta-chip"><span>Platform</span><strong>PC</strong></div><div class="fe-ag-meta-chip"><span>Released</span><strong>Dec 23, 2026</strong></div><div class="fe-ag-meta-chip"><span>Age Rating</span><strong>Not Restricted</strong></div><div class="fe-ag-meta-chip"><span>Compatible</span><strong>Windows 8/10/11</strong></div></div>
+          <div class="fe-ag-meta-grid"><div class="fe-ag-meta-chip"><span>Developer</span><strong>RAGE</strong></div><div class="fe-ag-meta-chip"><span>Publisher</span><strong>RAGE</strong></div><div class="fe-ag-meta-chip"><span>Version</span><strong>14.3.31</strong></div><div class="fe-ag-meta-chip"><span>Size</span><strong>122.6 MB</strong></div><div class="fe-ag-meta-chip"><span>Platform</span><strong>PC</strong></div><div class="fe-ag-meta-chip"><span>Released</span><strong>Dec 23, 2026</strong></div><div class="fe-ag-meta-chip"><span>Age Rating</span><strong>Not Restricted</strong></div><div class="fe-ag-meta-chip"><span>Compatible</span><strong>Windows 8/10/11</strong></div></div>
           <div class="details-tags"><span>runtime</span><span>rage</span><span>fistengine</span><span>appexio</span><span>fistengine pc</span><span>apps</span><span>games</span><span>pc apps</span><span>pc tools</span><span>software</span><span>pc games</span><span>fistengine desktop</span><span>fist engine</span></div>
         </div>
       </section>
@@ -90,14 +90,16 @@ RAGE helps you discover software and access publisher-provided downloads or offi
       </section>
     </div>
         <aside class="fe-mm-sidebar">
-      <div class="fe-mm-widget">
+            <div class="fe-mm-widget">
         <h4 class="fe-mm-widget-title">Search Store</h4>
-        <form class="fe-mm-search-form" onsubmit="event.preventDefault();const q=this.querySelector('input').value.trim();if(q)window.location.href='../index.html?q='+encodeURIComponent(q);">
-          <input type="search" placeholder="Search games, apps, software..." aria-label="Search">
+        <form class="fe-mm-search-form" id="feSidebarSearchForm">
+          <input type="search" id="feSidebarSearchInput" placeholder="Search games, apps, software..." aria-label="Search" autocomplete="off">
           <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
         </form>
-        <p class="fe-mm-search-hint">Search across Games, Apps and PC Software in the RAGE store.</p>
+        <p class="fe-mm-search-hint" id="feSidebarSearchHint">Search across Games, Apps and PC Software in the RAGE store.</p>
+        <div class="fe-mm-search-results" id="feSidebarSearchResults" hidden></div>
       </div>
+
       
       
       <div class="fe-mm-widget fe-mm-specs-widget">
@@ -213,10 +215,50 @@ function openWatchPrompt(url, title) {
   const currentTags = new Set(["runtime","rage","fistengine","appexio","fistengine pc","apps","games","pc apps","pc tools","software","pc games","fistengine desktop","fist engine"]);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
   try {
-    const res = await fetch("../data/catalog.json");
+        const res = await fetch("../data/catalog.json");
     if (!res.ok) return;
     const cat = await res.json();
     const pool = Array.isArray(cat[currentCol]) ? cat[currentCol] : [];
+
+    // Wire up live & Enter search within this exact section
+    const sForm = document.getElementById("feSidebarSearchForm");
+    const sInput = document.getElementById("feSidebarSearchInput");
+    const sBox = document.getElementById("feSidebarSearchResults");
+    const sHint = document.getElementById("feSidebarSearchHint");
+    const runSectionSearch = (limit = 6) => {
+      const q = (sInput?.value || "").trim().toLowerCase();
+      if (!q) {
+        if (sBox) { sBox.hidden = true; sBox.innerHTML = ""; }
+        if (sHint) sHint.hidden = false;
+        return;
+      }
+      if (sHint) sHint.hidden = true;
+      const matches = pool.filter(p => {
+        const hay = [
+          p.name, p.title, p.category, p.developer, p.language, p.year,
+          ...(Array.isArray(p.tags) ? p.tags : [])
+        ].filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      }).slice(0, limit);
+      if (!sBox) return;
+      sBox.hidden = false;
+      if (!matches.length) {
+        sBox.innerHTML = '<div class="fe-mm-sr-empty">No matching titles found in this section.</div>';
+        return;
+      }
+      sBox.innerHTML = matches.map(p => {
+        const n = p.name || p.title || "Untitled";
+        const im = p.icon || p.coverUrl || p.backgroundUrl || "../logo.png";
+        const mt = [p.category, p.year || p.version, p.quality || p.size].filter(Boolean).join(" · ");
+        return '<a class="fe-mm-sr-item" href="../' + esc(p.staticUrl) + '">' +
+          '<img src="' + esc(im) + '" alt="' + esc(n) + '" onerror="this.src=\'../logo.png\'">' +
+          '<div class="fe-mm-sr-info"><div class="fe-mm-sr-title">' + esc(n) + '</div><div class="fe-mm-sr-meta">' + esc(mt) + '</div></div>' +
+        '</a>';
+      }).join("");
+    };
+    sInput?.addEventListener("input", () => runSectionSearch(6));
+    sForm?.addEventListener("submit", e => { e.preventDefault(); runSectionSearch(15); });
+
     const scored = pool
       .filter(p => p && p.staticUrl && p.staticUrl !== currentSlug)
       .map(p => {
