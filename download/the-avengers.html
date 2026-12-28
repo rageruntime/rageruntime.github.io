@@ -58,7 +58,8 @@
       <div class="ae-product-hero-action">
         <a class="details-download" href="https://www.mp4moviez.software/dl.php?id=4837&amp;q=720&amp;title=The-Avengers-2012-Hindi-Dubbed-Movie" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
         <div class="details-download-mirrors"><a class="details-download-mirror" href="https://www.mp4moviez.software/dl.php?id=4837&amp;q=240&amp;title=The-Avengers-2012-Hindi-Dubbed-Movie" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> 240p</a><a class="details-download-mirror" href="https://www.mp4moviez.software/dl.php?id=4837&amp;q=360&amp;title=The-Avengers-2012-Hindi-Dubbed-Movie" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> 360p</a><a class="details-download-mirror" href="https://www.mp4moviez.software/dl.php?id=4837&amp;q=480&amp;title=The-Avengers-2012-Hindi-Dubbed-Movie" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> 480p</a></div>
-        
+                
+
         <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
       </div>
     </div>
@@ -88,8 +89,20 @@
         <div class="details-screenshots"><img src="https://image.tmdb.org/t/p/w780/9BBTo63ANSmhC4e6r62OJFuK2GL.jpg" alt="The Avengers screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/nNmJRkg8wWnRmzQDe2FwKbPIsJV.jpg" alt="The Avengers screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/pGFQCp12a8andfPlpnmXz44IIvY.jpg" alt="The Avengers screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/gHLs7Fy3DzLmLsD4lmfqL55KGcl.jpg" alt="The Avengers screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/86IbFy98QjRIqg6WanKYb9tXNbJ.jpg" alt="The Avengers screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/kwUQFeFXOOpgloMgZaadhzkbTI4.jpg" alt="The Avengers screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/agE0zlMnY7fFwH7SXD5zDXhwLhu.jpg" alt="The Avengers screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/qNG63sNFKScLfJzx7tmulmAaqfM.jpg" alt="The Avengers screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/6uyuJc2Xh98Z3GxmO97zPh1qKIZ.jpg" alt="The Avengers screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/d0Q8cKi4wdzCXNVoqzViH9RGxrg.jpg" alt="The Avengers screenshot" loading="lazy" onerror="this.remove()"></div>
       </section>
     </div>
-    <aside class="fe-mm-sidebar">
+        <aside class="fe-mm-sidebar">
+            <div class="fe-mm-widget">
+        <h4 class="fe-mm-widget-title">Search Download Ent</h4>
+        <form class="fe-mm-search-form" id="feSidebarSearchForm">
+          <input type="search" id="feSidebarSearchInput" placeholder="Search movies, anime, series..." aria-label="Search" autocomplete="off">
+          <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <p class="fe-mm-search-hint" id="feSidebarSearchHint">Search across Download Entertainment titles.</p>
+        <div class="fe-mm-search-results" id="feSidebarSearchResults" hidden></div>
+      </div>
+
       
+      
+
       <div class="fe-mm-widget">
         <h4 class="fe-mm-widget-title">About RAGE</h4>
         <p class="fe-mm-about-copy">RAGE brings games, apps, PC software and entertainment together in one place. Explore titles, check available details and previews, and discover something new.</p>
@@ -183,10 +196,50 @@ function openWatchPrompt(url, title) {
   const currentTags = new Set(["science fiction","action","adventure","new york city","superhero","shield","based on comic","alien invasion","superhero team","aftercreditsstinger","duringcreditsstinger","marvel cinematic universe (mcu)","en","the avengers","anime"]);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
   try {
-    const res = await fetch("../data/catalog.json");
+        const res = await fetch("../data/catalog.json");
     if (!res.ok) return;
     const cat = await res.json();
     const pool = Array.isArray(cat[currentCol]) ? cat[currentCol] : [];
+
+    // Wire up live & Enter search within this exact section
+    const sForm = document.getElementById("feSidebarSearchForm");
+    const sInput = document.getElementById("feSidebarSearchInput");
+    const sBox = document.getElementById("feSidebarSearchResults");
+    const sHint = document.getElementById("feSidebarSearchHint");
+    const runSectionSearch = (limit = 6) => {
+      const q = (sInput?.value || "").trim().toLowerCase();
+      if (!q) {
+        if (sBox) { sBox.hidden = true; sBox.innerHTML = ""; }
+        if (sHint) sHint.hidden = false;
+        return;
+      }
+      if (sHint) sHint.hidden = true;
+      const matches = pool.filter(p => {
+        const hay = [
+          p.name, p.title, p.category, p.developer, p.language, p.year,
+          ...(Array.isArray(p.tags) ? p.tags : [])
+        ].filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      }).slice(0, limit);
+      if (!sBox) return;
+      sBox.hidden = false;
+      if (!matches.length) {
+        sBox.innerHTML = '<div class="fe-mm-sr-empty">No matching titles found in this section.</div>';
+        return;
+      }
+      sBox.innerHTML = matches.map(p => {
+        const n = p.name || p.title || "Untitled";
+        const im = p.icon || p.coverUrl || p.backgroundUrl || "../logo.png";
+        const mt = [p.category, p.year || p.version, p.quality || p.size].filter(Boolean).join(" · ");
+        return '<a class="fe-mm-sr-item" href="../' + esc(p.staticUrl) + '">' +
+          '<img src="' + esc(im) + '" alt="' + esc(n) + '" onerror="this.src=\'../logo.png\'">' +
+          '<div class="fe-mm-sr-info"><div class="fe-mm-sr-title">' + esc(n) + '</div><div class="fe-mm-sr-meta">' + esc(mt) + '</div></div>' +
+        '</a>';
+      }).join("");
+    };
+    sInput?.addEventListener("input", () => runSectionSearch(6));
+    sForm?.addEventListener("submit", e => { e.preventDefault(); runSectionSearch(15); });
+
     const scored = pool
       .filter(p => p && p.staticUrl && p.staticUrl !== currentSlug)
       .map(p => {
