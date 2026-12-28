@@ -41,7 +41,8 @@
       <div class="ae-product-hero-action">
         <a class="details-download" href="https://ia600609.us.archive.org/35/items/stremio-shell-master/stremio-shell-master.zip" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
         
-        
+                
+
         <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
       </div>
     </div>
@@ -92,13 +93,23 @@ Key Source Code Components
         <div class="details-screenshots"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhFacysaPt2J_DmHuFSJDvZ4bDJBXOg61Wk8wjdGghiQ&amp;s=10" alt="Stremio - Source Code screenshot" loading="lazy" onerror="this.remove()"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnGdldvUlCHE7PwBrUBBTe20zUxGZ7HTHz5xqZnqbX-Q&amp;s" alt="Stremio - Source Code screenshot" loading="lazy" onerror="this.remove()"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs4VQRoE8ti-4yHcfB1HAqwwLAwG0KnlefMSSVdbFfYw&amp;s=10" alt="Stremio - Source Code screenshot" loading="lazy" onerror="this.remove()"></div>
       </section>
     </div>
-    <aside class="fe-mm-sidebar">
+        <aside class="fe-mm-sidebar">
+      <div class="fe-mm-widget">
+        <h4 class="fe-mm-widget-title">Search Store</h4>
+        <form class="fe-mm-search-form" onsubmit="event.preventDefault();const q=this.querySelector('input').value.trim();if(q)window.location.href='../index.html?q='+encodeURIComponent(q);">
+          <input type="search" placeholder="Search games, apps, software..." aria-label="Search">
+          <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <p class="fe-mm-search-hint">Search across Games, Apps and PC Software in the RAGE store.</p>
+      </div>
+      
       
       <div class="fe-mm-widget fe-mm-specs-widget">
-        <h4 class="fe-mm-widget-title"><i class="fa-solid fa-microchip"></i> System Requirements</h4>
+        <h4 class="fe-mm-widget-title"><i class="fa-solid fa-microchip" style="color:#6ce7dc;"></i> System Requirements</h4>
         <p class="fe-mm-sidebar-text">Stremio Public Source
 Github Repo--</p>
       </div>
+
       <div class="fe-mm-widget">
         <h4 class="fe-mm-widget-title">About RAGE</h4>
         <p class="fe-mm-about-copy">RAGE brings games, apps, PC software and entertainment together in one place. Explore titles, check available details and previews, and discover something new.</p>
