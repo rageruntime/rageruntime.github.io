@@ -45,7 +45,8 @@
       <div class="ae-product-hero-action">
         <a class="details-download" href="https://appexiodev.github.io/database/ULTRON-AI-AppexioDevs-Configured.zip" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
         
-        
+                
+
         <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
       </div>
     </div>
@@ -103,12 +104,22 @@ Project Ultron is an advanced artificial intelligence model designed for [insert
         <div class="details-screenshots"><img src="https://appexiodev.github.io/database/ultron1.png" alt="Project ULTRON screenshot" loading="lazy" onerror="this.remove()"><img src="https://appexiodev.github.io/database/ultron2.png" alt="Project ULTRON screenshot" loading="lazy" onerror="this.remove()"><img src="https://appexiodev.github.io/database/ultron3.png" alt="Project ULTRON screenshot" loading="lazy" onerror="this.remove()"></div>
       </section>
     </div>
-    <aside class="fe-mm-sidebar">
+        <aside class="fe-mm-sidebar">
+      <div class="fe-mm-widget">
+        <h4 class="fe-mm-widget-title">Search Store</h4>
+        <form class="fe-mm-search-form" onsubmit="event.preventDefault();const q=this.querySelector('input').value.trim();if(q)window.location.href='../index.html?q='+encodeURIComponent(q);">
+          <input type="search" placeholder="Search games, apps, software..." aria-label="Search">
+          <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <p class="fe-mm-search-hint">Search across Games, Apps and PC Software in the RAGE store.</p>
+      </div>
+      
       
       <div class="fe-mm-widget fe-mm-specs-widget">
-        <h4 class="fe-mm-widget-title"><i class="fa-solid fa-microchip"></i> System Requirements</h4>
+        <h4 class="fe-mm-widget-title"><i class="fa-solid fa-microchip" style="color:#6ce7dc;"></i> System Requirements</h4>
         <p class="fe-mm-sidebar-text">New Project by &quot;AppexioDevs&quot;</p>
       </div>
+
       <div class="fe-mm-widget">
         <h4 class="fe-mm-widget-title">About RAGE</h4>
         <p class="fe-mm-about-copy">RAGE brings games, apps, PC software and entertainment together in one place. Explore titles, check available details and previews, and discover something new.</p>
