@@ -160,11 +160,12 @@ img, video, iframe { max-width: 100%; }
 .details-download-mirror:hover { color: #ffffff; text-shadow: 0 0 12px rgba(108,231,220,.55); }
 .details-official-link {
   display: flex; align-items: center; justify-content: center;
-  width: 100%; min-height: 36px; padding: 6px 14px; margin-top: 4px;
+  width: 100%; height: 26px; min-height: 26px; padding: 0 12px; margin-top: 2px;
   border: 1px solid #2ec93a; border-radius: 3px;
-  background: #0e8a16; color: #051306; font-size: 12px; font-weight: 800;
-  letter-spacing: .2px; transition: filter .18s, transform .18s;
+  background: #0e8a16; color: #051306; font-size: 11px; font-weight: 800;
+  line-height: 1; letter-spacing: .2px; transition: filter .18s, transform .18s;
 }
+
 .details-official-link:hover { filter: brightness(1.1); transform: translateY(-1px); color: #020a03; }
 
 .ae-safe-note { display: flex; align-items: flex-start; gap: 7px; color: rgba(214,227,244,.7); font-size: 9px; line-height: 1.55; }
