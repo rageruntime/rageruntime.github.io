@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T08:36:53.775Z",
+  "updatedAt": "2026-12-28T08:37:38.550Z",
   "apps": [
     {
       "id": "WjFBbCYFIKlxPoBwQXFs",
@@ -179,11 +179,7 @@
       "videos": [
         "https://youtu.be/gmA6MrX81z4?si=xcRAVSi3Uu4Q9l2t"
       ],
-      "updatedAt": {
-        "type": "firestore/timestamp/1.0",
-        "seconds": 1798064307,
-        "nanoseconds": 720000000
-      },
+      "updatedAt": null,
       "franchise": "Red Dead Redemption",
       "createdAt": {
         "type": "firestore/timestamp/1.0",
@@ -209,10 +205,10 @@
       "downloads": "Windows 10/11",
       "version": "V 1491.50",
       "android": "PC",
-      "contentType": "PC Software",
+      "contentType": "Games",
       "detailsBackground": "https://images5.alphacoders.com/138/thumb-1920-1387744.png",
       "igdbId": "",
-      "whatsNew": "█ Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 - 64-bit\nProcessor: Intel® Core™ i5-2500K / AMD FX-6300\nMemory: 8 GB RAM\nGraphics: Nvidia GeForce GTX 770 2GB / AMD Radeon R9 280 3GB\nNetwork: Broadband Internet connection\nStorage: 150 GB available space\nSound Card: Direct X Compatible\n\n█ Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 - 64-bit\nProcessor: Intel® Core™ i7-4770K / AMD Ryzen 5 1500X\nMemory: 12 GB RAM\nGraphics: Nvidia GeForce GTX 1060 6GB / AMD Radeon RX 480 4GB\nNetwork: Broadband Internet connection\nStorage: 150 GB available space\nSound Card: Direct X Compatible",
+      "whatsNew": "█ Minimum:\nRequires a 64-bit processor and operating system\nOS: Windows 10 - 64-bit,\nProcessor: Intel® Core™ i5-2500K / AMD FX-6300\nMemory: 8 GB RAM\nGraphics: Nvidia GeForce GTX 770 2GB / AMD Radeon R9 280 3GB\nNetwork: Broadband Internet connection\nStorage: 150 GB available space\nSound Card: Direct X Compatible\n\n█ Recommended:\nRequires a 64-bit processor and operating system\nOS: Windows 10 - 64-bit\nProcessor: Intel® Core™ i7-4770K / AMD Ryzen 5 1500X\nMemory: 12 GB RAM\nGraphics: Nvidia GeForce GTX 1060 6GB / AMD Radeon RX 480 4GB\nNetwork: Broadband Internet connection\nStorage: 150 GB available space\nSound Card: Direct X Compatible",
       "apk": "https://hjnbyid.org/?p=eghyt5rt5rtyu765ty6543ertw2wjur43oe&en=1104",
       "developer": "Rockstar Games",
       "screenshots": [
