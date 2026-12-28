@@ -11055,48 +11055,47 @@ renderTopHeroBanner();
   display: flex !important;
   align-items: center !important;
   gap: 10px !important;
-  width: min(100%, 480px) !important;
-  min-width: 340px !important;
-  height: 46px !important;
-  padding: 0 15px !important;
-  background: linear-gradient(90deg, #233c54, #2f5375) !important;
-  border: 1.5px solid #5ea4d6 !important;
-  border-radius: 4px !important;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .16) !important;
+  width: 410px !important;
+  max-width: 100% !important;
+  height: 42px !important;
+  padding: 0 14px !important;
+  background: rgba(11, 18, 30, .92) !important;
+  border: 1px solid rgba(211, 226, 255, .2) !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
   overflow: visible !important;
 }
 .fe-steam-search-host:focus-within {
-  background: linear-gradient(90deg, #294763, #376188) !important;
-  border-color: #6ce7dc !important;
-  box-shadow: 0 0 22px rgba(108, 231, 220, .38), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+  background: rgba(14, 22, 36, .98) !important;
+  border-color: rgba(108, 231, 220, .6) !important;
 }
 .fe-steam-search-host i,
 .fe-steam-search-host svg {
   color: #6ce7dc !important;
-  font-size: 16px !important;
+  font-size: 14px !important;
   flex: none !important;
 }
 .fe-steam-search-host input {
   width: 100% !important;
   height: 100% !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
-  color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #eaf1ff !important;
   background: transparent !important;
   border: 0 !important;
   outline: 0 !important;
 }
 .fe-steam-search-host input::placeholder {
-  color: #bddaf2 !important;
+  color: #8b9bb4 !important;
   opacity: 1 !important;
 }
 @media (max-width: 768px) {
   .fe-steam-search-host {
-    min-width: 0 !important;
     width: 100% !important;
-    height: 44px !important;
+    height: 40px !important;
   }
 }
+
 .fe-steam-dd {
   position: absolute;
   top: calc(100% + 6px);
