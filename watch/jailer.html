@@ -58,7 +58,8 @@
       <div class="ae-product-hero-action">
         <button type="button" class="details-download" onclick="openWatchPrompt('https://hdplay4u.net/tt11663228', 'Jailer')"><i class="fa-solid fa-play"></i> Play</button>
         
-        
+                
+
         <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
       </div>
     </div>
@@ -88,8 +89,18 @@
         <div class="details-screenshots"><img src="https://image.tmdb.org/t/p/w780/ownDZBS9ecoPbWjW5V5L8jknGF.jpg" alt="Jailer screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/v9L9ydhE5gExur77cLGyaxGNJoN.jpg" alt="Jailer screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/s2nUI8MZ4zR4OBEsCN0XKAZXljA.jpg" alt="Jailer screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/9eHXgZkJZG0r1xoFWvbyqJOWG5w.jpg" alt="Jailer screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/m7D9sqmrBNMSmwo7Wdjs6jGAqAM.jpg" alt="Jailer screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/ydovb4E0Se8QZg6YBwQ4kokAxkh.jpg" alt="Jailer screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/rN29dcmlTstzFGp5AQ2RSZAXqDh.jpg" alt="Jailer screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/dGRwOMH9GoLU0CrKQfFvHbmsLNL.jpg" alt="Jailer screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/m0LS98XhWBgEEgeDlWTzybU5oMp.jpg" alt="Jailer screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/wntvlqZYpViI9mMDwdF3OLGeivc.jpg" alt="Jailer screenshot" loading="lazy" onerror="this.remove()"></div>
       </section>
     </div>
-    <aside class="fe-mm-sidebar">
+        <aside class="fe-mm-sidebar">
+      <div class="fe-mm-widget">
+        <h4 class="fe-mm-widget-title">Search Entertainment</h4>
+        <form class="fe-mm-search-form" onsubmit="event.preventDefault();const q=this.querySelector('input').value.trim();if(q)window.location.href='../index.html?q='+encodeURIComponent(q);">
+          <input type="search" placeholder="Search movies, anime, series..." aria-label="Search">
+          <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <p class="fe-mm-search-hint">Search across Movies, Anime and Series in RAGE.</p>
+      </div>
       
+      
+
       <div class="fe-mm-widget">
         <h4 class="fe-mm-widget-title">About RAGE</h4>
         <p class="fe-mm-about-copy">RAGE brings games, apps, PC software and entertainment together in one place. Explore titles, check available details and previews, and discover something new.</p>
