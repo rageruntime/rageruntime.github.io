@@ -1,37 +1,47 @@
 {
-  "updatedAt": "2026-12-28T08:31:09.682Z",
+  "updatedAt": "2026-12-28T08:34:18.942Z",
   "apps": [
     {
       "id": "WjFBbCYFIKlxPoBwQXFs",
-      "featured": true,
-      "apk": "https://web.poecdn.com/protected/downloads-poe2/PathOfExile2-Installer.dmg?key=DPnOD8EltLvqGMKSfGUutg",
+      "homepageSection": "popular",
+      "videos": [
+        "https://youtu.be/NpK-q2hoazc?si=JJW6gj8sDNUzjp9C",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/extras/b0133caf3b90a0529d57ae1b0ce4d026.webm?t=1797031047"
+      ],
+      "verified": true,
+      "description": "Path of Exile 2 is a next-generation Action RPG from Grinding Gear Games, featuring co-op for up to six players. Set in the land of Wraeclast, a dark continent filled with unique cultures, ancient secrets, and monstrous dangers, Path of Exile 2 follows the resurgence of a sinister threat long thought to have been destroyed. As this threat creeps back into civilisation, it drives people mad and sickens the land with Corruption.\n\nPath of Exile 2 features a brand new campaign with six acts, 200 distinct environments, 800 monsters and over 100 bosses.",
+      "developer": "macOS",
+      "gameEngine": "",
+      "name": "Path of Exile 2",
       "releaseDate": "",
-      "contentType": "PC Software",
-      "downloads": "macOS",
-      "ageRating": "",
-      "publisher": "",
-      "whatsNew": "MINIMUM:\nOS: macOS Ventura 13.0 or later\nProcessor: Apple M1 Pro or later\nMemory: 8 GB RAM\nGraphics: Radeon Pro 450\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid state storage is recommended\n\nRECOMMENDED:\nOS: macOS Ventura 13.0 or later\nProcessor: Apple M2 Pro or later\nMemory: 16 GB RAM\nGraphics: Radeon Pro 555X\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid state storage is recommended",
+      "gameModes": "",
+      "contentType": "Games",
+      "size": "63.9 mb",
+      "apk": "https://web.poecdn.com/protected/downloads-poe2/PathOfExile2-Installer.dmg?key=DPnOD8EltLvqGMKSfGUutg",
+      "igdbId": "",
+      "storyline": "",
+      "version": "1.0.0",
+      "android": "PC",
+      "topHeroBanner": false,
+      "homepage": "",
+      "franchise": "",
       "createdAt": {
         "type": "firestore/timestamp/1.0",
         "seconds": 1797724477,
         "nanoseconds": 437000000
       },
-      "franchise": "",
       "updatedAt": {
         "type": "firestore/timestamp/1.0",
-        "seconds": 1798446666,
-        "nanoseconds": 439000000
+        "seconds": 1798446856,
+        "nanoseconds": 607000000
       },
-      "size": "63.9 mb",
-      "homepage": "",
-      "description": "Path of Exile 2 is a next-generation Action RPG from Grinding Gear Games, featuring co-op for up to six players. Set in the land of Wraeclast, a dark continent filled with unique cultures, ancient secrets, and monstrous dangers, Path of Exile 2 follows the resurgence of a sinister threat long thought to have been destroyed. As this threat creeps back into civilisation, it drives people mad and sickens the land with Corruption.\n\nPath of Exile 2 features a brand new campaign with six acts, 200 distinct environments, 800 monsters and over 100 bosses.",
-      "storyline": "",
-      "category": "Games",
-      "name": "Path of Exile 2",
-      "videos": [
-        "https://youtu.be/NpK-q2hoazc?si=JJW6gj8sDNUzjp9C",
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/extras/b0133caf3b90a0529d57ae1b0ce4d026.webm?t=1797031047"
+      "icon": "https://i.pinimg.com/736x/4d/bf/df/4dbfdfda92f40a47a9513fa61a41f073.jpg",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/29a8f70e50291aa9fab22a51ec8334f3eedeb267/ss_29a8f70e50291aa9fab22a51ec8334f3eedeb267.1920x1080.jpg?t=1797031047",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/31cafb888d499f04022bf47c6bb6ae879ed139ae/ss_31cafb888d499f04022bf47c6bb6ae879ed139ae.1920x1080.jpg?t=1797031047",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/e91a68cabd08ce676bb1a554a0205ac8b0ca6221/ss_e91a68cabd08ce676bb1a554a0205ac8b0ca6221.1920x1080.jpg?t=1797031047"
       ],
+      "category": "Games",
       "tags": [
         "path of Exile 2",
         "path of exile",
@@ -41,23 +51,13 @@
         "exile",
         "path of exile macos"
       ],
-      "icon": "https://i.pinimg.com/736x/4d/bf/df/4dbfdfda92f40a47a9513fa61a41f073.jpg,",
       "detailsBackground": "https://www.gamewallpapers.com/img_script/wallpaper_dir/img.php?src=wallpaper_path_of_exile_2_08_2560x1080.jpg&height=506&sharpen",
+      "featured": true,
+      "downloads": "macOS",
+      "ageRating": "",
+      "publisher": "",
       "rating": 4.8,
-      "gameModes": "",
-      "version": "1.0.0",
-      "developer": "macOS",
-      "android": "PC",
-      "gameEngine": "",
-      "verified": true,
-      "homepageSection": "popular",
-      "topHeroBanner": false,
-      "igdbId": "",
-      "screenshots": [
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/29a8f70e50291aa9fab22a51ec8334f3eedeb267/ss_29a8f70e50291aa9fab22a51ec8334f3eedeb267.1920x1080.jpg?t=1797031047",
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/31cafb888d499f04022bf47c6bb6ae879ed139ae/ss_31cafb888d499f04022bf47c6bb6ae879ed139ae.1920x1080.jpg?t=1797031047",
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/e91a68cabd08ce676bb1a554a0205ac8b0ca6221/ss_e91a68cabd08ce676bb1a554a0205ac8b0ca6221.1920x1080.jpg?t=1797031047"
-      ],
+      "whatsNew": "MINIMUM:\nOS: macOS Ventura 13.0 or later\nProcessor: Apple M1 Pro or later\nMemory: 8 GB RAM\nGraphics: Radeon Pro 450\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid state storage is recommended\n\nRECOMMENDED:\nOS: macOS Ventura 13.0 or later\nProcessor: Apple M2 Pro or later\nMemory: 16 GB RAM\nGraphics: Radeon Pro 555X\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid state storage is recommended",
       "collectionType": "apps",
       "staticUrl": "products/path-of-exile-2.html"
     },
