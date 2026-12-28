@@ -11209,11 +11209,16 @@ renderTopHeroBanner();
         `<div class="fe-steam-dd-head"><span>Search results</span><span>Top ${hits.length} matches</span></div>` +
         `<div class="fe-steam-dd-list">` +
         hits.map(item => {
-          const title = item.name || item.title || "Untitled";
+                    const title = item.name || item.title || "Untitled";
           const thumb = item.backgroundUrl || (item.screenshots && item.screenshots[0]) || item.icon || item.coverUrl || "logo.png";
           const sub = item.price || item.size || [item.category, item.year || item.version].filter(Boolean).join(" · ") || "Free";
-          const href = typeof getStaticProductUrl === "function" ? getStaticProductUrl(item) : "#";
-          return `<a class="fe-steam-dd-row" href="${esc(href)}">` +
+          const isWatch = Boolean(item.isWatchEntertainment || item.collectionType === "watch_entertainment");
+          const isEnt = isWatch || Boolean(item.isEntertainment || item.collectionType === "entertainment");
+          const folder = isWatch ? "watch" : (isEnt ? "download" : "products");
+          const slug = String(title).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 75) || "item";
+          const href = item.staticUrl || `${folder}/${slug}.html`;
+          return `<a class="fe-steam-dd-row" href="${esc(href)}" onmousedown="window.location.href='${esc(href)}'">` +
+
             `<img src="${esc(thumb)}" alt="${esc(title)}" onerror="this.src='logo.png'">` +
             `<div><div class="fe-steam-dd-title">${esc(title)}</div><div class="fe-steam-dd-sub">${esc(sub)}</div></div>` +
           `</a>`;
