@@ -97,18 +97,18 @@
       </div>
       <div class="fe-mm-widget">
         <h4 class="fe-mm-widget-title">Follow RAGE</h4>
-        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link">
+        <a href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link">
           <span class="fe-mm-social-icon"><i class="fa-brands fa-x-twitter"></i></span>
           <span><strong>X / Twitter</strong><small>@rageruntime · News and updates</small></span>
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
         </a>
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link fe-mm-social-instagram">
+        <a href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link fe-mm-social-instagram">
           <span class="fe-mm-social-icon"><i class="fa-brands fa-instagram"></i></span>
           <span><strong>Instagram</strong><small>Updates and store highlights</small></span>
           <i class="fa-solid fa-arrow-up-right-from-square"></i>
         </a>
       </div>
-      <div class="fe-mm-widget">
+            <div class="fe-mm-widget">
         <h4 class="fe-mm-widget-title">Useful Pages</h4>
         <nav class="fe-mm-page-links">
           <a href="../index.html"><i class="fa-solid fa-store"></i><span>Store Home</span><i class="fa-solid fa-chevron-right"></i></a>
@@ -117,7 +117,13 @@
           <a href="../contact.html"><i class="fa-regular fa-envelope"></i><span>Contact &amp; Support</span><i class="fa-solid fa-chevron-right"></i></a>
         </nav>
       </div>
+      <div class="fe-mm-widget" id="feRelatedWidget" hidden>
+        <h4 class="fe-mm-widget-title" style="font-size:13px;text-transform:none;letter-spacing:-0.2px;border-bottom:0;padding-bottom:0;">You may also like</h4>
+        <p class="fe-rel-sub">Discover more titles with similar tags, genres, or categories.</p>
+        <div class="fe-rel-list" id="feRelatedList"></div>
+      </div>
     </aside>
+
   </main>
   <footer class="ae-product-footer"><span>RAGE Store · Discover your next favourite.</span><span>Publisher details and download availability may change.</span></footer>
 </div>
@@ -148,6 +154,53 @@ function openWatchPrompt(url, title) {
   document.getElementById("feGotYes").href = "fistengine://watch?url=" + encodeURIComponent(url) + "&title=" + encodeURIComponent(title);
   document.getElementById("feGotModal").classList.add("open");
 }
+(async function loadRelatedSidebar() {
+  const widget = document.getElementById("feRelatedWidget");
+  const listEl = document.getElementById("feRelatedList");
+  if (!widget || !listEl) return;
+  const currentCol = "watch_entertainment";
+  const currentSlug = "watch/king.html";
+  const currentCat = "movies";
+  const currentTags = new Set(["action","thriller","mentor","tragedy","family conflict","dead family","revenge killing","revenge murderer","fighters","guns","woman fighters","admiring","appreciative","cheerful","medical crime","globetrotting adventure","epic","download king","hi","king","किंग","anime"]);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+  try {
+    const res = await fetch("../data/catalog.json");
+    if (!res.ok) return;
+    const cat = await res.json();
+    const pool = Array.isArray(cat[currentCol]) ? cat[currentCol] : [];
+    const scored = pool
+      .filter(p => p && p.staticUrl && p.staticUrl !== currentSlug)
+      .map(p => {
+        const pTags = Array.isArray(p.tags) ? p.tags.map(t => String(t).toLowerCase().trim()) : [];
+        let score = 0;
+        pTags.forEach(t => { if (currentTags.has(t)) score += 3; });
+        if (currentCat && String(p.category || "").toLowerCase() === currentCat) score += 2;
+        return { item: p, score };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 6)
+      .map(x => x.item);
+    if (!scored.length) return;
+    listEl.innerHTML = scored.map(p => {
+      const tName = p.name || p.title || "Untitled";
+      const img = p.icon || p.coverUrl || p.backgroundUrl || "../logo.png";
+      const meta = [p.year || p.version, p.quality || p.size, p.language || p.android || p.contentType].filter(Boolean).join(" · ");
+      const tagsTxt = Array.isArray(p.tags) && p.tags.length ? p.tags.slice(0, 3).join(", ") : (p.category || "");
+      return '<a class="fe-rel-card" href="../' + esc(p.staticUrl) + '">' +
+        '<img src="' + esc(img) + '" alt="' + esc(tName) + '" loading="lazy" onerror="this.src=\'../logo.png\'">' +
+        '<div class="fe-rel-body">' +
+          '<div class="fe-rel-top"><span class="fe-rel-cat">' + esc(p.category || "RAGE") + '</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>' +
+          '<div class="fe-rel-title">' + esc(tName) + '</div>' +
+          (meta ? '<div class="fe-rel-meta">' + esc(meta) + '</div>' : '') +
+          (tagsTxt ? '<div class="fe-rel-tags"><i class="fa-solid fa-tag"></i>' + esc(tagsTxt) + '</div>' : '') +
+          '<p class="fe-rel-desc">' + esc(p.description || "") + '</p>' +
+        '</div>' +
+      '</a>';
+    }).join("");
+    widget.hidden = false;
+  } catch (_) {}
+})();
 </script>
+
 </body>
 </html>
