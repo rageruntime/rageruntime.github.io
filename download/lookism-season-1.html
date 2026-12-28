@@ -136,14 +136,33 @@ Plot &amp; Progression
 <div class="fe-got-backdrop" id="feGotModal" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="fe-got-modal">
     <button type="button" class="fe-got-close" onclick="document.getElementById('feGotModal').classList.remove('open')"><i class="fa-solid fa-xmark"></i></button>
-    <h2 style="margin:0 0 10px;">Launch in RAGE?</h2>
-    <p style="margin:0;color:#a8b9ce;">Streaming <strong id="feGotName" style="color:#fff;">this title</strong> requires the RAGE PC App.</p>
+    <div class="fe-got-head">
+      <img class="fe-got-logo" src="../logo.png" alt="RAGE" onerror="this.src='../favicon.png'">
+      <div>
+        <div class="fe-got-kicker">RAGE DESKTOP CLIENT</div>
+        <h2>Launch in RAGE?</h2>
+      </div>
+    </div>
+    <p class="fe-got-copy">Streaming <strong id="feGotName" style="color:#fff;">this title</strong> requires the <strong style="color:#fff;">RAGE PC App</strong>. Is RAGE already installed on your computer?</p>
     <div class="fe-got-actions">
-      <a href="#" id="feGotYes" class="fe-got-choice yes"><strong>Yes, Open RAGE</strong><span style="font-size:11px;color:#8fa2b8;">Launch installed PC app</span></a>
-      <a href="../rage-download.html" class="fe-got-choice no"><strong>No, Download Client</strong><span style="font-size:11px;color:#8fa2b8;">Get RAGE for Windows PC</span></a>
+      <a href="#" id="feGotYes" class="fe-got-choice yes">
+        <div class="fe-got-choice-top"><i class="fa-solid fa-play"></i><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        <strong>Yes, Open RAGE</strong>
+        <span>Launch installed PC app &amp; play</span>
+      </a>
+      <a href="../rage-download.html" class="fe-got-choice no">
+        <div class="fe-got-choice-top"><i class="fa-solid fa-download"></i><i class="fa-solid fa-arrow-right"></i></div>
+        <strong>No, Download Client</strong>
+        <span>Get RAGE for Windows PC</span>
+      </a>
+    </div>
+    <div class="fe-got-foot">
+      <span>RAGE STREAM PROTOCOL</span>
+      <span>Powered by RAGE</span>
     </div>
   </div>
 </div>
+
 <script>
 function switchMedia(kind, src, btn) {
   const stage = document.getElementById("detailsVideoStage");
