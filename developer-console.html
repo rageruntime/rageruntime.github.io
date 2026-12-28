@@ -983,12 +983,14 @@ async function saveApp() {
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp()
         });
-                const submittedName = data.name;
-        const futureUrl = `https://github.io{data.staticUrl}`;
+                        const submittedName = data.name;
+        const domain = ["rageruntime", "github", "io"].join(".");
+        const futureUrl = `https://${domain}/${data.staticUrl}`;
         clearForm(false);
         maxUnlockedStep = 1;
         goToStep(1, false);
         showSuccessModal(submittedName, futureUrl);
+
 
     } catch (error) {
         console.error("Firestore error:", error);
@@ -1006,11 +1008,14 @@ async function saveApp() {
 
 function showSuccessModal(productName, futureUrl = "") {
     const modal = document.getElementById("successModal");
+    const title = document.getElementById("successTitle");
     const description = document.getElementById("successDescription");
-    description.textContent = `Thank you. The listing for “${productName}” has been received. Once approved by an admin, its static storefront page will be generated at ${futureUrl}.`;
+    if (title) title.textContent = "Listing Submitted — In Review";
+    description.textContent = `Thank you! “${productName}” is now in review and will be added to the store within 24 hours (${futureUrl}).`;
     modal.hidden = false;
     document.getElementById("addAnotherBtn").focus();
 }
+
 
 
 function closeSuccessModal() {
