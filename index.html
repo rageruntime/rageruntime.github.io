@@ -11049,5 +11049,160 @@ renderTopHeroBanner();
   @media (max-width: 850px) { #entertainmentGlobalResults { scroll-margin-top: 106px; } }
 </style>
 
+<style>
+.fe-steam-search-host {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: min(100%, 460px) !important;
+  min-width: 320px !important;
+  height: 44px !important;
+  padding: 0 14px !important;
+  background: linear-gradient(90deg, #22394f, #2d4e6d) !important;
+  border: 1.5px solid #5698c7 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .14) !important;
+  transition: border-color .2s, box-shadow .2s, background .2s !important;
+}
+.fe-steam-search-host:focus-within {
+  background: linear-gradient(90deg, #27445e, #345c80) !important;
+  border-color: #6ce7dc !important;
+  box-shadow: 0 0 20px rgba(108, 231, 220, .34), inset 0 1px 0 rgba(255, 255, 255, .2) !important;
+}
+.fe-steam-search-host i,
+.fe-steam-search-host svg {
+  color: #6ce7dc !important;
+  font-size: 15px !important;
+  flex: none !important;
+}
+.fe-steam-search-host input {
+  width: 100% !important;
+  height: 100% !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+}
+.fe-steam-search-host input::placeholder {
+  color: #b4d2eb !important;
+  opacity: 1 !important;
+}
+@media (max-width: 768px) {
+  .fe-steam-search-host {
+    min-width: 0 !important;
+    width: 100% !important;
+    height: 42px !important;
+  }
+}
+.fe-steam-dd {
+
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 4500;
+  background: linear-gradient(180deg, #1b2838, #141e2b);
+  border: 1px solid #3d5a78; box-shadow: 0 18px 44px rgba(0,0,0,.78);
+  padding: 10px; color: #dbe7f5; font-family: Inter, system-ui, sans-serif;
+}
+.fe-steam-dd[hidden] { display: none !important; }
+.fe-steam-dd-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; font-weight: 700; color: #8fb3d4; padding: 2px 4px 8px;
+}
+.fe-steam-dd-spin {
+  display: inline-flex; align-items: center; gap: 6px; color: #6ce7dc; font-size: 11px;
+}
+.fe-steam-dd-list { display: grid; gap: 5px; }
+.fe-steam-dd-row {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: center;
+  padding: 6px 8px; background: rgba(42, 71, 94, .42); border: 1px solid transparent;
+  text-decoration: none; color: #fff; transition: background .15s, border-color .15s;
+}
+.fe-steam-dd-row:hover {
+  background: rgba(102, 192, 244, .22); border-color: rgba(108, 231, 220, .45);
+}
+.fe-steam-dd-row img {
+  width: 96px; height: 46px; object-fit: cover; background: #0d1520; display: block;
+}
+.fe-steam-dd-title {
+  font-size: 13px; font-weight: 700; color: #f4f8ff;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fe-steam-dd-sub {
+  font-size: 11px; color: #9ec0de; margin-top: 2px;
+}
+</style>
+<script>
+(function initSteamStoreDropdown() {
+  const input = document.querySelector('input[placeholder*="Search the store" i], #searchInput');
+  if (!input) return;
+    const host = input.closest('.search-box, .header-search, .search-wrap') || input.parentElement;
+  if (!host) return;
+  host.classList.add("fe-steam-search-host");
+
+
+  const dd = document.createElement("div");
+  dd.className = "fe-steam-dd";
+  dd.hidden = true;
+  host.appendChild(dd);
+
+  let timer = null;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+
+  function getAllPool() {
+    const store = Array.isArray(window.apkCityApps) ? window.apkCityApps : [];
+    const dl = typeof downloadEntertainmentItems !== "undefined" && Array.isArray(downloadEntertainmentItems) ? downloadEntertainmentItems : [];
+    const wt = typeof watchEntertainmentItems !== "undefined" && Array.isArray(watchEntertainmentItems) ? watchEntertainmentItems : [];
+    return [...store, ...dl, ...wt];
+  }
+
+  function renderResults(q) {
+    const pool = getAllPool();
+    const hits = pool.filter(item => {
+      const hay = [
+        item.name, item.title, item.category, item.developer,
+        ...(Array.isArray(item.tags) ? item.tags : [])
+      ].filter(Boolean).join(" ").toLowerCase();
+      return hay.includes(q);
+    }).slice(0, 5);
+
+    if (!hits.length) {
+      dd.innerHTML = '<div class="fe-steam-dd-head"><span>No matching titles found</span></div>';
+      return;
+    }
+
+    dd.innerHTML =
+      '<div class="fe-steam-dd-head"><span>Search results</span><span>Top ' + hits.length + ' matches</span></div>' +
+      '<div class="fe-steam-dd-list">' +
+      hits.map(item => {
+        const title = item.name || item.title || "Untitled";
+        const thumb = item.backgroundUrl || (item.screenshots && item.screenshots[0]) || item.icon || item.coverUrl || "logo.png";
+        const sub = item.price || item.size || [item.category, item.year || item.version].filter(Boolean).join(" · ") || "Free";
+        const href = typeof getStaticProductUrl === "function" ? getStaticProductUrl(item) : "#";
+        return '<a class="fe-steam-dd-row" href="' + esc(href) + '">' +
+          '<img src="' + esc(thumb) + '" alt="' + esc(title) + '" onerror="this.src=\\'logo.png\\'">' +
+          '<div><div class="fe-steam-dd-title">' + esc(title) + '</div><div class="fe-steam-dd-sub">' + esc(sub) + '</div></div>' +
+        '</a>';
+      }).join("") +
+      '</div>';
+  }
+
+  input.addEventListener("input", () => {
+    clearTimeout(timer);
+    const q = input.value.trim().toLowerCase();
+    if (!q) { dd.hidden = true; return; }
+    dd.hidden = false;
+    dd.innerHTML = '<div class="fe-steam-dd-head"><span class="fe-steam-dd-spin"><i class="fa-solid fa-circle-notch fa-spin"></i> Searching store...</span></div>';
+    timer = setTimeout(() => renderResults(q), 180);
+  });
+
+  input.addEventListener("focus", () => {
+    if (input.value.trim()) { dd.hidden = false; renderResults(input.value.trim().toLowerCase()); }
+  });
+
+  document.addEventListener("click", e => {
+    if (!host.contains(e.target)) dd.hidden = true;
+  });
+})();
+</script>
 </body>
 </html>
