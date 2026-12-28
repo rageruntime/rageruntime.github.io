@@ -58,7 +58,8 @@
       <div class="ae-product-hero-action">
         <a class="details-download" href="https://www.mp4moviez.software/dl.php?id=61144&amp;q=720&amp;title=Dune-(2021)-Hindi-Dubbed" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
         <div class="details-download-mirrors"><a class="details-download-mirror" href="https://www.mp4moviez.software/dl.php?id=61144&amp;q=240&amp;title=Dune-(2021)-Hindi-Dubbed" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> 240p</a><a class="details-download-mirror" href="https://www.mp4moviez.software/dl.php?id=61144&amp;q=360&amp;title=Dune-(2021)-Hindi-Dubbed" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> 360p</a><a class="details-download-mirror" href="https://www.mp4moviez.software/dl.php?id=61144&amp;q=480&amp;title=Dune-(2021)-Hindi-Dubbed" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> 480p</a></div>
-        
+                
+
         <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
       </div>
     </div>
@@ -94,8 +95,20 @@ The Setup &amp; The Trap
         <div class="details-screenshots"><img src="https://image.tmdb.org/t/p/w780/xS0g3s4blsiPmtpjjb7chFjI1ip.jpg" alt="Dune screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/h61Kc0NC7d90jNwXfBx5js7DnSQ.jpg" alt="Dune screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/8xNrXo8qmAeW3thE0pbvEnoHJYj.jpg" alt="Dune screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/qVgZu5BTx6pu4owCvVOm4zjTfOi.jpg" alt="Dune screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/zRKQW58MBEY078AxkHxEJzUskCl.jpg" alt="Dune screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/jYEW5xZkZk2WTrdbMGAPFuBqbDc.jpg" alt="Dune screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/h3HsfV8Kn9Sz2QWUYYdP5ya23hx.jpg" alt="Dune screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/lzWHmYdfeFiMIY4JaMmtR7GEli3.jpg" alt="Dune screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/jKhsC3yguywiKF1XA6OlslFhlwT.jpg" alt="Dune screenshot" loading="lazy" onerror="this.remove()"><img src="https://image.tmdb.org/t/p/w780/1httqnYN5eMIkuxibCkRzInUvoS.jpg" alt="Dune screenshot" loading="lazy" onerror="this.remove()"></div>
       </section>
     </div>
-    <aside class="fe-mm-sidebar">
+        <aside class="fe-mm-sidebar">
+            <div class="fe-mm-widget">
+        <h4 class="fe-mm-widget-title">Search Download Ent</h4>
+        <form class="fe-mm-search-form" id="feSidebarSearchForm">
+          <input type="search" id="feSidebarSearchInput" placeholder="Search movies, anime, series..." aria-label="Search" autocomplete="off">
+          <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+        <p class="fe-mm-search-hint" id="feSidebarSearchHint">Search across Download Entertainment titles.</p>
+        <div class="fe-mm-search-results" id="feSidebarSearchResults" hidden></div>
+      </div>
+
       
+      
+
       <div class="fe-mm-widget">
         <h4 class="fe-mm-widget-title">About RAGE</h4>
         <p class="fe-mm-about-copy">RAGE brings games, apps, PC software and entertainment together in one place. Explore titles, check available details and previews, and discover something new.</p>
@@ -189,10 +202,50 @@ function openWatchPrompt(url, title) {
   const currentTags = new Set(["science fiction","adventure","empire","future","army","based on novel or book","prophecy","dystopia","emperor","sand","spice","chosen one","hallucinogen","treason","baron","revenge","premonition","betrayal","space","water shortage","creature","desert","knife fight","destiny","giant worm","space opera","sand dune","messiah","complex","mother son relationship","giant creature","en","dune","anime"]);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
   try {
-    const res = await fetch("../data/catalog.json");
+        const res = await fetch("../data/catalog.json");
     if (!res.ok) return;
     const cat = await res.json();
     const pool = Array.isArray(cat[currentCol]) ? cat[currentCol] : [];
+
+    // Wire up live & Enter search within this exact section
+    const sForm = document.getElementById("feSidebarSearchForm");
+    const sInput = document.getElementById("feSidebarSearchInput");
+    const sBox = document.getElementById("feSidebarSearchResults");
+    const sHint = document.getElementById("feSidebarSearchHint");
+    const runSectionSearch = (limit = 6) => {
+      const q = (sInput?.value || "").trim().toLowerCase();
+      if (!q) {
+        if (sBox) { sBox.hidden = true; sBox.innerHTML = ""; }
+        if (sHint) sHint.hidden = false;
+        return;
+      }
+      if (sHint) sHint.hidden = true;
+      const matches = pool.filter(p => {
+        const hay = [
+          p.name, p.title, p.category, p.developer, p.language, p.year,
+          ...(Array.isArray(p.tags) ? p.tags : [])
+        ].filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      }).slice(0, limit);
+      if (!sBox) return;
+      sBox.hidden = false;
+      if (!matches.length) {
+        sBox.innerHTML = '<div class="fe-mm-sr-empty">No matching titles found in this section.</div>';
+        return;
+      }
+      sBox.innerHTML = matches.map(p => {
+        const n = p.name || p.title || "Untitled";
+        const im = p.icon || p.coverUrl || p.backgroundUrl || "../logo.png";
+        const mt = [p.category, p.year || p.version, p.quality || p.size].filter(Boolean).join(" · ");
+        return '<a class="fe-mm-sr-item" href="../' + esc(p.staticUrl) + '">' +
+          '<img src="' + esc(im) + '" alt="' + esc(n) + '" onerror="this.src=\'../logo.png\'">' +
+          '<div class="fe-mm-sr-info"><div class="fe-mm-sr-title">' + esc(n) + '</div><div class="fe-mm-sr-meta">' + esc(mt) + '</div></div>' +
+        '</a>';
+      }).join("");
+    };
+    sInput?.addEventListener("input", () => runSectionSearch(6));
+    sForm?.addEventListener("submit", e => { e.preventDefault(); runSectionSearch(15); });
+
     const scored = pool
       .filter(p => p && p.staticUrl && p.staticUrl !== currentSlug)
       .map(p => {
