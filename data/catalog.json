@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T08:38:29.110Z",
+  "updatedAt": "2026-12-28T08:39:14.886Z",
   "apps": [
     {
       "id": "WjFBbCYFIKlxPoBwQXFs",
@@ -1125,28 +1125,8 @@
     },
     {
       "id": "j0lBv9anhq7laceRBbXq",
-      "videos": [
-        "https://youtu.be/yDm6PAgNohU?si=ONhVk3Ru6t_jFPFH",
-        "https://appexiodev.github.io/database/inside-trailer-appexiodevs.mp4"
-      ],
-      "description": "INSIDE is a critically acclaimed 2.5D puzzle-platformer video game developed and published by Playdead.\n\nGame Overview\n\n• Plot: You control a young, hunted boy who finds himself pulled into the center of a dark, dystopian project where sinister human experiments and mind-control operations take place.\n• Gameplay: The game features a minimalist style with no dialogue, HUD, or explicit instructions. Progress relies on environmental puzzles, stealth mechanics, platforming, and a unique mind-control mechanic.",
-      "featured": false,
-      "downloads": "Windows 8/10/11",
-      "name": "INSIDE",
-      "detailsBackground": "https://images7.alphacoders.com/714/thumb-1920-714362.jpg",
-      "whatsNew": "",
-      "screenshots": [
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGS-tTZIAxqP0gzLnmlf4cQ1E823yE-4nb5GgKl-T5Ag&s=10",
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZz0DIwUVSiiEHA4C2N5kFyivAtGqx25JfCg-ANdLrkQ&s=10",
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdjtsCoT8G7ZukgA1CeJzcHd2CnYLWFcEJgDNFYy3rJA&s=10"
-      ],
-      "size": "1.08 GB",
-      "android": "PC",
-      "version": "V 5.0.4.29787",
-      "topHeroBanner": false,
-      "verified": true,
-      "apk": "https://ankergames.net/game/inside",
-      "rating": 4.8,
+      "category": "Games",
+      "gameModes": "",
       "homepageSection": "popular",
       "tags": [
         "inside",
@@ -1154,20 +1134,49 @@
         "inside horror game",
         "inside game"
       ],
-      "updatedAt": {
-        "type": "firestore/timestamp/1.0",
-        "seconds": 1797803316,
-        "nanoseconds": 609000000
-      },
-      "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202511/2413/5f96773e968fd6d1cfc685db6c5a5027232ca873a191039b.jpg",
       "createdAt": {
         "type": "firestore/timestamp/1.0",
         "seconds": 1794314334,
         "nanoseconds": 529000000
       },
+      "topHeroBanner": false,
+      "releaseDate": "",
+      "version": "V 5.0.4.29787",
+      "verified": true,
+      "homepage": "",
+      "description": "INSIDE is a critically acclaimed 2.5D puzzle-platformer video game developed and published by Playdead.\n\nGame Overview\n.\n• Plot: You control a young, hunted boy who finds himself pulled into the center of a dark, dystopian project where sinister human experiments and mind-control operations take place.\n• Gameplay: The game features a minimalist style with no dialogue, HUD, or explicit instructions. Progress relies on environmental puzzles, stealth mechanics, platforming, and a unique mind-control mechanic.",
+      "name": "INSIDE",
+      "rating": 4.8,
+      "icon": "https://image.api.playstation.com/vulcan/ap/rnd/202511/2413/5f96773e968fd6d1cfc685db6c5a5027232ca873a191039b.jpg",
+      "gameEngine": "",
+      "videos": [
+        "https://youtu.be/yDm6PAgNohU?si=ONhVk3Ru6t_jFPFH",
+        "https://appexiodev.github.io/database/inside-trailer-appexiodevs.mp4"
+      ],
       "developer": "Playdead",
-      "category": "Games",
-      "contentType": "PC Software",
+      "franchise": "",
+      "updatedAt": {
+        "type": "firestore/timestamp/1.0",
+        "seconds": 1798447151,
+        "nanoseconds": 994000000
+      },
+      "igdbId": "",
+      "storyline": "",
+      "ageRating": "",
+      "whatsNew": "",
+      "android": "PC",
+      "size": "1.08 GB",
+      "contentType": "Games",
+      "screenshots": [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGS-tTZIAxqP0gzLnmlf4cQ1E823yE-4nb5GgKl-T5Ag&s=10",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZz0DIwUVSiiEHA4C2N5kFyivAtGqx25JfCg-ANdLrkQ&s=10",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdjtsCoT8G7ZukgA1CeJzcHd2CnYLWFcEJgDNFYy3rJA&s=10"
+      ],
+      "publisher": "",
+      "featured": false,
+      "apk": "https://ankergames.net/game/inside",
+      "downloads": "Windows 8/10/11",
+      "detailsBackground": "https://images7.alphacoders.com/714/thumb-1920-714362.jpg",
       "collectionType": "apps",
       "staticUrl": "products/inside.html"
     },
