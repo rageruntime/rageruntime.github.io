@@ -88,3 +88,69 @@
     }
   }, 1000);
 })();
+
+/* ============================================================================
+   AUTO-MASK HREFS TO HIDE BROWSER BOTTOM-LEFT URL PREVIEW
+============================================================================ */
+(function maskAllPreviewLinks() {
+  const TARGET_SELECTOR = [
+    ".details-download",
+    ".details-download-mirror",
+    ".details-official-link",
+    ".fe-rel-card",
+    ".fe-mm-sr-item",
+    ".fe-steam-dd-row",
+    ".link-get",
+    ".link-back"
+  ].join(",");
+
+  function stripHref(el) {
+    if (!el || el.tagName !== "A" || !el.hasAttribute("href")) return;
+    const rawHref = el.getAttribute("href");
+    if (!rawHref || rawHref === "#") return;
+    el.dataset.feUrl = rawHref;
+    if (el.getAttribute("target") === "_blank") el.dataset.feBlank = "1";
+    el.removeAttribute("href");
+    el.style.cursor = "pointer";
+  }
+
+  function scanLinks(root = document) {
+    root.querySelectorAll(TARGET_SELECTOR).forEach(stripHref);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => scanLinks());
+  } else {
+    scanLinks();
+  }
+
+  const obs = new MutationObserver(mutations => {
+    mutations.forEach(m => {
+      m.addedNodes.forEach(node => {
+        if (node.nodeType === 1) {
+          if (node.matches && node.matches(TARGET_SELECTOR)) stripHref(node);
+          scanLinks(node);
+        }
+      });
+    });
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-fe-url]");
+    if (!el) return;
+    e.preventDefault();
+    const dest = el.dataset.feUrl;
+    if (!dest) return;
+    if (dest.startsWith("javascript:")) {
+      if (dest.includes("history.back")) history.back();
+      return;
+    }
+    if (el.dataset.feBlank === "1") {
+      window.open(dest, "_blank", "noopener,noreferrer");
+    } else {
+      window.location.href = dest;
+    }
+  });
+})();
+
