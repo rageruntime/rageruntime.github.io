@@ -93,21 +93,13 @@
    AUTO-MASK HREFS TO HIDE BROWSER BOTTOM-LEFT URL PREVIEW
 ============================================================================ */
 (function maskAllPreviewLinks() {
-  const TARGET_SELECTOR = [
-    ".details-download",
-    ".details-download-mirror",
-    ".details-official-link",
-    ".fe-rel-card",
-    ".fe-mm-sr-item",
-    ".fe-steam-dd-row",
-    ".link-get",
-    ".link-back"
-  ].join(",");
+    const TARGET_SELECTOR = "a[href]";
 
   function stripHref(el) {
     if (!el || el.tagName !== "A" || !el.hasAttribute("href")) return;
     const rawHref = el.getAttribute("href");
-    if (!rawHref || rawHref === "#") return;
+    if (!rawHref || rawHref === "#" || rawHref.startsWith("fistengine://")) return;
+
     el.dataset.feUrl = rawHref;
     if (el.getAttribute("target") === "_blank") el.dataset.feBlank = "1";
     el.removeAttribute("href");
