@@ -11249,5 +11249,33 @@ renderTopHeroBanner();
 })();
 </script>
 
+<script>
+document.addEventListener("click", function (e) {
+  const btn = e.target.closest("a, button");
+  if (!btn) return;
+  const label = (btn.textContent || "").trim().toLowerCase();
+  if (label !== "get it now") return;
+
+  const heroBox = btn.closest("section, .hero, .spotlight, [class*='hero' i], [class*='spotlight' i]") || document.body;
+  const headingEl = heroBox.querySelector("h1, h2, [class*='title' i]");
+  const heroTitle = (headingEl?.textContent || "").trim().toLowerCase();
+
+  const entList = (typeof downloadEntertainmentItems !== "undefined" && Array.isArray(downloadEntertainmentItems))
+    ? downloadEntertainmentItems
+    : (staticCatalogCache?.entertainment || []);
+
+  const matched = entList.find(item =>
+    item &&
+    item.desktopOnlyDownload === true &&
+    (!heroTitle || String(item.title || item.name || "").trim().toLowerCase() === heroTitle)
+  );
+
+  if (matched) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.location.href = "download-restricted-to-app.html";
+  }
+}, true);
+</script>
 </body>
 </html>
