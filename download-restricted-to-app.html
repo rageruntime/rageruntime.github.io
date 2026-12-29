@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAGE Desktop Required — RAGE</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root {
+  color-scheme: dark;
+  --ink: #080b13;
+  --text: #f4f7ff;
+  --muted: #a8b9ce;
+  --teal: #6ce7dc;
+  --amber: #ffc266;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(108, 231, 220, 0.10), transparent 36%),
+    radial-gradient(ellipse at 85% 85%, rgba(124, 140, 255, 0.09), transparent 38%),
+    var(--ink);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+a { color: inherit; text-decoration: none; }
+
+/* Sticky RAGE Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  padding: 0 clamp(18px, 4vw, 48px);
+  border-bottom: 1px solid rgba(211, 226, 255, 0.12);
+  background: rgba(9, 14, 25, 0.82);
+  backdrop-filter: blur(22px);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+}
+.brand img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+/* Main Stage & Sharp RAGE Protocol Box */
+.stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+}
+.rage-box {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 560px);
+  padding: 30px 30px 22px;
+  background: linear-gradient(155deg, #131c2e, #0a101c);
+  border: 1px solid rgba(108, 231, 220, 0.28);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+}
+.rage-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #6ce7dc, #7c8cff, #a4d007);
+}
+.box-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.warn-icon {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 194, 102, 0.36);
+  background: rgba(255, 194, 102, 0.08);
+  color: var(--amber);
+  font-size: 24px;
+}
+.box-kicker {
+  color: var(--amber);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.box-head h1 {
+  margin: 0;
+  font-size: clamp(20px, 2.8vw, 24px);
+  font-weight: 850;
+  color: #ffffff;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+}
+.box-copy {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.box-copy strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Clean Touchable Link Row */
+.link-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.link-get {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--teal);
+  font-size: 13.5px;
+  font-weight: 800;
+  transition: color 0.18s, transform 0.18s;
+}
+.link-get:hover {
+  color: #ffffff;
+  transform: translateX(2px);
+}
+.link-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #93a7c2;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: color 0.18s;
+}
+.link-back:hover {
+  color: #ffffff;
+}
+
+.box-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #7e92ad;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+}
+
+.footer {
+  text-align: center;
+  padding: 18px;
+  border-top: 1px solid rgba(211, 226, 255, 0.08);
+  color: #73829c;
+  font-size: 11px;
+}
+
+@media (max-width: 520px) {
+  .rage-box { padding: 24px 18px 18px; }
+  .link-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .box-foot { flex-direction: column; gap: 4px; text-align: center; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <img src="https://rageruntime.github.io/logo.png" alt="RAGE" onerror="this.src='favicon.png'">
+    <span>RAGE</span>
+  </a>
+</header>
+
+<main class="stage">
+  <section class="rage-box" role="alert">
+        <div class="box-head">
+      <div class="warn-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div>
+        <div class="box-kicker">RAGE DESKTOP CLIENT REQUIRED</div>
+        <h1>Available in RAGE Desktop Only</h1>
+      </div>
+    </div>
+
+    <p class="box-copy">
+      Some downloads are restricted to the <strong>RAGE Desktop</strong> only, To download this content, use <strong>RAGE Desktop</strong>.
+    </p>
+
+    <div class="link-bar">
+      <a class="link-get" href="rage-download.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Get RAGE Desktop</span>
+      </a>
+      <a class="link-back" href="javascript:history.back()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Go Back</span>
+      </a>
+    </div>
+
+
+    <div class="box-foot">
+      <span>RAGE DOWNLOAD PROTOCOL</span>
+      <span>Powered by RAGE</span>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  © 2026 RAGE · Runtime for Apps, Games &amp; Entertainment
+</footer>
+</body>
+</html>
