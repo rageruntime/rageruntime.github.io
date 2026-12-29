@@ -11254,56 +11254,73 @@ renderTopHeroBanner();
   const restrictedTitles = new Set();
   const restrictedUrls = new Set();
 
-  function norm(str) {
-    return String(str || "").trim().toLowerCase();
+  const norm = s => String(s || "").trim().toLowerCase();
+
+  function registerItem(item) {
+    if (!item || item.desktopOnlyDownload !== true) return;
+    const t = norm(item.title || item.name);
+    if (t) restrictedTitles.add(t);
+    [item.downloadUrl, item.apk, ...(Array.isArray(item.downloadLinks) ? item.downloadLinks.map(l => typeof l === "object" ? l.url : l) : [])]
+      .filter(Boolean)
+      .forEach(u => restrictedUrls.add(String(u).trim()));
   }
 
-  function isRestrictedHero(btn) {
-    const href = btn.getAttribute("href") || "";
-    if (href && restrictedUrls.has(href.trim())) return true;
-    const heroBox = btn.closest("section, .hero, .spotlight, [class*='hero' i], [class*='spotlight' i], [class*='banner' i]") || document.body;
-    const headings = heroBox.querySelectorAll("h1, h2, h3, [class*='title' i]");
-    for (const h of headings) {
+  function isRestrictedContext(el) {
+    if (!el) return false;
+    const u = (el.getAttribute("href") || el.dataset?.feUrl || "").trim();
+    if (u && restrictedUrls.has(u)) return true;
+    const onclk = el.getAttribute("onclick") || "";
+    for (const rUrl of restrictedUrls) {
+      if (rUrl && onclk.includes(rUrl)) return true;
+    }
+    const box = el.closest("section, article, [class*='hero' i], [class*='spotlight' i], [class*='banner' i]") || document.body;
+    const titles = box.querySelectorAll("h1, h2, h3, [class*='title' i]");
+    for (const h of titles) {
       if (restrictedTitles.has(norm(h.textContent))) return true;
     }
     return false;
   }
 
-  function patchHeroButtons() {
+  function patchButtons() {
     document.querySelectorAll("a, button").forEach(btn => {
-      if (norm(btn.textContent) === "get it now" && isRestrictedHero(btn)) {
-        if (btn.tagName === "A") {
-          btn.setAttribute("href", "download-restricted-to-app.html");
-          btn.removeAttribute("target");
-        }
+      if (norm(btn.textContent).includes("get it now") && isRestrictedContext(btn)) {
+        btn.dataset.feRestricted = "1";
+        btn.dataset.feUrl = "download-restricted-to-app.html";
+        delete btn.dataset.feBlank;
+        btn.removeAttribute("onclick");
+        btn.removeAttribute("target");
+        if (btn.tagName === "A") btn.removeAttribute("href");
       }
     });
   }
 
+  // 1. Load from catalog.json
   fetch(`data/catalog.json?v=${Date.now()}`, { cache: "no-store" })
     .then(r => r.ok ? r.json() : null)
     .then(cat => {
-      const list = Array.isArray(cat?.entertainment) ? cat.entertainment : [];
-      list.forEach(item => {
-        if (item && item.desktopOnlyDownload === true) {
-          const t = norm(item.title || item.name);
-          if (t) restrictedTitles.add(t);
-          if (item.downloadUrl) restrictedUrls.add(String(item.downloadUrl).trim());
-          if (item.apk) restrictedUrls.add(String(item.apk).trim());
-        }
-      });
-      patchHeroButtons();
+      (cat?.entertainment || []).forEach(registerItem);
+      patchButtons();
     })
     .catch(() => {});
 
-  const observer = new MutationObserver(patchHeroButtons);
-  observer.observe(document.body, { childList: true, subtree: true });
+  // 2. Intercept window.open if called with a restricted download URL
+  const origOpen = window.open;
+  window.open = function (url, ...rest) {
+    if (url && restrictedUrls.has(String(url).trim())) {
+      window.location.href = "download-restricted-to-app.html";
+      return null;
+    }
+    return origOpen.call(this, url, ...rest);
+  };
 
+  // 3. Watch DOM updates when Top Hero Banner renders or rotates
+  new MutationObserver(patchButtons).observe(document.body, { childList: true, subtree: true });
+
+  // 4. Capture-phase click guard
   document.addEventListener("click", function (e) {
     const btn = e.target.closest("a, button");
     if (!btn) return;
-    if (norm(btn.textContent) !== "get it now") return;
-    if (isRestrictedHero(btn)) {
+    if (btn.dataset.feRestricted === "1" || (norm(btn.textContent).includes("get it now") && isRestrictedContext(btn))) {
       e.preventDefault();
       e.stopImmediatePropagation();
       window.location.href = "download-restricted-to-app.html";
@@ -11311,6 +11328,7 @@ renderTopHeroBanner();
   }, true);
 })();
 </script>
+
 
 </body>
 </html>
