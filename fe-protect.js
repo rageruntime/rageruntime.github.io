@@ -116,17 +116,17 @@
     scanLinks();
   }
 
-  const obs = new MutationObserver(mutations => {
-    mutations.forEach(m => {
-      m.addedNodes.forEach(node => {
-        if (node.nodeType === 1) {
-          if (node.matches && node.matches(TARGET_SELECTOR)) stripHref(node);
-          scanLinks(node);
-        }
-      });
+    let scanQueued = false;
+  const obs = new MutationObserver(() => {
+    if (scanQueued) return;
+    scanQueued = true;
+    requestAnimationFrame(() => {
+      scanQueued = false;
+      scanLinks();
     });
   });
-  obs.observe(document.documentElement, { childList: true, subtree: true });
+  obs.observe(document.body || document.documentElement, { childList: true, subtree: true });
+
 
   document.addEventListener("click", e => {
     const el = e.target.closest("[data-fe-url]");
