@@ -11250,32 +11250,67 @@ renderTopHeroBanner();
 </script>
 
 <script>
-document.addEventListener("click", function (e) {
-  const btn = e.target.closest("a, button");
-  if (!btn) return;
-  const label = (btn.textContent || "").trim().toLowerCase();
-  if (label !== "get it now") return;
+(function initRestrictedHeroRedirect() {
+  const restrictedTitles = new Set();
+  const restrictedUrls = new Set();
 
-  const heroBox = btn.closest("section, .hero, .spotlight, [class*='hero' i], [class*='spotlight' i]") || document.body;
-  const headingEl = heroBox.querySelector("h1, h2, [class*='title' i]");
-  const heroTitle = (headingEl?.textContent || "").trim().toLowerCase();
-
-  const entList = (typeof downloadEntertainmentItems !== "undefined" && Array.isArray(downloadEntertainmentItems))
-    ? downloadEntertainmentItems
-    : (staticCatalogCache?.entertainment || []);
-
-  const matched = entList.find(item =>
-    item &&
-    item.desktopOnlyDownload === true &&
-    (!heroTitle || String(item.title || item.name || "").trim().toLowerCase() === heroTitle)
-  );
-
-  if (matched) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    window.location.href = "download-restricted-to-app.html";
+  function norm(str) {
+    return String(str || "").trim().toLowerCase();
   }
-}, true);
+
+  function isRestrictedHero(btn) {
+    const href = btn.getAttribute("href") || "";
+    if (href && restrictedUrls.has(href.trim())) return true;
+    const heroBox = btn.closest("section, .hero, .spotlight, [class*='hero' i], [class*='spotlight' i], [class*='banner' i]") || document.body;
+    const headings = heroBox.querySelectorAll("h1, h2, h3, [class*='title' i]");
+    for (const h of headings) {
+      if (restrictedTitles.has(norm(h.textContent))) return true;
+    }
+    return false;
+  }
+
+  function patchHeroButtons() {
+    document.querySelectorAll("a, button").forEach(btn => {
+      if (norm(btn.textContent) === "get it now" && isRestrictedHero(btn)) {
+        if (btn.tagName === "A") {
+          btn.setAttribute("href", "download-restricted-to-app.html");
+          btn.removeAttribute("target");
+        }
+      }
+    });
+  }
+
+  fetch(`data/catalog.json?v=${Date.now()}`, { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(cat => {
+      const list = Array.isArray(cat?.entertainment) ? cat.entertainment : [];
+      list.forEach(item => {
+        if (item && item.desktopOnlyDownload === true) {
+          const t = norm(item.title || item.name);
+          if (t) restrictedTitles.add(t);
+          if (item.downloadUrl) restrictedUrls.add(String(item.downloadUrl).trim());
+          if (item.apk) restrictedUrls.add(String(item.apk).trim());
+        }
+      });
+      patchHeroButtons();
+    })
+    .catch(() => {});
+
+  const observer = new MutationObserver(patchHeroButtons);
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest("a, button");
+    if (!btn) return;
+    if (norm(btn.textContent) !== "get it now") return;
+    if (isRestrictedHero(btn)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href = "download-restricted-to-app.html";
+    }
+  }, true);
+})();
 </script>
+
 </body>
 </html>
