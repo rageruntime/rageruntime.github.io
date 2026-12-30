@@ -20,14 +20,14 @@
 <link rel="stylesheet" href="../product-page.css">
 </head>
 <body>
-<div class="ae-product-page">
+<div class="ae-product-page fe-product-page-v2">
   <div class="ae-product-background"><img src="https://cdn.hashnode.com/res/hashnode/image/upload/v1727110630251/e6f9fa02-a2e6-4786-b720-8f66c9eab884.webp" alt="" onerror="this.parentElement.style.display='none'"><div class="ae-product-background-shade"></div></div>
     <header class="ae-product-topbar">
     <a class="ae-product-brand" href="../index.html"><img src="../logo.png" alt="RAGE" data-fb="../favicon.png" onerror="this.src=this.dataset.fb"><span>RAGE</span></a>
     <div class="fe-nav-search" id="feNavSearchWrap">
       <form class="fe-nav-search-box" id="feSidebarSearchForm">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="feSidebarSearchInput" placeholder="Search the store..." autocomplete="off">
+        <input type="search" id="feSidebarSearchInput" placeholder="Search products, publishers, categories or tags..." aria-label="Search products by name, publisher, category or tag" autocomplete="off">
       </form>
       <div class="fe-nav-search-dd" id="feSidebarSearchDropdown" hidden></div>
     </div>
@@ -35,7 +35,7 @@
 
     <main class="ae-product-main">
     <nav class="fe-lib-crumb" aria-label="Breadcrumb">
-      <a href="../index.html">RAGE LIBRARY</a>
+      <a href="../index.html">RAGE</a>
       <i class="fa-solid fa-chevron-right"></i>
       <a href="../index.html">PRODUCTS</a>
       <i class="fa-solid fa-chevron-right"></i>
@@ -49,22 +49,24 @@
       </div>
       <div class="fe-rg-info">
         <div class="fe-rg-top-card">
-          <img class="fe-rg-poster" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAJQAvAMBEQACEQEDEQH/xAAcAAEAAgMBAQEAAAAAAAAAAAAAAQUDBAYHAgj/xAA9EAABAwMBBQUGBQIEBwAAAAABAAIDBAURIQYSMUFhEyJRcYEUMlKRocEHM0Jy0RUjU2Kx8ENEgpOiwvH/xAAbAQEAAgMBAQAAAAAAAAAAAAAABAUBAwYCB//EAC4RAAICAgIBAwMBCAMAAAAAAAABAgMEEQUhMRIiQQYyUWETFCMzQlJxkRWBof/aAAwDAQACEQMRAD8A9xQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEBCAIBlYAQErIIQEoAgCAIAgCAIAgCAIAgCAIAgCAIAgIKA0LtdaS1QGaslDB+lv6nHoFqsujCO2zXO2EF2cVXbe1kpcLfTxxN+KXvO+Q0CqrOTk/sRClnd6RojbC97wIqWu6GJuFF/5G5HhZcyzoduqthDa2ljlHxRndPy/+LdXy0l/MRujlP5R0FFtbbKnDXSPgeeUox9dQp1XJUz/QkRviy5hqIqgB0MrXj/KcqZG2E/tZtTTM62GQgCAIAgCAIAgCAIAgCAIAgCAhAQ4415LHjsHIbR7a09CHQW/dnqBoXA91p+6gX5qh1HyQbstR9sfJ5/WV1TcKgz1czpJDzJ4eXgqiyyU3tlZKbm9yMY14rQ9/ARkC1yTPa2bNNSz1H5EEkn7GErKrnJbRtjGb+DZ/ple0a0VRj9hWJY9v4NqrmvgRvqKN/ddNBIOWS1a/XZV86PW5ouaLai6U/vyCZvg8fdSq+Uvr/VG6NskXtHtjTv7tVC+M/E05CsKuZrl1NaNyuRdUt2oasf2alhJ/STgqxqzabOkzammbucgEaqSmjJKyAgJWQEAQBAEAQBAEBBQGjdbpSWqmNRXTCNg0Hi4+AWudkYLbNVlkYLcjzPaLbGtu5dBSl1NS8N0e+/zP8Kpvy5T6Xgp782VnUfBU262T12/I0tigZ78z/db06nyWmjEtveoI0xrb7ZZtprVT6GOeseP1Pf2TPQAZ+ququEjr3s27qj8GQ1VJE3ItdGGjm7fP/spT4rFgvBlTXwjUF/t9NMJGWim0/XvuwP8ApJIVXdiUp/w4m6Eop7aL6i2iprjutZUFjv8ADccfLCgWVWxJsLVI399zTkOcD1KjNyRsPszvezckDZGfDIA4L0rJGNFdXWuF0Tp6Fu45gzJBknTmWn7KPdjqXuh/o8SrXwVDFVy6Zr2ZG6c8dV5UmvB7WzfpLrW0ZHY1L934XHIUqrOvq+1mxTZ21hun9UpO0LQ2Rpw9vVdXg5iyYb+UbovZZhTjJKyAgCAIAgCAFAfJIAyeCA5Dabbakte/BRbtTVjTQ91nmVGtyYw6RAyc+NXS8nmtwuFVc6o1NdK6WU8zwA8AOQVTZa7HtlLO2VkvVIxMGXBuuumi1JbYit9HU3L+zN7FH3YaYmNrRpkjiT5ldnh0qupKJKtl/Sc7tBf6SxwF0pElQ7RkTT/r4LfKfpRspxpWP9Dza67TXS5vJdOYYuUcWgHrxUSb9TLSvHrgU7u84ucS5x4knJTSXkkaR1tj2A2guFpkvETWUNJGwvbLUSdmZAPBa5Si+jDQ2f2/vNne2OomNdStODFMcuH7XfyomRgV2rcfJ5cD2Sx3akvlviraJ29G8atPFp5grn7qJUy9LPDWi1o941cW7x3wvNW/UPg5qXdErxH+Xvnd8s6Kms0pPRH+SWrSz1o+l5PXXwdbsPA5kVVOfdlLQPTP8rqeDqlGMpv5Nte9HUBXxsJQBAEAQBAEBDvdKGGeU7X7a1FdPLR2p5ipGEtdK3Qy+R5BV998t6iUWZnyk/RDwcY3rx5qC9/JWf5MrVrNif4M8Eb5ZWRwtc6R7g1jWjUk8PqsJbkkvJshGTkvT5Lba6rmbKTSYdJutFS9mv8Acx3t3p1XY4k2qlGXk6t8HbGtWyW9nk21JldXNLySCziV7tPKi4rWtGPZfZ+t2mu8drtphFQ8FwMz91oA58M/JaJPS2Cz222GumxjqYXOalmjqt4RugeTwxnIIBHFYjPYKut2ivNfb4rfW3Komo4WhscLnd1oHAY5rPpQ2VK9f4M7PXfwSp6l9uuMhGKbtRhztGg41OVR8pFN9GuR3Ndc44Y3U9C/fc4EPnxoBzDf9+SobshQXpj5I8p6Khiq5HjezK3XgvB7Sb6LCloC8B83DkPFR53a8Flj4ja2ztLFUCWm7Lda0x6YaNF2HB5Sup9H9ovq/Zsswr00EoAgCAIAgCA+XjLCEZh+Dwe82GtslU+Gphf2TTiOXGj28jlVFtbi22ctdjTqb2ivCjs06aMrV4fR7XRbbNOa2+UZeQMuLQTwDi0hp9DgrZjSStWyfgOMb4uX5Mjw+OQskBD26OBGuV1qkutH16txnBNeCru9jortC5s8e68atkZoQUZCyeNpu7S0ziqvZW8WycT0DnSFhyySB269vXxC1uOygv4q+v7eyruTb1WT9pc3V9TMNN+oc+R3zP8AvRYWo9EKWNbHyjDBarhO4MhopnE8O6QvRmOPdJdROwsX4c1Lmx1O0MvsNOcHsG6zSjoP0jqVX5WfVRF/kjXTVXnyd/HMyGiit9BC2koIR3IGc+rjzJ5lcplZll0t/BAlc5ny1QH+pjwbFPC+V26xpJWqclHyb663N+0uqOiZAA5w3n88qDZa5eC5x8SNa3LybJx5eGFq02TGteC/sMBjifK7/iYx5DK7T6fxJU1ucvkrsqactFsF0RFJQBAEAQBAEBDvdK8yfpTYRyl0qfb3OY8Aw50aRoVwPIcnbkWPT0kWUcaKj7lvZy1x2WpZsyUruxfxxxaVijlJwWpLZWZXC1z7r6ObrbXW0BxUQu3eT2jLSrarKqv8M567BuofuXRrtzoQcdcrc9p9EdbXaL+K4UtwYG3AuhqsY9pDdHfvH3CtcXkte2Z1nF/UE6EoWdoyC01TwDSmGqaeBgka7Ppx+it4ZdU/DOtp5nEtW96I/pFyzj+n1P8A2itn7WP5JP7/AI3959G01TRmrMNMzxmeBj0Gv0WqeZVWu2RbuVw6152fTKmkoG4oR7RP/jvbhrf2t+6os3l3L21nL5/NyuXprWkab5ZJpDJK4ueeJccqhssnY9yZRucpPbJatDPWiyobfJUHef3I+ZPFRbb1DpFhjYUrO5F3DCyFu6xuPuoMpuXku6qoVr0pCpqIaWF01RI2NjRkucVmqqVsvTFEiFcpy9MUcBtHthLV5p7cXRw8DJwc4dPBdNg8VGv3TL7D4yMF6rPJ2v4Q3qe4UFZQVLzIaNzSx7jk7rs6ehaumx5L06/BQ/UGLCq6NkF9x6EFvKAlAEAQBAEAQEO90rEltNA5G7xxWt4dPURsjkdhm+4D0XCZ/EW1TcodxLbGbuWkvBhBDhlpBB5hUri4vs3aaIcA4EEehGhWduPhmJQjLqRT1+ztHUuL4R2Eh4lvA+im08hZDpvaKnJ4mqz3Q6Zz9XZ6uhO85m/H8TNQrWvMrt+eyiv4+6nvXRpt0OAcKQm/OyIvUn5Mwc4DG8QPMrDsl8M2qyS+WfTSCOGfDI4LVJt+WZ2322ZWrV0ekbFPC+d4ZE0uPRarJxiuyRVVKx6SL6htTIQ18/fk445D+VXXZLn0i7xePUPdMsiNM+HRReyzSUV0VN7v1HZ4sSHtJiO5E3ifPwU7DwJ5D/Ql4uFbfLfwecXm9Vl5m36qTDG+5E33W/yeq6rFw68daitnS4+HXRHpdleMkgNGT0U6MHY9I33XV0w9UnpHtf4XWB1os76qd7HVFbuuduHIawZ3R9T81Mrq/ZrTOD5bkY5ticPtR2wXsqSVkBAEAQBAEB8yHdjcfAIEtvR+br7eau/V8lbWSF28cxsPCNvIAKvnJyZ9JwcOrHqUYmW1bQ3G2ECGcviB/Lk1GPsoGRx1F3laZm7BquW2tM7S07Z2+s3Y6oGllPxe6fVc/k8TZV3DtFHfxllXce0dG17ZGB7HBzTwIOQVUyhKL0yuakvPRPT5heU9dnlrfk0K2zUlXl272Tz+pil1Zk4eeyvv46m1eNMpZtn6qJx7Itlby1wVPjn1y8lTZxNse12YmWmuLsGnLfMhe3k168mmOBc3rRZUlidkOqngf5WqJbmLxEn4/FtPcy5ggigbuxtDRjgOKgzslPyXNVMKlqKPqR7ImF8jg1oGSScALzGEpPUVs3RTk9I4zaDbNrc09pIc4aOmI0Hkr/C4n+qwucTi/U/XYcTNK+eR0kz3Pe46udxK6KMYxjqK0XsYRivSukTTwSVD92MeZ5BTMbGnc9JFZyfMY/HV+qb7/HyXVHRx0+CBl54krpMTChjrxtnyPmvqLI5Cbiuo/g9K/C+qkfDXUrnExROY9nTezkf+P1UXkoJTTRjhLJSjKL+Dugq0vSUAQBAEAQBAQ7UIDw/8RtnrbZK50tFXx79Q/f8AYcZczPEg8h0K8LClb7onT4P1DGuKrv8A9nGZ0USymcHqSOnoy6ciPqrltBa3+SSnssLbeK+2PDqSoc1vOM6tPoot2HTevdEi3YVVv3I7G07b0s+7Hco/ZpPjbqw/cKhyeGlHut7RS38VKHcO0dVBPFURCSCVkjDwcw5CprKp1vUkVU4Si/cjJ1Ws86Yzjis/A0PMrCQ30VV62gorQz++/fmxlsLNXHz8FPxePtyH46JONiWZD8dHnl72grbu8iR3ZwA92Fh09fFdPi4NePHpdnSY2BXQt/JUnj08FYLvpImScYrb6Ru0lvfN35gWM5dVa4XGytfqmtI4rnfq2nETqx36p/8AhbxRNiaGsAaAOC6KumNUdRR8ry827Msc7ZbZu2631dyqBBRQukfz8G+ZSd8a1uRqox53S1FHq+y1jbY6Dsi7fmkdvSvHj4eSoMi93T2dXg4qx69fJdBaCcSgCAIAgCAICHcEMPwflyrqqqurZqmuLjUyvJl3uId8PkF0VcUoL0lbZ3LshmoCWVQs6khVl30S3XLRkDMhVF/FLzWdZgfVklqF6/7PkgjiCqi3Hsr8o7DF5DHyVuuQGMeK1eeib1raNmguFXb5BJSTvjPMA6HzCj241dq1JGmzHrtXuR1NDt7MxoFbSb5H6ojg/JU93Bxf8tlVbwyb9jN87e0IGW01Q53hooq4SxvWyOuGs35KS6bZ19W0x0rW0rDxc3Vx/hWWPxFVT3Ptk7H4qut7n2zmnuc9znuc573HJc45KtYw9C6LRRUV0fUcb5XYjaSVIqpsteoohZvI0YdfrtlotqSgZF3pO8/6BdFh8dCv3T8nyznPqy/Mk6qHqJuHgfqrTSRxrbb7Oh2b2Vq7xI2WUOp6TPvkau8lCyMxV9R8ljh8dO7uXSPTrXaqW10wgo4wxvN3N3mVTW2ysluR0tFEKYqMUbwC1m8lAEAQBAEAQBAQ7UaHBQHDbUfhtbLvLLV0UhoauQ5cWjLHnq3+FKpy5w6fg0WUqXaPMr9sjerC5zqykc+nH/Mw95h88at9QrSrJrs+eyBZVOJTs6aqR6k/BEa35Mw1GuFiUIzWmhXkXUS3W9Hy+nB1ZoqrI4mEvdDo6vj/AKvtp1DI7RhfG5nvA48cKmtxLavKO4wuZxMxfw5dnwFG/wAloT/qmgQMk4GpWYKUnpdnmdkIR3J6NyloJJO9J3WeHirXF4yU3ufg4zmfq+nFTqx+5FpDGyFu7G3AXQU0RpXtR8wz+SyM2xztkbEEUk8jIqdjpZHnAY0ZJK2znGPciCoSm9JdnoOzOxDYdypvAD5RgtgHBvn4qnyc/wBXtgdBhcUo++3yduyNrGta0ANbwACrn29su0vStI+1gySsgIAgCAIAgCAIAgILcougQWgjB1HgiMP9Tkr9+H9muu/LBH7FUu17SAYBPVvBSqsuysjW40LDzu+bEXezlz+x9pgB/MhGdOo4qyqzIT8srLcScfBz7RrhwI+ymECSfhmQDTB+SxKCktNCFk6n6ovR8OpIn67paehUKzjaZ/Be4v1VnUfdLaIbQR51c4jwUdcPWn5LKf1xlSjqMTZgp44fcb89VOpw6qvCObz+dzc16sl1+DONOeil710ilbLuwbNV16eDEzsqfnM8aeniot+VGr9WTMbBsyHvwj1CxbO0NlixTMzK4d+Zw7zv4CpLb5WPs6TGxK6F0uy23dVpJZKAlAEAQBAEAQBAEAQBAEAKAhYBG6EQfZz182OtF3y6SnEM5H5sQwfXxUmvKsqIt2JXYjz687B3a270lM32yAcDH74Hlz9FZ1Z0Z/d0yovwLIdx7RzLmmNxZICx4OrXDB+RU5NNbK1prpo+giRrZu2+gq7hM2Kip5JnHjujQdSVrsthWttnuqidr9qO/wBntgooHNqLu4SvGoib7oPXxVZkZ7l1AusTi1H3WHbxwxxxtjjaGsaMANGAFXNtvZcRiorSMiweiUAQBAEAQBAEAQBAEAQBAEAQBAEBBCGNDCGTRrrNbbgCK2igm6vYCfmtkbZx8M0zoqn9yK9mxmzzHh/9NjcRwD3OcPkThe/3m38mpYNCe/SXFNSU9JEIqWCOGMcGxtDR9FpcnLySI1xh1FaMwGFg9k4QBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQBAEAQH/9k=" alt="BlueStacks 5" data-fb="../logo.png" onerror="this.src=this.dataset.fb">
-          <div>
-            <div class="fe-rg-kicker">RAGE STORE · PC Software</div>
+          <img class="fe-rg-poster" src="data:image/jpeg;base64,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" alt="BlueStacks 5" loading="eager" data-fb="../logo.png" onerror="this.src=this.dataset.fb">
+          <div class="fe-rg-title-wrap">
+            <div class="fe-rg-kicker"><span class="fe-rg-kicker-dot"></span> RAGE STORE <span aria-hidden="true">/</span> PC Software</div>
             <h1>BlueStacks 5</h1>
-            <div class="fe-rg-dev">now.gg, Inc.</div>
+            <div class="fe-rg-dev">Developed by now.gg, Inc.</div>
           </div>
         </div>
         <div class="fe-rg-pills">
-          <span class="fe-rg-pill ver">LATEST</span>
-          <span class="fe-rg-pill">Free</span>
-          <span class="fe-rg-pill">PC Software</span>
-          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 4.5</span>
-          <span class="fe-rg-pill">Apps</span>
+          
+          
+          <span class="fe-rg-pill"><i class="fa-solid fa-desktop"></i> PC Software</span>
+          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 4.5 / 5</span>
+          <span class="fe-rg-pill"><i class="fa-solid fa-layer-group"></i> Apps</span>
+          <span class="fe-rg-pill verified"><i class="fa-solid fa-circle-check"></i> RAGE Verified</span>
+          
         </div>
         <p class="fe-rg-summary-short">Explore full details, previews, and download options on RAGE.</p>
-        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Developer</span><strong>now.gg, Inc.</strong></div><div class="fe-rg-spec-box"><span>Platform</span><strong>PC Software</strong></div></div>
+        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Platform</span><strong>PC Software</strong></div><div class="fe-rg-spec-box"><span>Compatibility</span><strong>PC (emulator)</strong></div></div>
         <div class="fe-rg-actions" id="feDownloadsContainer">
           <a class="details-download" href="https://cloud.bluestacks.com/api/getdownloadnow?platform=win&amp;win_version=10&amp;mac_version=&amp;client_uuid=e7f7537e-9187-4fcf-bc21-3cd7c7c5eac2&amp;app_pkg=&amp;platform_cloud=%257B%2522description%2522%253A%2522Chrome%2520151.0.0.0%2520on%2520Windows%252010%252064-bit%2522%252C%2522layout%2522%253A%2522Blink%2522%252C%2522manufacturer%2522%253Anull%252C%2522name%2522%253A%2522Chrome%2522%252C%2522prerelease%2522%253Anull%252C%2522product%2522%253Anull%252C%2522ua%2522%253A%2522Mozilla%252F5.0%2520(Windows%2520NT%252010.0%253B%2520Win64%253B%2520x64)%2520AppleWebKit%252F537.36%2520(KHTML%252C%2520like%2520Gecko)%2520Chrome%252F151.0.0.0%2520Safari%252F537.36%2522%252C%2522version%2522%253A%2522151.0.0.0%2522%252C%2522os%2522%253A%257B%2522architecture%2522%253A64%252C%2522family%2522%253A%2522Windows%2522%252C%2522version%2522%253A%252210%2522%257D%257D&amp;preferred_lang=en&amp;utm_source=&amp;utm_medium=&amp;gaCookie=GA1.1.768062801.1786816419&amp;gclid=&amp;clickid=&amp;msclkid=&amp;affiliateId=&amp;offerId=&amp;transaction_id=&amp;aff_sub=&amp;first_landing_page=&amp;referrer=&amp;download_page_referrer=https%3A%2F%2Fwww.bluestacks.com%2F&amp;utm_campaign=bluestacks-5-page-en&amp;user_id=experiment_variant&amp;exit_utm_campaign=bsx-install-button-home-en&amp;incompatible=false&amp;bluestacks_version=bs5&amp;device_memory=8&amp;device_cpu_cores=4&amp;extra_data=%7B%22campainId%22%3A%2264e70d1408c6f7001a1a397f%22%2C%22deviceDetails%22%3A%22windows%22%2C%22renderer%22%3A%22ANGLE%20(Intel%2C%20Intel(R)%20HD%20Graphics%20520%20(0x00001916)%20Direct3D11%20vs_5_0%20ps_5_0%2C%20D3D11)%22%7D" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download BlueStacks 5</a>
           
@@ -73,9 +75,21 @@
       </div>
     </section>
 
-        <div class="fe-rg-lower-grid">
+    
+    <section class="fe-rg-panel fe-rg-facts-panel" data-reveal="panel">
+      <div class="fe-rg-panel-head">
+        <div>
+          <span class="fe-rg-eyebrow">THE DETAILS</span>
+          <h2>Product Specifications</h2>
+        </div>
+        <span>OFFICIAL LISTING INFO</span>
+      </div>
+      <div class="fe-rg-facts-grid"><div class="fe-rg-fact"><span>Developer</span><strong>now.gg, Inc.</strong></div><div class="fe-rg-fact"><span>Category</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Content Type</span><strong>PC Software</strong></div><div class="fe-rg-fact"><span>Platform / Device</span><strong>PC Software</strong></div><div class="fe-rg-fact"><span>Compatibility</span><strong>PC (emulator)</strong></div><div class="fe-rg-fact"><span>Rating</span><strong>4.5 / 5</strong></div><div class="fe-rg-fact"><span>RAGE Collection</span><strong>Popular Apps</strong></div><div class="fe-rg-fact"><span>Listing Status</span><strong>RAGE Verified</strong></div></div>
+    </section>
+
+    <div class="fe-rg-lower-grid">
       <div class="fe-rg-col-left">
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>About BlueStacks 5</h2>
             <span>OVERVIEW</span>
@@ -92,7 +106,7 @@
 
         
 
-        <section class="fe-rg-panel" id="feRelatedWidget" hidden>
+        <section class="fe-rg-panel" id="feRelatedWidget" hidden data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>You May Also Like</h2>
             <span>SIMILAR TITLES</span>
@@ -100,24 +114,24 @@
           <div class="fe-rg-vgrid" id="feRelatedList"></div>
         </section>
 
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>Follow RAGE</h2>
             <span>COMMUNITY</span>
           </div>
           <div class="fe-rg-social-grid">
-            <a class="fe-rg-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer">
+            <a class="fe-rg-social-btn" href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-x-twitter"></i>
-              <div><strong>X (Twitter)</strong><small>@rageruntime</small></div>
+              <div><strong>X (Twitter)</strong><small>@rageruntime · News & updates</small></div>
             </a>
-            <a class="fe-rg-social-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+            <a class="fe-rg-social-btn" href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-instagram"></i>
-              <div><strong>Instagram</strong><small>@rageruntime</small></div>
+              <div><strong>Instagram</strong><small>@rageruntime · Store highlights</small></div>
             </a>
           </div>
         </section>
 
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>Explore &amp; Legal</h2>
             <span>RAGE STORE</span>
@@ -146,8 +160,8 @@
         </div>
         <p class="fe-sf-copy">© 2026 RAGE. All rights reserved. All trademarks and software listings belong to their respective publishers and owners.</p>
         <div class="fe-sf-socials">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
           <a href="../contact.html" aria-label="Contact"><i class="fa-regular fa-envelope"></i></a>
         </div>
       </div>
@@ -218,14 +232,80 @@ function switchMedia(kind, src, btn) {
 }
 
 function switchReqTab(mode, btn) {
-  const minPane = document.getElementById("feReqMinPane");
-  const recPane = document.getElementById("feReqRecPane");
+  const panel = btn ? btn.closest(".fe-system-requirements") : document.querySelector(".fe-system-requirements");
+  if (!panel) return;
+  const minPane = panel.querySelector("#feReqMinPane");
+  const recPane = panel.querySelector("#feReqRecPane");
   if (!minPane || !recPane) return;
-  document.querySelectorAll(".fe-req-tab").forEach(t => t.classList.remove("active"));
-  if (btn) btn.classList.add("active");
+  panel.querySelectorAll(".fe-req-tab").forEach(tab => {
+    const active = tab === btn;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", active ? "true" : "false");
+  });
   minPane.hidden = mode !== "min";
   recPane.hidden = mode !== "rec";
 }
+
+function initProductScrollReveal() {
+  const page = document.querySelector(".ae-product-page");
+  if (!page) return;
+  const selector = [
+    ".fe-rg-spec-box",
+    ".fe-rg-fact",
+    ".fe-rg-lower-grid .fe-rg-panel",
+    ".fe-idx-card",
+    ".fe-rg-social-btn",
+    ".fe-rg-legal-link",
+    ".fe-shots-track img",
+    ".details-download",
+    ".fe-rg-mirror-btn",
+    ".details-official-link",
+    ".fe-req-tab",
+    ".details-tags span",
+    ".fe-rg-panel-head",
+    ".fe-rg-body-copy",
+    ".fe-req-content"
+  ].join(",");
+
+
+    document.body.classList.add("fe-reveal-ready");
+
+  const observer = ("IntersectionObserver" in window)
+
+    ? new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add("is-visible");
+          currentObserver.unobserve(el);
+          setTimeout(() => el.classList.add("fe-reveal-done"), 750);
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" })
+    : null;
+
+  const bindCards = (scope = page) => {
+    const nodes = [...(scope.querySelectorAll ? scope.querySelectorAll(selector) : [])];
+    const parentCount = new WeakMap();
+    nodes.forEach(el => {
+      if (el.dataset.feRevealBound || el.closest("[hidden]")) return;
+      el.dataset.feRevealBound = "1";
+      const parent = el.parentElement || page;
+      const idx = parentCount.get(parent) || 0;
+      parentCount.set(parent, idx + 1);
+      el.classList.add("fe-scroll-reveal");
+      el.style.setProperty("--fe-reveal-delay", ((idx % 6) * 65) + "ms");
+      if (observer) observer.observe(el);
+      else el.classList.add("is-visible", "fe-reveal-done");
+    });
+  };
+
+  bindCards(page);
+  new MutationObserver(mutations => {
+    mutations.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) bindCards(n); }));
+  }).observe(page, { childList: true, subtree: true });
+}
+initProductScrollReveal();
+
 
 function scrollShots(dir) {
   const track = document.getElementById("feShotsTrack");
@@ -293,26 +373,58 @@ function scrollShots(dir) {
     widget.hidden = false;
   }
 
-  function renderNavDropdown(matches) {
+  let runSearch = () => {};
+
+  function renderNavDropdown(matches, tagSuggestions = []) {
     if (!sDrop) return;
-    sDrop.innerHTML = "";
+    sDrop.replaceChildren();
+    const head = document.createElement("div");
+    head.className = "fe-nav-dd-head";
+    const left = document.createElement("span");
+    left.textContent = (sInput?.value || "").trim() ? "Search results" : "Discover RAGE";
+    const right = document.createElement("span");
+    right.textContent = matches.length ? (matches.length + " product" + (matches.length === 1 ? "" : "s")) : "Browse by tag";
+    head.append(left, right);
+    sDrop.appendChild(head);
+
+    if (tagSuggestions.length) {
+      const tagWrap = document.createElement("div");
+      tagWrap.className = "fe-nav-dd-tags";
+      const tagLabel = document.createElement("span");
+      tagLabel.className = "fe-nav-dd-tags-label";
+      tagLabel.textContent = "SEARCH TAGS";
+      tagWrap.appendChild(tagLabel);
+      tagSuggestions.forEach(tag => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "fe-nav-tag-suggestion";
+        button.textContent = tag;
+        button.addEventListener("click", () => {
+          if (!sInput) return;
+          sInput.value = tag;
+          runSearch();
+          sInput.focus();
+        });
+        tagWrap.appendChild(button);
+      });
+      sDrop.appendChild(tagWrap);
+    }
+
     if (!matches.length) {
-      const head = document.createElement("div");
-      head.className = "fe-nav-dd-head";
-      head.innerHTML = "<span>No matching titles found</span>";
-      sDrop.appendChild(head);
+      const empty = document.createElement("div");
+      empty.className = "fe-nav-dd-empty";
+      empty.textContent = (sInput?.value || "").trim()
+        ? "No matching products yet. Try one of the search tags above."
+        : "Start typing a product, publisher, category or search tag.";
+      sDrop.appendChild(empty);
       sDrop.hidden = false;
       return;
     }
-    const head = document.createElement("div");
-    head.className = "fe-nav-dd-head";
-    head.innerHTML = "<span>Search results</span><span>Top " + matches.length + " matches</span>";
-    sDrop.appendChild(head);
 
     const list = document.createElement("div");
     list.className = "fe-nav-dd-list";
-
     matches.forEach(p => {
+      if (!p.staticUrl) return;
       const row = document.createElement("a");
       row.className = "fe-nav-dd-row";
       row.href = "../" + p.staticUrl;
@@ -320,16 +432,18 @@ function scrollShots(dir) {
       const img = document.createElement("img");
       img.src = p.backgroundUrl || (Array.isArray(p.screenshots) && p.screenshots[0]) || p.icon || "../logo.png";
       img.alt = p.name || "";
+      img.loading = "lazy";
       img.onerror = function () { this.src = "../logo.png"; };
 
       const info = document.createElement("div");
+      info.className = "fe-nav-dd-info";
       const t = document.createElement("div");
       t.className = "fe-nav-dd-title";
       t.textContent = p.name || "Untitled";
       const m = document.createElement("div");
       m.className = "fe-nav-dd-sub";
-      m.textContent = p.price || p.size || [p.category, p.version ? "v" + p.version : ""].filter(Boolean).join(" · ") || "Free";
-
+      m.textContent = [p.developer || p.publisher, p.category || p.contentType, p.version ? "v" + p.version : ""]
+        .filter(Boolean).join(" · ") || p.size || "RAGE Store";
       info.append(t, m);
       row.append(img, info);
       list.appendChild(row);
@@ -340,43 +454,98 @@ function scrollShots(dir) {
 
 
   try {
-    const res = await fetch("../data/catalog.json");
+    const res = await fetch("../data/catalog.json", { cache: "no-store" });
     if (!res.ok) return;
     const cat = await res.json();
-    const pool = Array.isArray(cat.apps) ? cat.apps : [];
+    const pool = Array.isArray(cat.apps) ? cat.apps.filter(Boolean) : [];
+    // Keep this reference for tag suggestions; all suggestions are drawn from the store catalog.
+    const poolForTags = pool;
 
     const related = pool
-      .filter(p => p && p.staticUrl && p.staticUrl !== currentSlug)
+      .filter(p => p.staticUrl && p.staticUrl !== currentSlug)
       .map(p => {
         let score = 0;
-        (Array.isArray(p.tags) ? p.tags : []).forEach(t => {
-          if (currentTags.has(String(t).toLowerCase().trim())) score += 3;
+        const candidateTags = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        candidateTags.forEach(t => {
+          if (currentTags.has(String(t).toLowerCase().trim())) score += 4;
         });
         if (currentCat && String(p.category || "").toLowerCase() === currentCat) score += 2;
+        const candidateType = String(p.contentType || "").toLowerCase();
+        if (candidateType && candidateType === String("PC Software").toLowerCase()) score += 1;
         return { item: p, score };
       })
+      .filter(x => x.score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 9)
       .map(x => x.item);
 
     renderIndexCards(related);
 
-    const runSearch = () => {
+    const getTagSuggestions = (query = "") => {
+      const q = String(query || "").trim().toLowerCase();
+      const counts = new Map();
+      poolForTags.forEach(p => {
+        const entries = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        entries.forEach(tag => {
+          const clean = String(tag || "").trim();
+          const key = clean.toLowerCase();
+          if (!clean || (q && !key.includes(q))) return;
+          counts.set(clean, (counts.get(clean) || 0) + 1);
+        });
+      });
+      return [...counts.entries()]
+        .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]))
+        .slice(0, 6)
+        .map(([tag]) => tag);
+    };
+
+    runSearch = () => {
       const q = (sInput?.value || "").trim().toLowerCase();
+      const tagsForDropdown = getTagSuggestions(q);
       if (!q) {
-        if (sDrop) sDrop.hidden = true;
+        const popular = [...pool]
+          .sort((a, b) => Number(b.featured === true) - Number(a.featured === true))
+          .filter(p => p.staticUrl)
+          .slice(0, 5);
+        renderNavDropdown(popular, getTagSuggestions(""));
         return;
       }
-      const hits = pool.filter(p => {
-        const hay = [p.name, p.category, p.developer, ...(Array.isArray(p.tags) ? p.tags : [])]
-          .filter(Boolean).join(" ").toLowerCase();
-        return hay.includes(q);
-      }).slice(0, 5);
-      renderNavDropdown(hits);
+
+      const tokens = q.split(/s+/).filter(Boolean);
+      const hits = pool.map(p => {
+        const productTags = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        const fields = {
+          name: String(p.name || "").toLowerCase(),
+          developer: String(p.developer || "").toLowerCase(),
+          publisher: String(p.publisher || "").toLowerCase(),
+          category: String(p.category || "").toLowerCase(),
+          type: String(p.contentType || "").toLowerCase(),
+          platform: String(p.android || "").toLowerCase(),
+          tags: productTags.join(" ").toLowerCase(),
+          game: [p.gameModes, p.franchise, p.gameEngine].filter(Boolean).join(" ").toLowerCase(),
+          description: String(p.description || "").toLowerCase()
+        };
+        const allText = Object.values(fields).join(" ");
+        if (!tokens.every(token => allText.includes(token))) return null;
+        let score = 0;
+        if (fields.name === q) score += 100;
+        if (fields.name.startsWith(q)) score += 35;
+        if (fields.name.includes(q)) score += 20;
+        if (fields.developer.includes(q) || fields.publisher.includes(q)) score += 12;
+        if (fields.tags.includes(q)) score += 14;
+        if (fields.category.includes(q) || fields.type.includes(q)) score += 8;
+        if (fields.platform.includes(q) || fields.game.includes(q)) score += 5;
+        if (p.featured === true) score += 1;
+        return { item: p, score };
+      }).filter(Boolean)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 6)
+        .map(x => x.item);
+      renderNavDropdown(hits, tagsForDropdown);
     };
 
     sInput?.addEventListener("input", runSearch);
-    sInput?.addEventListener("focus", () => { if ((sInput.value || "").trim()) runSearch(); });
+    sInput?.addEventListener("focus", runSearch);
     sForm?.addEventListener("submit", e => { e.preventDefault(); runSearch(); });
     document.addEventListener("click", e => {
       if (navWrap && !navWrap.contains(e.target) && sDrop) sDrop.hidden = true;
