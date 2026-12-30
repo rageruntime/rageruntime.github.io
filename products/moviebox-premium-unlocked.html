@@ -20,14 +20,14 @@
 <link rel="stylesheet" href="../product-page.css">
 </head>
 <body>
-<div class="ae-product-page">
+<div class="ae-product-page fe-product-page-v2">
   <div class="ae-product-background"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9orhdp3GsMiPpfFsIrPR0r7GgA3G9zzuzUzDTxujBnw&amp;s=10" alt="" onerror="this.parentElement.style.display='none'"><div class="ae-product-background-shade"></div></div>
     <header class="ae-product-topbar">
     <a class="ae-product-brand" href="../index.html"><img src="../logo.png" alt="RAGE" data-fb="../favicon.png" onerror="this.src=this.dataset.fb"><span>RAGE</span></a>
     <div class="fe-nav-search" id="feNavSearchWrap">
       <form class="fe-nav-search-box" id="feSidebarSearchForm">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="feSidebarSearchInput" placeholder="Search the store..." autocomplete="off">
+        <input type="search" id="feSidebarSearchInput" placeholder="Search products, publishers, categories or tags..." aria-label="Search products by name, publisher, category or tag" autocomplete="off">
       </form>
       <div class="fe-nav-search-dd" id="feSidebarSearchDropdown" hidden></div>
     </div>
@@ -35,7 +35,7 @@
 
     <main class="ae-product-main">
     <nav class="fe-lib-crumb" aria-label="Breadcrumb">
-      <a href="../index.html">RAGE LIBRARY</a>
+      <a href="../index.html">RAGE</a>
       <i class="fa-solid fa-chevron-right"></i>
       <a href="../index.html">PRODUCTS</a>
       <i class="fa-solid fa-chevron-right"></i>
@@ -49,19 +49,21 @@
       </div>
       <div class="fe-rg-info">
         <div class="fe-rg-top-card">
-          <img class="fe-rg-poster" src="data:image/jpeg;base64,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" alt="MovieBox (Premium Unlocked)" data-fb="../logo.png" onerror="this.src=this.dataset.fb">
-          <div>
-            <div class="fe-rg-kicker">RAGE STORE · Apps</div>
+          <img class="fe-rg-poster" src="data:image/jpeg;base64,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" alt="MovieBox (Premium Unlocked)" loading="eager" data-fb="../logo.png" onerror="this.src=this.dataset.fb">
+          <div class="fe-rg-title-wrap">
+            <div class="fe-rg-kicker"><span class="fe-rg-kicker-dot"></span> RAGE STORE <span aria-hidden="true">/</span> Apps</div>
             <h1>MovieBox (Premium Unlocked)</h1>
-            <div class="fe-rg-dev">AppexioDevs</div>
+            <div class="fe-rg-dev">Developed by AppexioDevs</div>
           </div>
         </div>
         <div class="fe-rg-pills">
-          <span class="fe-rg-pill ver">V 4.0.03.1020.03</span>
-          <span class="fe-rg-pill">72.22 mb</span>
-          <span class="fe-rg-pill">android</span>
-          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 4.8</span>
-          <span class="fe-rg-pill">Entertainment</span>
+          <span class="fe-rg-pill ver"><i class="fa-solid fa-code-branch"></i> V 4.0.03.1020.03</span>
+          <span class="fe-rg-pill"><i class="fa-solid fa-hard-drive"></i> 72.22 mb</span>
+          <span class="fe-rg-pill"><i class="fa-solid fa-desktop"></i> android</span>
+          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 4.8 / 5</span>
+          <span class="fe-rg-pill"><i class="fa-solid fa-layer-group"></i> Entertainment</span>
+          <span class="fe-rg-pill verified"><i class="fa-solid fa-circle-check"></i> RAGE Verified</span>
+          
         </div>
         <p class="fe-rg-summary-short">The latest MovieBox Premium Mod APK releases (v4.0.19 / v4.0.03.1020.03) bypass the official app&#039;s limitations to grant full access to ad-free HD streaming, unrestricted offline downloads, and multi-server regional unlocks
 
@@ -72,7 +74,7 @@ Unlocked Premium Features
 • Geo-Bypass Features: Bypasses built-in region and server blocks, permitting standard content access worldwide.
 • System Restrictions Removed: Permits screenshotting and active screen recording within the media player
        ★Architecture / OS: Android (armeabi-v7a / standard mobile and emulator environments).</p>
-        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Developer</span><strong>AppexioDevs</strong></div><div class="fe-rg-spec-box"><span>Platform</span><strong>android</strong></div><div class="fe-rg-spec-box"><span>Size</span><strong>72.22 mb</strong></div></div>
+        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Platform</span><strong>android</strong></div><div class="fe-rg-spec-box"><span>Version</span><strong>4.0.03.1020.03</strong></div><div class="fe-rg-spec-box"><span>File Size</span><strong>72.22 mb</strong></div><div class="fe-rg-spec-box"><span>Compatibility</span><strong>Android 8.0+</strong></div></div>
         <div class="fe-rg-actions" id="feDownloadsContainer">
           <a class="details-download" href="https://appexiodev.github.io/database/moviebox-premium_v4.0.03.1028.03-appexio-fixed1.apk" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download MovieBox (Premium Unlocked)</a>
           
@@ -81,9 +83,21 @@ Unlocked Premium Features
       </div>
     </section>
 
-        <div class="fe-rg-lower-grid">
+    
+    <section class="fe-rg-panel fe-rg-facts-panel" data-reveal="panel">
+      <div class="fe-rg-panel-head">
+        <div>
+          <span class="fe-rg-eyebrow">THE DETAILS</span>
+          <h2>Product Specifications</h2>
+        </div>
+        <span>OFFICIAL LISTING INFO</span>
+      </div>
+      <div class="fe-rg-facts-grid"><div class="fe-rg-fact"><span>Developer</span><strong>AppexioDevs</strong></div><div class="fe-rg-fact"><span>Category</span><strong>Entertainment</strong></div><div class="fe-rg-fact"><span>Content Type</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Platform / Device</span><strong>android</strong></div><div class="fe-rg-fact"><span>Version</span><strong>4.0.03.1020.03</strong></div><div class="fe-rg-fact"><span>File Size</span><strong>72.22 mb</strong></div><div class="fe-rg-fact"><span>Compatibility</span><strong>Android 8.0+</strong></div><div class="fe-rg-fact"><span>Rating</span><strong>4.8 / 5</strong></div><div class="fe-rg-fact"><span>RAGE Collection</span><strong>Popular Apps</strong></div><div class="fe-rg-fact"><span>Listing Status</span><strong>RAGE Verified</strong></div></div>
+    </section>
+
+    <div class="fe-rg-lower-grid">
       <div class="fe-rg-col-left">
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>About MovieBox (Premium Unlocked)</h2>
             <span>OVERVIEW</span>
@@ -107,19 +121,21 @@ Unlocked Premium Features
 
 
         
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel fe-system-requirements" data-reveal="panel">
           <div class="fe-rg-panel-head">
-            <h2>System Requirements</h2>
-            <span>SPECS</span>
+            <h2><i class="fa-solid fa-microchip" aria-hidden="true"></i> System Requirements</h2>
+            <span>MINIMUM SPECS</span>
           </div>
-          <p class="fe-req-pane" id="feReqMinPane">Premium Unlocked
+          <div class="fe-req-content">
+            <p class="fe-req-pane" id="feReqMinPane" role="tabpanel">Premium Unlocked
 Premium for 100000 days 
 No ADS
 720p, 1080p Downloads unlocked</p>
-          
+            
+          </div>
         </section>
 
-        <section class="fe-rg-panel" id="feRelatedWidget" hidden>
+        <section class="fe-rg-panel" id="feRelatedWidget" hidden data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>You May Also Like</h2>
             <span>SIMILAR TITLES</span>
@@ -127,24 +143,24 @@ No ADS
           <div class="fe-rg-vgrid" id="feRelatedList"></div>
         </section>
 
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>Follow RAGE</h2>
             <span>COMMUNITY</span>
           </div>
           <div class="fe-rg-social-grid">
-            <a class="fe-rg-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer">
+            <a class="fe-rg-social-btn" href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-x-twitter"></i>
-              <div><strong>X (Twitter)</strong><small>@rageruntime</small></div>
+              <div><strong>X (Twitter)</strong><small>@rageruntime · News & updates</small></div>
             </a>
-            <a class="fe-rg-social-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+            <a class="fe-rg-social-btn" href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-instagram"></i>
-              <div><strong>Instagram</strong><small>@rageruntime</small></div>
+              <div><strong>Instagram</strong><small>@rageruntime · Store highlights</small></div>
             </a>
           </div>
         </section>
 
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>Explore &amp; Legal</h2>
             <span>RAGE STORE</span>
@@ -160,7 +176,7 @@ No ADS
     </div>
 
     
-    <section class="fe-rg-panel fe-full-shots-wrap">
+    <section class="fe-rg-panel fe-full-shots-wrap" data-reveal="panel">
       <div class="fe-rg-panel-head">
         <h2>Screenshots &amp; Artwork</h2>
         <span>2 IMAGES</span>
@@ -184,8 +200,8 @@ No ADS
         </div>
         <p class="fe-sf-copy">© 2026 RAGE. All rights reserved. All trademarks and software listings belong to their respective publishers and owners.</p>
         <div class="fe-sf-socials">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
           <a href="../contact.html" aria-label="Contact"><i class="fa-regular fa-envelope"></i></a>
         </div>
       </div>
@@ -256,14 +272,80 @@ function switchMedia(kind, src, btn) {
 }
 
 function switchReqTab(mode, btn) {
-  const minPane = document.getElementById("feReqMinPane");
-  const recPane = document.getElementById("feReqRecPane");
+  const panel = btn ? btn.closest(".fe-system-requirements") : document.querySelector(".fe-system-requirements");
+  if (!panel) return;
+  const minPane = panel.querySelector("#feReqMinPane");
+  const recPane = panel.querySelector("#feReqRecPane");
   if (!minPane || !recPane) return;
-  document.querySelectorAll(".fe-req-tab").forEach(t => t.classList.remove("active"));
-  if (btn) btn.classList.add("active");
+  panel.querySelectorAll(".fe-req-tab").forEach(tab => {
+    const active = tab === btn;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", active ? "true" : "false");
+  });
   minPane.hidden = mode !== "min";
   recPane.hidden = mode !== "rec";
 }
+
+function initProductScrollReveal() {
+  const page = document.querySelector(".ae-product-page");
+  if (!page) return;
+  const selector = [
+    ".fe-rg-spec-box",
+    ".fe-rg-fact",
+    ".fe-rg-lower-grid .fe-rg-panel",
+    ".fe-idx-card",
+    ".fe-rg-social-btn",
+    ".fe-rg-legal-link",
+    ".fe-shots-track img",
+    ".details-download",
+    ".fe-rg-mirror-btn",
+    ".details-official-link",
+    ".fe-req-tab",
+    ".details-tags span",
+    ".fe-rg-panel-head",
+    ".fe-rg-body-copy",
+    ".fe-req-content"
+  ].join(",");
+
+
+    document.body.classList.add("fe-reveal-ready");
+
+  const observer = ("IntersectionObserver" in window)
+
+    ? new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add("is-visible");
+          currentObserver.unobserve(el);
+          setTimeout(() => el.classList.add("fe-reveal-done"), 750);
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" })
+    : null;
+
+  const bindCards = (scope = page) => {
+    const nodes = [...(scope.querySelectorAll ? scope.querySelectorAll(selector) : [])];
+    const parentCount = new WeakMap();
+    nodes.forEach(el => {
+      if (el.dataset.feRevealBound || el.closest("[hidden]")) return;
+      el.dataset.feRevealBound = "1";
+      const parent = el.parentElement || page;
+      const idx = parentCount.get(parent) || 0;
+      parentCount.set(parent, idx + 1);
+      el.classList.add("fe-scroll-reveal");
+      el.style.setProperty("--fe-reveal-delay", ((idx % 6) * 65) + "ms");
+      if (observer) observer.observe(el);
+      else el.classList.add("is-visible", "fe-reveal-done");
+    });
+  };
+
+  bindCards(page);
+  new MutationObserver(mutations => {
+    mutations.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) bindCards(n); }));
+  }).observe(page, { childList: true, subtree: true });
+}
+initProductScrollReveal();
+
 
 function scrollShots(dir) {
   const track = document.getElementById("feShotsTrack");
@@ -331,26 +413,58 @@ function scrollShots(dir) {
     widget.hidden = false;
   }
 
-  function renderNavDropdown(matches) {
+  let runSearch = () => {};
+
+  function renderNavDropdown(matches, tagSuggestions = []) {
     if (!sDrop) return;
-    sDrop.innerHTML = "";
+    sDrop.replaceChildren();
+    const head = document.createElement("div");
+    head.className = "fe-nav-dd-head";
+    const left = document.createElement("span");
+    left.textContent = (sInput?.value || "").trim() ? "Search results" : "Discover RAGE";
+    const right = document.createElement("span");
+    right.textContent = matches.length ? (matches.length + " product" + (matches.length === 1 ? "" : "s")) : "Browse by tag";
+    head.append(left, right);
+    sDrop.appendChild(head);
+
+    if (tagSuggestions.length) {
+      const tagWrap = document.createElement("div");
+      tagWrap.className = "fe-nav-dd-tags";
+      const tagLabel = document.createElement("span");
+      tagLabel.className = "fe-nav-dd-tags-label";
+      tagLabel.textContent = "SEARCH TAGS";
+      tagWrap.appendChild(tagLabel);
+      tagSuggestions.forEach(tag => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "fe-nav-tag-suggestion";
+        button.textContent = tag;
+        button.addEventListener("click", () => {
+          if (!sInput) return;
+          sInput.value = tag;
+          runSearch();
+          sInput.focus();
+        });
+        tagWrap.appendChild(button);
+      });
+      sDrop.appendChild(tagWrap);
+    }
+
     if (!matches.length) {
-      const head = document.createElement("div");
-      head.className = "fe-nav-dd-head";
-      head.innerHTML = "<span>No matching titles found</span>";
-      sDrop.appendChild(head);
+      const empty = document.createElement("div");
+      empty.className = "fe-nav-dd-empty";
+      empty.textContent = (sInput?.value || "").trim()
+        ? "No matching products yet. Try one of the search tags above."
+        : "Start typing a product, publisher, category or search tag.";
+      sDrop.appendChild(empty);
       sDrop.hidden = false;
       return;
     }
-    const head = document.createElement("div");
-    head.className = "fe-nav-dd-head";
-    head.innerHTML = "<span>Search results</span><span>Top " + matches.length + " matches</span>";
-    sDrop.appendChild(head);
 
     const list = document.createElement("div");
     list.className = "fe-nav-dd-list";
-
     matches.forEach(p => {
+      if (!p.staticUrl) return;
       const row = document.createElement("a");
       row.className = "fe-nav-dd-row";
       row.href = "../" + p.staticUrl;
@@ -358,16 +472,18 @@ function scrollShots(dir) {
       const img = document.createElement("img");
       img.src = p.backgroundUrl || (Array.isArray(p.screenshots) && p.screenshots[0]) || p.icon || "../logo.png";
       img.alt = p.name || "";
+      img.loading = "lazy";
       img.onerror = function () { this.src = "../logo.png"; };
 
       const info = document.createElement("div");
+      info.className = "fe-nav-dd-info";
       const t = document.createElement("div");
       t.className = "fe-nav-dd-title";
       t.textContent = p.name || "Untitled";
       const m = document.createElement("div");
       m.className = "fe-nav-dd-sub";
-      m.textContent = p.price || p.size || [p.category, p.version ? "v" + p.version : ""].filter(Boolean).join(" · ") || "Free";
-
+      m.textContent = [p.developer || p.publisher, p.category || p.contentType, p.version ? "v" + p.version : ""]
+        .filter(Boolean).join(" · ") || p.size || "RAGE Store";
       info.append(t, m);
       row.append(img, info);
       list.appendChild(row);
@@ -378,43 +494,98 @@ function scrollShots(dir) {
 
 
   try {
-    const res = await fetch("../data/catalog.json");
+    const res = await fetch("../data/catalog.json", { cache: "no-store" });
     if (!res.ok) return;
     const cat = await res.json();
-    const pool = Array.isArray(cat.apps) ? cat.apps : [];
+    const pool = Array.isArray(cat.apps) ? cat.apps.filter(Boolean) : [];
+    // Keep this reference for tag suggestions; all suggestions are drawn from the store catalog.
+    const poolForTags = pool;
 
     const related = pool
-      .filter(p => p && p.staticUrl && p.staticUrl !== currentSlug)
+      .filter(p => p.staticUrl && p.staticUrl !== currentSlug)
       .map(p => {
         let score = 0;
-        (Array.isArray(p.tags) ? p.tags : []).forEach(t => {
-          if (currentTags.has(String(t).toLowerCase().trim())) score += 3;
+        const candidateTags = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        candidateTags.forEach(t => {
+          if (currentTags.has(String(t).toLowerCase().trim())) score += 4;
         });
         if (currentCat && String(p.category || "").toLowerCase() === currentCat) score += 2;
+        const candidateType = String(p.contentType || "").toLowerCase();
+        if (candidateType && candidateType === String("Apps").toLowerCase()) score += 1;
         return { item: p, score };
       })
+      .filter(x => x.score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 9)
       .map(x => x.item);
 
     renderIndexCards(related);
 
-    const runSearch = () => {
+    const getTagSuggestions = (query = "") => {
+      const q = String(query || "").trim().toLowerCase();
+      const counts = new Map();
+      poolForTags.forEach(p => {
+        const entries = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        entries.forEach(tag => {
+          const clean = String(tag || "").trim();
+          const key = clean.toLowerCase();
+          if (!clean || (q && !key.includes(q))) return;
+          counts.set(clean, (counts.get(clean) || 0) + 1);
+        });
+      });
+      return [...counts.entries()]
+        .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]))
+        .slice(0, 6)
+        .map(([tag]) => tag);
+    };
+
+    runSearch = () => {
       const q = (sInput?.value || "").trim().toLowerCase();
+      const tagsForDropdown = getTagSuggestions(q);
       if (!q) {
-        if (sDrop) sDrop.hidden = true;
+        const popular = [...pool]
+          .sort((a, b) => Number(b.featured === true) - Number(a.featured === true))
+          .filter(p => p.staticUrl)
+          .slice(0, 5);
+        renderNavDropdown(popular, getTagSuggestions(""));
         return;
       }
-      const hits = pool.filter(p => {
-        const hay = [p.name, p.category, p.developer, ...(Array.isArray(p.tags) ? p.tags : [])]
-          .filter(Boolean).join(" ").toLowerCase();
-        return hay.includes(q);
-      }).slice(0, 5);
-      renderNavDropdown(hits);
+
+      const tokens = q.split(/s+/).filter(Boolean);
+      const hits = pool.map(p => {
+        const productTags = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        const fields = {
+          name: String(p.name || "").toLowerCase(),
+          developer: String(p.developer || "").toLowerCase(),
+          publisher: String(p.publisher || "").toLowerCase(),
+          category: String(p.category || "").toLowerCase(),
+          type: String(p.contentType || "").toLowerCase(),
+          platform: String(p.android || "").toLowerCase(),
+          tags: productTags.join(" ").toLowerCase(),
+          game: [p.gameModes, p.franchise, p.gameEngine].filter(Boolean).join(" ").toLowerCase(),
+          description: String(p.description || "").toLowerCase()
+        };
+        const allText = Object.values(fields).join(" ");
+        if (!tokens.every(token => allText.includes(token))) return null;
+        let score = 0;
+        if (fields.name === q) score += 100;
+        if (fields.name.startsWith(q)) score += 35;
+        if (fields.name.includes(q)) score += 20;
+        if (fields.developer.includes(q) || fields.publisher.includes(q)) score += 12;
+        if (fields.tags.includes(q)) score += 14;
+        if (fields.category.includes(q) || fields.type.includes(q)) score += 8;
+        if (fields.platform.includes(q) || fields.game.includes(q)) score += 5;
+        if (p.featured === true) score += 1;
+        return { item: p, score };
+      }).filter(Boolean)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 6)
+        .map(x => x.item);
+      renderNavDropdown(hits, tagsForDropdown);
     };
 
     sInput?.addEventListener("input", runSearch);
-    sInput?.addEventListener("focus", () => { if ((sInput.value || "").trim()) runSearch(); });
+    sInput?.addEventListener("focus", runSearch);
     sForm?.addEventListener("submit", e => { e.preventDefault(); runSearch(); });
     document.addEventListener("click", e => {
       if (navWrap && !navWrap.contains(e.target) && sDrop) sDrop.hidden = true;
