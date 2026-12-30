@@ -1,26 +1,27 @@
 {
-  "updatedAt": "2026-12-30T19:25:12.068Z",
+  "updatedAt": "2026-12-30T19:35:28.313Z",
   "apps": [
     {
       "id": "WjFBbCYFIKlxPoBwQXFs",
-      "detailsBackground": "https://www.gamewallpapers.com/img_script/wallpaper_dir/img.php?src=wallpaper_path_of_exile_2_08_2560x1080.jpg&height=506&sharpen",
-      "contentType": "PC Software",
-      "ageRating": "m . 17+",
+      "topHeroBanner": false,
+      "icon": "https://i.pinimg.com/736x/4d/bf/df/4dbfdfda92f40a47a9513fa61a41f073.jpg",
+      "name": "Path of Exile 2 - macOS",
+      "verified": true,
+      "apk": "https://web.poecdn.com/protected/downloads-poe2/PathOfExile2-Installer.dmg?key=DPnOD8EltLvqGMKSfGUutg",
+      "android": "PC",
+      "homepage": "https://pathofexile2.com",
       "downloads": "macOS",
-      "homepageSection": "popular",
-      "releaseDate": "December 6, 2024",
+      "version": "1.0.0",
+      "ageRating": "m . 17+",
+      "description": "Path of Exile 2 is a free-to-play action RPG developed by Grinding Gear Games—and a standalone sequel to Path of Exile—that launched into its full 1.0 release on December 11, 2026 (after early access began December 6, 2024). You can check out the Path of Exile 2 official overview or view Path of Exile 2 on Steam (also see the Path of Exile 2 Wikipedia entry for release history)..\n\nStory & Setting:\n\nSet roughly 20 years after the original game in Wraeclast, the campaign follows an exile fighting a resurgent Seed of Corruption—unleashed as the Count of Ogham tries to harness its power—across a six-act story spanning areas like Ogham, the Vastiri Desert, Utzaal, Ngamakanui, and Oriath.\n\nCore Gameplay & Combat:\n\n• More active ARPG combat: Adds a cooldown-free dodge roll, Spirit resource mechanics, and boss encounters that lean harder into positioning and combos than classic click-and-tank dungeon crawlers.\n• Skill & Support Gems: Combines active Skill Gems with Support Gems (with up to five Support Gems modifying a skill) to shape builds.\n• Passive Skill Tree & Dual Specialisation: Features a massive ~2,000-node tree with Dual Specialisation so points can automatically apply to different weapon/skill sets as you swap.\n• Gear & Classes: Over 700 equipment base types (including additions like spears, crossbows, flails, focuses, and traps) alongside multi-class/Ascendancy progression (listings vary slightly between sources at 10–12 classes and 26–36 Ascendancies).\n• Endgame: Offers 100+ endgame maps/encounters, an Atlas Passive Tree (300+ nodes), Atlas Masters, and seasonal challenge leagues",
+      "rating": 4.8,
+      "detailsBackground": "https://www.gamewallpapers.com/img_script/wallpaper_dir/img.php?src=wallpaper_path_of_exile_2_08_2560x1080.jpg&height=506&sharpen",
       "whatsNew": "Minimum:\nOS: macOS Ventura 13.0 or later\nProcessor: Apple M1 Pro or later\nMemory: 8 GB RAM\nGraphics: Radeon Pro 450\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid state storage is recommended\n\nRecommended:\nOS: macOS Ventura 13.0 or later\nProcessor: Apple M2 Pro or later\nMemory: 16 GB RAM\nGraphics: Radeon Pro 555X\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid state storage is recommended",
-      "screenshots": [
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/29a8f70e50291aa9fab22a51ec8334f3eedeb267/ss_29a8f70e50291aa9fab22a51ec8334f3eedeb267.1920x1080.jpg?t=1797031047",
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/31cafb888d499f04022bf47c6bb6ae879ed139ae/ss_31cafb888d499f04022bf47c6bb6ae879ed139ae.1920x1080.jpg?t=1797031047",
-        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/e91a68cabd08ce676bb1a554a0205ac8b0ca6221/ss_e91a68cabd08ce676bb1a554a0205ac8b0ca6221.1920x1080.jpg?t=1797031047",
-        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/ss_1650127faf0b8a9aafed90f8ecd909d677e12c3d.1920x1080.jpg?t=1797984923",
-        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/ss_c4d86df956deb78c29cc68367b30a5aa7d65f88f.1920x1080.jpg?t=1797984923",
-        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/ss_53775fd509ed9ffea3d6252ba47143a1973d4a1c.1920x1080.jpg?t=1797984923",
-        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/ss_2f4e929d04f39cda41c4bed0494d913001f97976.1920x1080.jpg?t=1797984923"
-      ],
-      "recommendedRequirements": "OS: macOS Ventura 13.0 or later\nProcessor: Apple M2 Pro or later\nMemory: 16 GB RAM\nGraphics: Radeon Pro 555X\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid state storage is recommended",
-      "category": "Games",
+      "updatedAt": {
+        "type": "firestore/timestamp/1.0",
+        "seconds": 1798659325,
+        "nanoseconds": 124000000
+      },
       "tags": [
         "path of Exile 2",
         "path of exile",
@@ -30,33 +31,10 @@
         "exile",
         "path of exile macos"
       ],
-      "size": "63.9 mb",
-      "featured": true,
-      "description": "Path of Exile 2 is a free-to-play action RPG developed by Grinding Gear Games—and a standalone sequel to Path of Exile—that launched into its full 1.0 release on December 11, 2026 (after early access began December 6, 2024). You can check out the Path of Exile 2 official overview or view Path of Exile 2 on Steam (also see the Path of Exile 2 Wikipedia entry for release history)..\n\nStory & Setting:\n\nSet roughly 20 years after the original game in Wraeclast, the campaign follows an exile fighting a resurgent Seed of Corruption—unleashed as the Count of Ogham tries to harness its power—across a six-act story spanning areas like Ogham, the Vastiri Desert, Utzaal, Ngamakanui, and Oriath.\n\nCore Gameplay & Combat:\n\n• More active ARPG combat: Adds a cooldown-free dodge roll, Spirit resource mechanics, and boss encounters that lean harder into positioning and combos than classic click-and-tank dungeon crawlers.\n• Skill & Support Gems: Combines active Skill Gems with Support Gems (with up to five Support Gems modifying a skill) to shape builds.\n• Passive Skill Tree & Dual Specialisation: Features a massive ~2,000-node tree with Dual Specialisation so points can automatically apply to different weapon/skill sets as you swap.\n• Gear & Classes: Over 700 equipment base types (including additions like spears, crossbows, flails, focuses, and traps) alongside multi-class/Ascendancy progression (listings vary slightly between sources at 10–12 classes and 26–36 Ascendancies).\n• Endgame: Offers 100+ endgame maps/encounters, an Atlas Passive Tree (300+ nodes), Atlas Masters, and seasonal challenge leagues",
-      "gameEngine": "Grinding Gear Games (GGG)",
-      "topHeroBanner": false,
-      "homepage": "https://pathofexile2.com",
-      "gameModes": "Multiplayer",
-      "igdbId": "",
-      "developer": "macOS",
-      "rating": 4.8,
-      "android": "PC",
-      "apk": "https://web.poecdn.com/protected/downloads-poe2/PathOfExile2-Installer.dmg?key=DPnOD8EltLvqGMKSfGUutg",
       "videos": [
         "https://youtu.be/NpK-q2hoazc?si=JJW6gj8sDNUzjp9C",
         "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/extras/b0133caf3b90a0529d57ae1b0ce4d026.webm?t=1797031047"
       ],
-      "minimumRequirements": "OS: macOS Ventura 13.0 or later\nProcessor: Apple M1 Pro or later\nMemory: 8 GB RAM\nGraphics: Radeon Pro 450\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid state storage is recommended",
-      "franchise": "Path Of Exile",
-      "icon": "https://i.pinimg.com/736x/4d/bf/df/4dbfdfda92f40a47a9513fa61a41f073.jpg",
-      "name": "Path of Exile 2 - macOS",
-      "updatedAt": {
-        "type": "firestore/timestamp/1.0",
-        "seconds": 1798658517,
-        "nanoseconds": 531000000
-      },
-      "verified": true,
-      "version": "1.0.0",
       "storyline": "Act 1: Ogham (Ezomyte Lands)\n\n• Escaping the gallows: You break free from a mass hanging ordered by Count Geonor, wash ashore near Clearfell Encampment, and begin investigating the corruption twisting the forests and raising the dead.\n• Freeing The Hooded One: You recover ancient Ezomyte runes and a former count's signet ring to free The Hooded One from the Tree of Souls.\n• Confronting Count Geonor: Inside Ogham Manor, Oriana abandons Geonor and flees with the Seed of Corruption while Geonor mutates into a corrupted wolf. You defeat Geonor, and The Hooded One tracks Oriana south.\n\nAct 2: The Vastiri Desert\n\n• Joining the Ardura Caravan: Pursuing Oriana into the Vastiri Desert, you ally with Sekhema Asala and the Maraketh Ardura Caravan against the rival Faridun.\n• The Dreadnought: Oriana empowers the Faridun warlord Jamanra, the Abomination with the Seed's corruption. You board his massive desert Dreadnought and defeat him, though the Seed grows too powerful to destroy with ordinary weapons.\n\nAct 3: Utzaal Jungle (The Vaal)\n\n• Alva and the Vaal ruins: You travel to the Ziggurat Encampment in the Utzaal Jungle and team up with the explorer Alva Valai to investigate how the ancient Vaal empire once harnessed corruption.\n• Time travel to Aggorat: You activate a Vaal time portal to visit the city of Aggorat at its height right before the ancient Vaal cataclysm, defeating the royal thaumaturge Doryani in The Black Chambers and bringing him back to help build a weapon capable of destroying the Beast.\n\nAct 4: Ngamakanui (The Islands)\n\n• Gathering Precursor pieces: Sailing from Kingsmarch with captain Makoru, you explore the islands of Ngamakanui to recover pieces of an ancient Precursor weapon designed to cleanse corruption.\n• The Twilight Order & Tavakai: You uncover that Oriana is backed by the Twilight Order, a faction trying to abolish divine rule. After Sin reforges the weapon, Karui chieftain Tavakai steals it hoping to cure his tribe's blood fever, only for its corruption to drive him mad. You defeat Tavakai in Ngakanu, Sin cleanses him, and the Karui pledge their fleet to your cause.\n\nAct 5: Oriath\n\n• Infiltrating Utopia: Returning to Oriath, you ally with defector Cedrus and Sin's brother Innocence, learning that the Twilight Order holds the remains of Sin and Innocence's mother—whose flesh originally birthed the Seed of Corruption.\n• The Saviour: During a selection ceremony, Oriana poisons eight rival candidates so her own son, Lumerius, is crowned the Order's \"Saviour\". Innocence transfers his remaining divinity to Sin, and you breach the Sea Gate to defeat Lumerius in the Square of the Saviour.\n\nAct 6: Dreams and the Beast\n\n• The Nexus of Nightmare: Entering the dreamscape realm of All That Remains, you fight through seven nightmare zones shaped by the Seed's unchecked growth.\n• Final Boss: At the Nexus of Nightmare, you confront and destroy the newly awakened Beast itself, ending the campaign and opening the Endgame Atlas.",
       "createdAt": {
         "type": "firestore/timestamp/1.0",
@@ -64,6 +42,28 @@
         "nanoseconds": 437000000
       },
       "publisher": "RAGE",
+      "gameEngine": "Grinding Gear Games (GGG)",
+      "category": "Games",
+      "size": "63.9 mb",
+      "screenshots": [
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/29a8f70e50291aa9fab22a51ec8334f3eedeb267/ss_29a8f70e50291aa9fab22a51ec8334f3eedeb267.1920x1080.jpg?t=1797031047",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/31cafb888d499f04022bf47c6bb6ae879ed139ae/ss_31cafb888d499f04022bf47c6bb6ae879ed139ae.1920x1080.jpg?t=1797031047",
+        "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/e91a68cabd08ce676bb1a554a0205ac8b0ca6221/ss_e91a68cabd08ce676bb1a554a0205ac8b0ca6221.1920x1080.jpg?t=1797031047",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/ss_1650127faf0b8a9aafed90f8ecd909d677e12c3d.1920x1080.jpg?t=1797984923",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/ss_c4d86df956deb78c29cc68367b30a5aa7d65f88f.1920x1080.jpg?t=1797984923",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/ss_53775fd509ed9ffea3d6252ba47143a1973d4a1c.1920x1080.jpg?t=1797984923",
+        "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2694490/ss_2f4e929d04f39cda41c4bed0494d913001f97976.1920x1080.jpg?t=1797984923"
+      ],
+      "featured": true,
+      "homepageSection": "popular",
+      "franchise": "Path Of Exile",
+      "releaseDate": "December 6, 2024",
+      "igdbId": "",
+      "recommendedRequirements": "OS: macOS Ventura 13.0 or later\nProcessor: Apple M2 Pro or later\nMemory: 16 GB RAM\nGraphics: Radeon Pro 555X\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid state storage is recommended",
+      "developer": "macOS",
+      "minimumRequirements": "OS: macOS Ventura 13.0 or later\nProcessor: Apple M1 Pro or later\nMemory: 8 GB RAM\nGraphics: Radeon Pro 450\nNetwork: Broadband Internet connection\nStorage: 155 GB available space\n\nAdditional Notes: Solid state storage is recommended",
+      "contentType": "PC Software",
+      "gameModes": "Multiplayer",
       "collectionType": "apps",
       "staticUrl": "products/path-of-exile-2-macos.html"
     },
@@ -8915,12 +8915,12 @@
       "title": "Dune: Part Two",
       "downloadLinks": [
         {
-          "label": "240p",
-          "url": "https://www.mp4moviez.software/dl.php?id=61208&q=240&title=Dune:-Part-Two-(2024)-Hindi-Dubbed"
+          "url": "https://www.mp4moviez.software/dl.php?id=61208&q=240&title=Dune:-Part-Two-(2024)-Hindi-Dubbed",
+          "label": "240p"
         },
         {
-          "label": "360p",
-          "url": "https://www.mp4moviez.software/dl.php?id=61208&q=360&title=Dune:-Part-Two-(2024)-Hindi-Dubbed"
+          "url": "https://www.mp4moviez.software/dl.php?id=61208&q=360&title=Dune:-Part-Two-(2024)-Hindi-Dubbed",
+          "label": "360p"
         },
         {
           "label": "480p",
