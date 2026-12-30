@@ -2243,31 +2243,42 @@ img, video, iframe { max-width: 100%; }
   .fe-product-page-v2 .fe-full-shots-wrap { padding: 20px 0 23px !important; }
 }
 
-/* ============================================================================
-   UNIVERSAL CARD SCROLL REVEAL (PRODUCT, DOWNLOADS & WATCH)
-============================================================================ */
-html.fe-reveal-ready .ae-product-page .fe-card-reveal {
-  opacity: 0 !important;
-  transform: translate3d(0, 34px, 0) scale(0.96) !important;
-  transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  transition-delay: var(--fe-reveal-delay, 0ms) !important;
-  will-change: opacity, transform;
+/* Universal Card Scroll Reveal — Product, Downloads & Watch Pages */
+.ae-product-page .fe-scroll-reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
-html.fe-reveal-ready .ae-product-page .fe-card-reveal.is-visible {
-  opacity: 1 !important;
-  transform: translate3d(0, 0, 0) scale(1) !important;
+.fe-reveal-ready .ae-product-page .fe-scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(.975);
+  filter: blur(2px);
+  transition:
+    opacity .62s cubic-bezier(.22, 1, .36, 1),
+    transform .62s cubic-bezier(.22, 1, .36, 1),
+    filter .62s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--fe-reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
 }
 
-/* Restore fast hover after reveal completes */
-html.fe-reveal-ready .ae-product-page .fe-card-reveal.fe-reveal-done {
-  transition:
-    transform 0.22s ease,
-    border-color 0.22s ease,
-    background 0.22s ease,
-    box-shadow 0.22s ease !important;
+.fe-reveal-ready .ae-product-page .fe-scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+.fe-reveal-ready .ae-product-page .fe-scroll-reveal.fe-reveal-done {
   transition-delay: 0ms !important;
   will-change: auto;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .fe-reveal-ready .ae-product-page .fe-scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
