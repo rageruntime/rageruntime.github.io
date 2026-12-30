@@ -587,10 +587,10 @@ function initProductScrollReveal() {
     ".fe-shots-track img"
   ].join(",");
 
-  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.body.classList.add("fe-reveal-ready");
+    document.body.classList.add("fe-reveal-ready");
 
-  const observer = ("IntersectionObserver" in window && !reducedMotion)
+  const observer = ("IntersectionObserver" in window)
+
     ? new IntersectionObserver((entries, currentObserver) => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
@@ -1132,17 +1132,7 @@ function openWatchPrompt(url, title) {
   document.getElementById("feGotYes").href = "fistengine://watch?url=" + encodeURIComponent(url) + "&title=" + encodeURIComponent(title);
   document.getElementById("feGotModal").classList.add("open");
 }
-(function initRageScrollReveal() {
-  const root = document.querySelector(".ae-product-page");
-  if (!root) return;
-  const targets = [...root.querySelectorAll(".rage-ent-breadcrumb, .ae-product-hero, .details-section, .ae-product-showcase, .ae-screenshots-section, .fe-mm-widget, .fe-site-footer")];
-  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !("IntersectionObserver" in window)) { targets.forEach(el => el.classList.add("rage-reveal", "is-visible")); return; }
-  targets.forEach((el, i) => { el.classList.add("rage-reveal"); el.style.setProperty("--rage-reveal-delay", ((i % 4) * 60) + "ms"); });
-  document.body.classList.add("rage-reveal-ready");
-  const observer = new IntersectionObserver((entries, obs) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); obs.unobserve(entry.target); } }); }, { threshold: 0.1, rootMargin: "0px 0px -4% 0px" });
-  targets.forEach(el => observer.observe(el));
-})();
+
 (async function loadRelatedSidebar() {
   const widget = document.getElementById("feRelatedWidget");
   const listEl = document.getElementById("feRelatedList");
@@ -1244,10 +1234,10 @@ function openWatchPrompt(url, title) {
     ".fe-mm-social-link"
   ].join(",");
 
-  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.body.classList.add("fe-reveal-ready");
+    document.body.classList.add("fe-reveal-ready");
 
-  const observer = ("IntersectionObserver" in window && !reducedMotion)
+  const observer = ("IntersectionObserver" in window)
+
     ? new IntersectionObserver((entries, currentObserver) => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
