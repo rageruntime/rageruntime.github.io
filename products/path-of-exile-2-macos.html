@@ -357,10 +357,10 @@ function initProductScrollReveal() {
     ".fe-shots-track img"
   ].join(",");
 
-  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.body.classList.add("fe-reveal-ready");
+    document.body.classList.add("fe-reveal-ready");
 
-  const observer = ("IntersectionObserver" in window && !reducedMotion)
+  const observer = ("IntersectionObserver" in window)
+
     ? new IntersectionObserver((entries, currentObserver) => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
