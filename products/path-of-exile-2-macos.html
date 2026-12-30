@@ -219,9 +219,60 @@ Additional Notes: Solid state storage is recommended</p>
       </div>
     </div>
 
-  </main>
-  <footer class="ae-product-footer"><span>RAGE Store · Discover your next favourite.</span><span>Publisher details and download availability may change.</span></footer>
+    </main>
+  <footer class="fe-site-footer">
+    <div class="fe-site-footer-inner">
+      <div class="fe-sf-brand-col">
+        <div class="fe-sf-brand-row">
+          <img src="../logo.png" alt="RAGE" data-fb="../favicon.png" onerror="this.src=this.dataset.fb">
+          <div class="fe-sf-brand-name"><strong>RAGE</strong><span>RUNTIME FOR APPS, GAMES, ENTERTAINMENT</span></div>
+          <span class="fe-sf-pill">RAGE</span>
+        </div>
+        <p class="fe-sf-copy">© 2026 RAGE. All rights reserved. All trademarks and software listings belong to their respective publishers and owners.</p>
+        <div class="fe-sf-socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="../contact.html" aria-label="Contact"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="fe-sf-col">
+        <h4>RAGE</h4>
+        <ul>
+          <li><a href="../about-us.html">About RAGE</a></li>
+          <li><a href="../index.html">All Products</a></li>
+          <li><a href="../index.html">Entertainment</a></li>
+          <li><a href="../developer-console.html">Creator Upload</a></li>
+        </ul>
+      </div>
+      <div class="fe-sf-col">
+        <h4>ECOSYSTEM</h4>
+        <ul>
+          <li><a href="../rage-download.html">RAGE Client</a></li>
+          <li><a href="../ledgerOS-rage.html">LedgerOS</a></li>
+        </ul>
+      </div>
+      <div class="fe-sf-col">
+        <h4>LEGAL</h4>
+        <ul>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms of Service</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../about-us.html">About Us</a></li>
+          <li><a href="../privacy-policy.html">Cookies</a></li>
+        </ul>
+      </div>
+      <div class="fe-sf-col">
+        <h4>MORE</h4>
+        <ul>
+          <li><a href="../rage-download.html">Get RAGE</a></li>
+          <li><a href="../contact.html">Get Support</a></li>
+          <li><a href="../terms.html">Guidelines</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
 </div>
+
 <script>
 function switchMedia(kind, src, btn) {
   const stage = document.getElementById("detailsVideoStage");
@@ -260,48 +311,107 @@ function switchReqTab(mode, btn) {
   recPane.hidden = mode !== "rec";
 }
 
+function scrollShots(dir) {
+  const track = document.getElementById("feShotsTrack");
+  if (!track) return;
+  track.scrollBy({ left: dir * 700, behavior: "smooth" });
+}
+
 (async function initStoreCatalogWidgets() {
   const currentSlug = "products/path-of-exile-2-macos.html";
   const currentCat = "games";
   const currentTags = new Set(["path of exile 2","path of exile","games","pc games","top games","exile","path of exile macos"]);
+  const widget = document.getElementById("feRelatedWidget");
   const listEl = document.getElementById("feRelatedList");
+  const navWrap = document.getElementById("feNavSearchWrap");
   const sForm = document.getElementById("feSidebarSearchForm");
   const sInput = document.getElementById("feSidebarSearchInput");
-  if (!listEl) return;
+  const sDrop = document.getElementById("feSidebarSearchDropdown");
 
-  function renderCards(items) {
+  function renderIndexCards(items) {
+    if (!widget || !listEl || !items.length) return;
     listEl.innerHTML = "";
-    if (!items.length) {
-      const empty = document.createElement("div");
-      empty.style.cssText = "grid-column:1/-1;padding:18px;text-align:center;color:#8fa3c0;font-size:12px;";
-      empty.textContent = "No matching store items found.";
-      listEl.appendChild(empty);
-      return;
-    }
     items.forEach(p => {
       const card = document.createElement("a");
-      card.className = "fe-rg-card";
+      card.className = "fe-idx-card";
       card.href = "../" + p.staticUrl;
 
+      const thumb = document.createElement("div");
+      thumb.className = "fe-idx-thumb";
+
       const img = document.createElement("img");
-      img.src = p.backgroundUrl || (Array.isArray(p.screenshots) && p.screenshots[0]) || p.icon || "../logo.png";
+      img.src = p.icon || p.backgroundUrl || "../logo.png";
       img.alt = p.name || "";
       img.loading = "lazy";
       img.onerror = function () { this.src = "../logo.png"; };
 
+      const badge = document.createElement("span");
+      badge.className = "fe-idx-badge";
+      badge.textContent = p.category || "Store";
+
+      thumb.append(img, badge);
+
       const body = document.createElement("div");
-      body.className = "fe-rg-card-body";
+      body.className = "fe-idx-body";
 
-      const strong = document.createElement("strong");
-      strong.textContent = p.name || "Untitled";
+      const titleEl = document.createElement("div");
+      titleEl.className = "fe-idx-title";
+      titleEl.textContent = p.name || "Untitled";
 
-      const span = document.createElement("span");
-      span.textContent = [p.category, p.version ? "v" + p.version : "", p.size || "Free"].filter(Boolean).join(" · ");
+      const subEl = document.createElement("div");
+      subEl.className = "fe-idx-sub";
+      subEl.textContent = p.developer || p.android || p.contentType || "RAGE Store";
 
-      body.append(strong, span);
-      card.append(img, body);
+      const foot = document.createElement("div");
+      foot.className = "fe-idx-foot";
+      const leftSpan = document.createElement("span");
+      leftSpan.textContent = p.version ? "v" + p.version : "Latest";
+      const rightSpan = document.createElement("span");
+      rightSpan.textContent = p.size || "Free";
+      foot.append(leftSpan, rightSpan);
+
+      body.append(titleEl, subEl, foot);
+      card.append(thumb, body);
       listEl.appendChild(card);
     });
+    widget.hidden = false;
+  }
+
+  function renderNavDropdown(matches) {
+    if (!sDrop) return;
+    sDrop.innerHTML = "";
+    if (!matches.length) {
+      const empty = document.createElement("div");
+      empty.className = "fe-mm-sr-empty";
+      empty.textContent = "No matching store items found.";
+      sDrop.appendChild(empty);
+      sDrop.hidden = false;
+      return;
+    }
+    matches.forEach(p => {
+      const row = document.createElement("a");
+      row.className = "fe-mm-sr-item";
+      row.href = "../" + p.staticUrl;
+
+      const img = document.createElement("img");
+      img.src = p.icon || p.backgroundUrl || "../logo.png";
+      img.alt = "";
+      img.onerror = function () { this.src = "../logo.png"; };
+
+      const info = document.createElement("div");
+      info.className = "fe-mm-sr-info";
+      const t = document.createElement("div");
+      t.className = "fe-mm-sr-title";
+      t.textContent = p.name || "Untitled";
+      const m = document.createElement("div");
+      m.className = "fe-mm-sr-meta";
+      m.textContent = [p.category, p.version ? "v" + p.version : "", p.size || "Free"].filter(Boolean).join(" · ");
+
+      info.append(t, m);
+      row.append(img, info);
+      sDrop.appendChild(row);
+    });
+    sDrop.hidden = false;
   }
 
   try {
@@ -321,27 +431,31 @@ function switchReqTab(mode, btn) {
         return { item: p, score };
       })
       .sort((a, b) => b.score - a.score)
-      .slice(0, 8)
+      .slice(0, 9)
       .map(x => x.item);
 
-    renderCards(related);
+    renderIndexCards(related);
 
-    const runSearch = (limit = 12) => {
+    const runSearch = () => {
       const q = (sInput?.value || "").trim().toLowerCase();
       if (!q) {
-        renderCards(related);
+        if (sDrop) sDrop.hidden = true;
         return;
       }
       const hits = pool.filter(p => {
         const hay = [p.name, p.category, p.developer, ...(Array.isArray(p.tags) ? p.tags : [])]
           .filter(Boolean).join(" ").toLowerCase();
         return hay.includes(q);
-      }).slice(0, limit);
-      renderCards(hits);
+      }).slice(0, 5);
+      renderNavDropdown(hits);
     };
 
-    sInput?.addEventListener("input", () => runSearch(12));
-    sForm?.addEventListener("submit", e => { e.preventDefault(); runSearch(24); });
+    sInput?.addEventListener("input", runSearch);
+    sInput?.addEventListener("focus", () => { if ((sInput.value || "").trim()) runSearch(); });
+    sForm?.addEventListener("submit", e => { e.preventDefault(); runSearch(); });
+    document.addEventListener("click", e => {
+      if (navWrap && !navWrap.contains(e.target) && sDrop) sDrop.hidden = true;
+    });
   } catch (_) {}
 })();
 </script>
