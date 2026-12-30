@@ -20,14 +20,14 @@
 <link rel="stylesheet" href="../product-page.css">
 </head>
 <body>
-<div class="ae-product-page">
+<div class="ae-product-page fe-product-page-v2">
   <div class="ae-product-background"><img src="https://cdn.neowin.com/news/images/uploaded/2025/04/1745403385_idm.jpg" alt="" onerror="this.parentElement.style.display='none'"><div class="ae-product-background-shade"></div></div>
     <header class="ae-product-topbar">
     <a class="ae-product-brand" href="../index.html"><img src="../logo.png" alt="RAGE" data-fb="../favicon.png" onerror="this.src=this.dataset.fb"><span>RAGE</span></a>
     <div class="fe-nav-search" id="feNavSearchWrap">
       <form class="fe-nav-search-box" id="feSidebarSearchForm">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="feSidebarSearchInput" placeholder="Search the store..." autocomplete="off">
+        <input type="search" id="feSidebarSearchInput" placeholder="Search products, publishers, categories or tags..." aria-label="Search products by name, publisher, category or tag" autocomplete="off">
       </form>
       <div class="fe-nav-search-dd" id="feSidebarSearchDropdown" hidden></div>
     </div>
@@ -35,7 +35,7 @@
 
     <main class="ae-product-main">
     <nav class="fe-lib-crumb" aria-label="Breadcrumb">
-      <a href="../index.html">RAGE LIBRARY</a>
+      <a href="../index.html">RAGE</a>
       <i class="fa-solid fa-chevron-right"></i>
       <a href="../index.html">PRODUCTS</a>
       <i class="fa-solid fa-chevron-right"></i>
@@ -49,22 +49,24 @@
       </div>
       <div class="fe-rg-info">
         <div class="fe-rg-top-card">
-          <img class="fe-rg-poster" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJZNQ-xxXpi9KERM-xy8y9r0SZS4uzeXfjNDEBHGZeQQ&amp;s" alt="Internet Download Manager" data-fb="../logo.png" onerror="this.src=this.dataset.fb">
-          <div>
-            <div class="fe-rg-kicker">RAGE STORE · PC Software</div>
+          <img class="fe-rg-poster" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJZNQ-xxXpi9KERM-xy8y9r0SZS4uzeXfjNDEBHGZeQQ&amp;s" alt="Internet Download Manager" loading="eager" data-fb="../logo.png" onerror="this.src=this.dataset.fb">
+          <div class="fe-rg-title-wrap">
+            <div class="fe-rg-kicker"><span class="fe-rg-kicker-dot"></span> RAGE STORE <span aria-hidden="true">/</span> PC Software</div>
             <h1>Internet Download Manager</h1>
-            <div class="fe-rg-dev">Tonec Inc.</div>
+            <div class="fe-rg-dev">Developed by Tonec Inc.</div>
           </div>
         </div>
         <div class="fe-rg-pills">
-          <span class="fe-rg-pill ver">LATEST</span>
-          <span class="fe-rg-pill">Free</span>
-          <span class="fe-rg-pill">PC Software</span>
-          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 5</span>
-          <span class="fe-rg-pill">Apps</span>
+          
+          
+          <span class="fe-rg-pill"><i class="fa-solid fa-desktop"></i> PC Software</span>
+          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 5 / 5</span>
+          <span class="fe-rg-pill"><i class="fa-solid fa-layer-group"></i> Apps</span>
+          <span class="fe-rg-pill verified"><i class="fa-solid fa-circle-check"></i> RAGE Verified</span>
+          
         </div>
         <p class="fe-rg-summary-short">Explore full details, previews, and download options on RAGE.</p>
-        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Developer</span><strong>Tonec Inc.</strong></div><div class="fe-rg-spec-box"><span>Platform</span><strong>PC Software</strong></div></div>
+        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Platform</span><strong>PC Software</strong></div><div class="fe-rg-spec-box"><span>Compatibility</span><strong>PC</strong></div></div>
         <div class="fe-rg-actions" id="feDownloadsContainer">
           <a class="details-download" href="https://download.internetdownloadmanager.com/idman643build10.exe" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download Internet Download Manager</a>
           
@@ -73,9 +75,21 @@
       </div>
     </section>
 
-        <div class="fe-rg-lower-grid">
+    
+    <section class="fe-rg-panel fe-rg-facts-panel" data-reveal="panel">
+      <div class="fe-rg-panel-head">
+        <div>
+          <span class="fe-rg-eyebrow">THE DETAILS</span>
+          <h2>Product Specifications</h2>
+        </div>
+        <span>OFFICIAL LISTING INFO</span>
+      </div>
+      <div class="fe-rg-facts-grid"><div class="fe-rg-fact"><span>Developer</span><strong>Tonec Inc.</strong></div><div class="fe-rg-fact"><span>Category</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Content Type</span><strong>PC Software</strong></div><div class="fe-rg-fact"><span>Platform / Device</span><strong>PC Software</strong></div><div class="fe-rg-fact"><span>Compatibility</span><strong>PC</strong></div><div class="fe-rg-fact"><span>Rating</span><strong>5 / 5</strong></div><div class="fe-rg-fact"><span>RAGE Collection</span><strong>Popular Apps</strong></div><div class="fe-rg-fact"><span>Listing Status</span><strong>RAGE Verified</strong></div></div>
+    </section>
+
+    <div class="fe-rg-lower-grid">
       <div class="fe-rg-col-left">
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>About Internet Download Manager</h2>
             <span>OVERVIEW</span>
@@ -92,7 +106,7 @@
 
         
 
-        <section class="fe-rg-panel" id="feRelatedWidget" hidden>
+        <section class="fe-rg-panel" id="feRelatedWidget" hidden data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>You May Also Like</h2>
             <span>SIMILAR TITLES</span>
@@ -100,24 +114,24 @@
           <div class="fe-rg-vgrid" id="feRelatedList"></div>
         </section>
 
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>Follow RAGE</h2>
             <span>COMMUNITY</span>
           </div>
           <div class="fe-rg-social-grid">
-            <a class="fe-rg-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer">
+            <a class="fe-rg-social-btn" href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-x-twitter"></i>
-              <div><strong>X (Twitter)</strong><small>@rageruntime</small></div>
+              <div><strong>X (Twitter)</strong><small>@rageruntime · News & updates</small></div>
             </a>
-            <a class="fe-rg-social-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+            <a class="fe-rg-social-btn" href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-instagram"></i>
-              <div><strong>Instagram</strong><small>@rageruntime</small></div>
+              <div><strong>Instagram</strong><small>@rageruntime · Store highlights</small></div>
             </a>
           </div>
         </section>
 
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>Explore &amp; Legal</h2>
             <span>RAGE STORE</span>
@@ -146,8 +160,8 @@
         </div>
         <p class="fe-sf-copy">© 2026 RAGE. All rights reserved. All trademarks and software listings belong to their respective publishers and owners.</p>
         <div class="fe-sf-socials">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
           <a href="../contact.html" aria-label="Contact"><i class="fa-regular fa-envelope"></i></a>
         </div>
       </div>
@@ -218,14 +232,80 @@ function switchMedia(kind, src, btn) {
 }
 
 function switchReqTab(mode, btn) {
-  const minPane = document.getElementById("feReqMinPane");
-  const recPane = document.getElementById("feReqRecPane");
+  const panel = btn ? btn.closest(".fe-system-requirements") : document.querySelector(".fe-system-requirements");
+  if (!panel) return;
+  const minPane = panel.querySelector("#feReqMinPane");
+  const recPane = panel.querySelector("#feReqRecPane");
   if (!minPane || !recPane) return;
-  document.querySelectorAll(".fe-req-tab").forEach(t => t.classList.remove("active"));
-  if (btn) btn.classList.add("active");
+  panel.querySelectorAll(".fe-req-tab").forEach(tab => {
+    const active = tab === btn;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", active ? "true" : "false");
+  });
   minPane.hidden = mode !== "min";
   recPane.hidden = mode !== "rec";
 }
+
+function initProductScrollReveal() {
+  const page = document.querySelector(".ae-product-page");
+  if (!page) return;
+  const selector = [
+    ".fe-rg-spec-box",
+    ".fe-rg-fact",
+    ".fe-rg-lower-grid .fe-rg-panel",
+    ".fe-idx-card",
+    ".fe-rg-social-btn",
+    ".fe-rg-legal-link",
+    ".fe-shots-track img",
+    ".details-download",
+    ".fe-rg-mirror-btn",
+    ".details-official-link",
+    ".fe-req-tab",
+    ".details-tags span",
+    ".fe-rg-panel-head",
+    ".fe-rg-body-copy",
+    ".fe-req-content"
+  ].join(",");
+
+
+    document.body.classList.add("fe-reveal-ready");
+
+  const observer = ("IntersectionObserver" in window)
+
+    ? new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add("is-visible");
+          currentObserver.unobserve(el);
+          setTimeout(() => el.classList.add("fe-reveal-done"), 750);
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" })
+    : null;
+
+  const bindCards = (scope = page) => {
+    const nodes = [...(scope.querySelectorAll ? scope.querySelectorAll(selector) : [])];
+    const parentCount = new WeakMap();
+    nodes.forEach(el => {
+      if (el.dataset.feRevealBound || el.closest("[hidden]")) return;
+      el.dataset.feRevealBound = "1";
+      const parent = el.parentElement || page;
+      const idx = parentCount.get(parent) || 0;
+      parentCount.set(parent, idx + 1);
+      el.classList.add("fe-scroll-reveal");
+      el.style.setProperty("--fe-reveal-delay", ((idx % 6) * 65) + "ms");
+      if (observer) observer.observe(el);
+      else el.classList.add("is-visible", "fe-reveal-done");
+    });
+  };
+
+  bindCards(page);
+  new MutationObserver(mutations => {
+    mutations.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) bindCards(n); }));
+  }).observe(page, { childList: true, subtree: true });
+}
+initProductScrollReveal();
+
 
 function scrollShots(dir) {
   const track = document.getElementById("feShotsTrack");
@@ -293,26 +373,58 @@ function scrollShots(dir) {
     widget.hidden = false;
   }
 
-  function renderNavDropdown(matches) {
+  let runSearch = () => {};
+
+  function renderNavDropdown(matches, tagSuggestions = []) {
     if (!sDrop) return;
-    sDrop.innerHTML = "";
+    sDrop.replaceChildren();
+    const head = document.createElement("div");
+    head.className = "fe-nav-dd-head";
+    const left = document.createElement("span");
+    left.textContent = (sInput?.value || "").trim() ? "Search results" : "Discover RAGE";
+    const right = document.createElement("span");
+    right.textContent = matches.length ? (matches.length + " product" + (matches.length === 1 ? "" : "s")) : "Browse by tag";
+    head.append(left, right);
+    sDrop.appendChild(head);
+
+    if (tagSuggestions.length) {
+      const tagWrap = document.createElement("div");
+      tagWrap.className = "fe-nav-dd-tags";
+      const tagLabel = document.createElement("span");
+      tagLabel.className = "fe-nav-dd-tags-label";
+      tagLabel.textContent = "SEARCH TAGS";
+      tagWrap.appendChild(tagLabel);
+      tagSuggestions.forEach(tag => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "fe-nav-tag-suggestion";
+        button.textContent = tag;
+        button.addEventListener("click", () => {
+          if (!sInput) return;
+          sInput.value = tag;
+          runSearch();
+          sInput.focus();
+        });
+        tagWrap.appendChild(button);
+      });
+      sDrop.appendChild(tagWrap);
+    }
+
     if (!matches.length) {
-      const head = document.createElement("div");
-      head.className = "fe-nav-dd-head";
-      head.innerHTML = "<span>No matching titles found</span>";
-      sDrop.appendChild(head);
+      const empty = document.createElement("div");
+      empty.className = "fe-nav-dd-empty";
+      empty.textContent = (sInput?.value || "").trim()
+        ? "No matching products yet. Try one of the search tags above."
+        : "Start typing a product, publisher, category or search tag.";
+      sDrop.appendChild(empty);
       sDrop.hidden = false;
       return;
     }
-    const head = document.createElement("div");
-    head.className = "fe-nav-dd-head";
-    head.innerHTML = "<span>Search results</span><span>Top " + matches.length + " matches</span>";
-    sDrop.appendChild(head);
 
     const list = document.createElement("div");
     list.className = "fe-nav-dd-list";
-
     matches.forEach(p => {
+      if (!p.staticUrl) return;
       const row = document.createElement("a");
       row.className = "fe-nav-dd-row";
       row.href = "../" + p.staticUrl;
@@ -320,16 +432,18 @@ function scrollShots(dir) {
       const img = document.createElement("img");
       img.src = p.backgroundUrl || (Array.isArray(p.screenshots) && p.screenshots[0]) || p.icon || "../logo.png";
       img.alt = p.name || "";
+      img.loading = "lazy";
       img.onerror = function () { this.src = "../logo.png"; };
 
       const info = document.createElement("div");
+      info.className = "fe-nav-dd-info";
       const t = document.createElement("div");
       t.className = "fe-nav-dd-title";
       t.textContent = p.name || "Untitled";
       const m = document.createElement("div");
       m.className = "fe-nav-dd-sub";
-      m.textContent = p.price || p.size || [p.category, p.version ? "v" + p.version : ""].filter(Boolean).join(" · ") || "Free";
-
+      m.textContent = [p.developer || p.publisher, p.category || p.contentType, p.version ? "v" + p.version : ""]
+        .filter(Boolean).join(" · ") || p.size || "RAGE Store";
       info.append(t, m);
       row.append(img, info);
       list.appendChild(row);
@@ -340,43 +454,98 @@ function scrollShots(dir) {
 
 
   try {
-    const res = await fetch("../data/catalog.json");
+    const res = await fetch("../data/catalog.json", { cache: "no-store" });
     if (!res.ok) return;
     const cat = await res.json();
-    const pool = Array.isArray(cat.apps) ? cat.apps : [];
+    const pool = Array.isArray(cat.apps) ? cat.apps.filter(Boolean) : [];
+    // Keep this reference for tag suggestions; all suggestions are drawn from the store catalog.
+    const poolForTags = pool;
 
     const related = pool
-      .filter(p => p && p.staticUrl && p.staticUrl !== currentSlug)
+      .filter(p => p.staticUrl && p.staticUrl !== currentSlug)
       .map(p => {
         let score = 0;
-        (Array.isArray(p.tags) ? p.tags : []).forEach(t => {
-          if (currentTags.has(String(t).toLowerCase().trim())) score += 3;
+        const candidateTags = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        candidateTags.forEach(t => {
+          if (currentTags.has(String(t).toLowerCase().trim())) score += 4;
         });
         if (currentCat && String(p.category || "").toLowerCase() === currentCat) score += 2;
+        const candidateType = String(p.contentType || "").toLowerCase();
+        if (candidateType && candidateType === String("PC Software").toLowerCase()) score += 1;
         return { item: p, score };
       })
+      .filter(x => x.score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 9)
       .map(x => x.item);
 
     renderIndexCards(related);
 
-    const runSearch = () => {
+    const getTagSuggestions = (query = "") => {
+      const q = String(query || "").trim().toLowerCase();
+      const counts = new Map();
+      poolForTags.forEach(p => {
+        const entries = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        entries.forEach(tag => {
+          const clean = String(tag || "").trim();
+          const key = clean.toLowerCase();
+          if (!clean || (q && !key.includes(q))) return;
+          counts.set(clean, (counts.get(clean) || 0) + 1);
+        });
+      });
+      return [...counts.entries()]
+        .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]))
+        .slice(0, 6)
+        .map(([tag]) => tag);
+    };
+
+    runSearch = () => {
       const q = (sInput?.value || "").trim().toLowerCase();
+      const tagsForDropdown = getTagSuggestions(q);
       if (!q) {
-        if (sDrop) sDrop.hidden = true;
+        const popular = [...pool]
+          .sort((a, b) => Number(b.featured === true) - Number(a.featured === true))
+          .filter(p => p.staticUrl)
+          .slice(0, 5);
+        renderNavDropdown(popular, getTagSuggestions(""));
         return;
       }
-      const hits = pool.filter(p => {
-        const hay = [p.name, p.category, p.developer, ...(Array.isArray(p.tags) ? p.tags : [])]
-          .filter(Boolean).join(" ").toLowerCase();
-        return hay.includes(q);
-      }).slice(0, 5);
-      renderNavDropdown(hits);
+
+      const tokens = q.split(/s+/).filter(Boolean);
+      const hits = pool.map(p => {
+        const productTags = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        const fields = {
+          name: String(p.name || "").toLowerCase(),
+          developer: String(p.developer || "").toLowerCase(),
+          publisher: String(p.publisher || "").toLowerCase(),
+          category: String(p.category || "").toLowerCase(),
+          type: String(p.contentType || "").toLowerCase(),
+          platform: String(p.android || "").toLowerCase(),
+          tags: productTags.join(" ").toLowerCase(),
+          game: [p.gameModes, p.franchise, p.gameEngine].filter(Boolean).join(" ").toLowerCase(),
+          description: String(p.description || "").toLowerCase()
+        };
+        const allText = Object.values(fields).join(" ");
+        if (!tokens.every(token => allText.includes(token))) return null;
+        let score = 0;
+        if (fields.name === q) score += 100;
+        if (fields.name.startsWith(q)) score += 35;
+        if (fields.name.includes(q)) score += 20;
+        if (fields.developer.includes(q) || fields.publisher.includes(q)) score += 12;
+        if (fields.tags.includes(q)) score += 14;
+        if (fields.category.includes(q) || fields.type.includes(q)) score += 8;
+        if (fields.platform.includes(q) || fields.game.includes(q)) score += 5;
+        if (p.featured === true) score += 1;
+        return { item: p, score };
+      }).filter(Boolean)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 6)
+        .map(x => x.item);
+      renderNavDropdown(hits, tagsForDropdown);
     };
 
     sInput?.addEventListener("input", runSearch);
-    sInput?.addEventListener("focus", () => { if ((sInput.value || "").trim()) runSearch(); });
+    sInput?.addEventListener("focus", runSearch);
     sForm?.addEventListener("submit", e => { e.preventDefault(); runSearch(); });
     document.addEventListener("click", e => {
       if (navWrap && !navWrap.contains(e.target) && sDrop) sDrop.hidden = true;
