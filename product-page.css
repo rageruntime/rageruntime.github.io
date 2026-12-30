@@ -2242,3 +2242,32 @@ img, video, iframe { max-width: 100%; }
   .fe-product-page-v2 .fe-rg-lower-grid .fe-rg-panel,
   .fe-product-page-v2 .fe-full-shots-wrap { padding: 20px 0 23px !important; }
 }
+
+/* ============================================================================
+   UNIVERSAL CARD SCROLL REVEAL (PRODUCT, DOWNLOADS & WATCH)
+============================================================================ */
+html.fe-reveal-ready .ae-product-page .fe-card-reveal {
+  opacity: 0 !important;
+  transform: translate3d(0, 34px, 0) scale(0.96) !important;
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transition-delay: var(--fe-reveal-delay, 0ms) !important;
+  will-change: opacity, transform;
+}
+
+html.fe-reveal-ready .ae-product-page .fe-card-reveal.is-visible {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+/* Restore fast hover after reveal completes */
+html.fe-reveal-ready .ae-product-page .fe-card-reveal.fe-reveal-done {
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease !important;
+  transition-delay: 0ms !important;
+  will-change: auto;
+}
