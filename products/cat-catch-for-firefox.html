@@ -23,252 +23,386 @@
 <div class="ae-product-page">
   <div class="ae-product-background"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_MzM3NyCB9-ZhNjPtzzudyeN4Mlr8ANJrHjq1V5OsoQ&amp;s=10" alt="" onerror="this.parentElement.style.display='none'"><div class="ae-product-background-shade"></div></div>
     <header class="ae-product-topbar">
-    <a class="ae-product-brand" href="../index.html"><img src="../logo.png" alt="RAGE" onerror="this.src='../favicon.png'"><span>RAGE</span></a>
+    <a class="ae-product-brand" href="../index.html"><img src="../logo.png" alt="RAGE" data-fb="../favicon.png" onerror="this.src=this.dataset.fb"><span>RAGE</span></a>
+    <div class="fe-nav-search" id="feNavSearchWrap">
+      <form class="fe-nav-search-box" id="feSidebarSearchForm">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="feSidebarSearchInput" placeholder="Search the store..." autocomplete="off">
+      </form>
+      <div class="fe-nav-search-dd" id="feSidebarSearchDropdown" hidden></div>
+    </div>
   </header>
 
-  <main class="ae-product-main">
-    <div class="fe-mm-main-col">
-      <section class="ae-product-hero">
-        <div class="fe-ag-poster-col">
-          <img class="details-icon" src="https://lh3.googleusercontent.com/1F6-_lGjVczevQ-dU5j4uvU8ASwXlMC8JxD2DYHSRk522FmdXUggHyxiIgT2vJVVrHIEOqVZ6EfWUDDVc8QdtyYcSA=s120" alt="Cat-Catch for Firefox" onerror="this.src='../logo.png'">
-          <button type="button" class="fe-ag-trailer-jump" onclick="document.getElementById('feProductMediaSection').scrollIntoView({behavior:'smooth'})"><i class="fa-solid fa-play"></i><span>Watch preview</span></button>
-          
-    <div id="feDownloadsContainer">
-      <div class="ae-product-hero-action">
-        <a class="details-download" href="https://addons.mozilla.org/addon/cat-catch/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download</a>
-        
-                
+    <main class="ae-product-main">
+    <nav class="fe-lib-crumb" aria-label="Breadcrumb">
+      <a href="../index.html">RAGE LIBRARY</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="../index.html">PRODUCTS</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <strong>Cat-Catch for Firefox</strong>
+    </nav>
+    <section class="fe-rg-hero">
 
-        <span class="ae-safe-note"><i class="fa-solid fa-shield-halved"></i> Check platform and publisher information before installing.</span>
+      <div class="fe-rg-media">
+        <div class="fe-rg-stage" id="detailsVideoStage"><img id="stageImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_MzM3NyCB9-ZhNjPtzzudyeN4Mlr8ANJrHjq1V5OsoQ&amp;s=10" alt="Cat-Catch for Firefox" style="width:100%;height:100%;object-fit:contain;"></div>
+        <div class="fe-rg-strip"><button type="button" class="fe-rg-thumb active" data-kind="img" data-src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_MzM3NyCB9-ZhNjPtzzudyeN4Mlr8ANJrHjq1V5OsoQ&amp;s=10" onclick="switchMedia(this.dataset.kind, this.dataset.src, this)"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_MzM3NyCB9-ZhNjPtzzudyeN4Mlr8ANJrHjq1V5OsoQ&amp;s=10" alt="Screenshot 1" loading="lazy" data-fb="../logo.png" onerror="this.src=this.dataset.fb"></button></div>
       </div>
-    </div>
+      <div class="fe-rg-info">
+        <div class="fe-rg-top-card">
+          <img class="fe-rg-poster" src="https://lh3.googleusercontent.com/1F6-_lGjVczevQ-dU5j4uvU8ASwXlMC8JxD2DYHSRk522FmdXUggHyxiIgT2vJVVrHIEOqVZ6EfWUDDVc8QdtyYcSA=s120" alt="Cat-Catch for Firefox" data-fb="../logo.png" onerror="this.src=this.dataset.fb">
+          <div>
+            <div class="fe-rg-kicker">RAGE STORE · Tools</div>
+            <h1>Cat-Catch for Firefox</h1>
+            <div class="fe-rg-dev">AppexioDevs</div>
+          </div>
         </div>
-        <div class="ae-product-hero-copy">
-          <div class="product-breadcrumb"><span>RAGE STORE</span><i class="fa-solid fa-chevron-right"></i><strong>PRODUCT DETAILS</strong></div>
+        <div class="fe-rg-pills">
+          <span class="fe-rg-pill ver">V 1.6</span>
+          <span class="fe-rg-pill">12kb</span>
+          <span class="fe-rg-pill">PC</span>
+          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 4.8</span>
+          <span class="fe-rg-pill">Tools</span>
+        </div>
+        <p class="fe-rg-summary-short">The cat-catch (猫抓) browser extension is a powerful, open-source web media sniffing extension that automatically detects and captures multimedia links embedded in web pages. It works in the background to filter, list, and help you download hard-to-find audio and video files effortlessly.</p>
+        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Developer</span><strong>AppexioDevs</strong></div><div class="fe-rg-spec-box"><span>Platform</span><strong>PC</strong></div><div class="fe-rg-spec-box"><span>Size</span><strong>12kb</strong></div></div>
+        <div class="fe-rg-actions" id="feDownloadsContainer">
+          <a class="details-download" href="https://addons.mozilla.org/addon/cat-catch/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download Cat-Catch for Firefox</a>
           
-          <section class="ae-product-heading">
-            <div class="details-title">
-              <div class="ae-product-kicker">RAGE STORE LISTING</div>
-              <h1>Cat-Catch for Firefox</h1>
-              <div class="details-developer">AppexioDevs</div>
-              <div class="fe-ag-pills">
-                <span class="fe-ag-pill version">V 1.6</span>
-                <span class="fe-ag-pill">12kb</span>
-                <span class="fe-ag-pill">PC</span>
-                <span class="fe-ag-pill rating"><i class="fa-solid fa-star"></i> 4.8</span>
-                <span class="details-badge">Tools</span>
+          
+        </div>
+      </div>
+    </section>
+
+        <div class="fe-rg-lower-grid">
+      <div class="fe-rg-col-left">
+        <section class="fe-rg-panel">
+          <div class="fe-rg-panel-head">
+            <h2>About Cat-Catch for Firefox</h2>
+            <span>OVERVIEW</span>
+          </div>
+          <p class="fe-rg-body-copy">The cat-catch (猫抓) browser extension is a powerful, open-source web media sniffing extension that automatically detects and captures multimedia links embedded in web pages. It works in the background to filter, list, and help you download hard-to-find audio and video files effortlessly.</p>
+          
+          <div class="details-tags" style="margin-top:18px;"><span>cat-catch</span><span>download encrypted files</span><span>extension</span><span>chunk files download</span></div>
+        </section>
+
               </div>
-            </div>
-          </section>
-          <section class="details-section" id="detailsDescriptionSection">
-            
-            <p id="detailsDescription">The cat-catch (猫抓) browser extension is a powerful, open-source web media sniffing extension that automatically detects and captures multimedia links embedded in web pages. It works in the background to filter, list, and help you download hard-to-find audio and video files effortlessly.</p>
-          </section>
-          <div class="fe-ag-meta-grid"><div class="fe-ag-meta-chip"><span>Developer</span><strong>AppexioDevs</strong></div><div class="fe-ag-meta-chip"><span>Version</span><strong>1.6</strong></div><div class="fe-ag-meta-chip"><span>Size</span><strong>12kb</strong></div><div class="fe-ag-meta-chip"><span>Platform</span><strong>PC</strong></div><div class="fe-ag-meta-chip"><span>Compatible</span><strong>Firefox Extension</strong></div></div>
-          <div class="details-tags"><span>cat-catch</span><span>download encrypted files</span><span>extension</span><span>chunk files download</span></div>
-        </div>
-      </section>
-      <section class="ae-product-showcase" id="feProductMediaSection">
-        <div class="ae-product-media-column">
-          <div class="ae-media-label"><span>MEDIA &amp; GAMEPLAY</span><span>PREVIEW</span></div>
-          <div class="ae-video-stage" id="detailsVideoStage"><img id="stageImg" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_MzM3NyCB9-ZhNjPtzzudyeN4Mlr8ANJrHjq1V5OsoQ&amp;s=10" alt="Cat-Catch for Firefox" style="width:100%;height:100%;object-fit:contain;"></div>
+
+      <div class="fe-rg-col-right">
+
+
+        
+        <section class="fe-rg-panel">
+          <div class="fe-rg-panel-head">
+            <h2>System Requirements</h2>
+            <span>SPECS</span>
+          </div>
+          <p class="fe-req-pane" id="feReqMinPane">High Download Speed</p>
           
-          <div class="ae-screenshot-rail"><button type="button" class="ae-screenshot-thumb" onclick="switchMedia('img', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_MzM3NyCB9-ZhNjPtzzudyeN4Mlr8ANJrHjq1V5OsoQ&amp;s=10', this)"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_MzM3NyCB9-ZhNjPtzzudyeN4Mlr8ANJrHjq1V5OsoQ&amp;s=10" alt="Thumb 1" loading="lazy"></button></div>
-        </div>
-      </section>
-      
-      <section class="details-section ae-screenshots-section">
-        <div class="ae-section-heading"><span>GALLERY</span><h2>Screenshots &amp; artwork</h2></div>
-        <div class="details-screenshots"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_MzM3NyCB9-ZhNjPtzzudyeN4Mlr8ANJrHjq1V5OsoQ&amp;s=10" alt="Cat-Catch for Firefox screenshot" loading="lazy" onerror="this.remove()"></div>
-      </section>
+        </section>
+
+        <section class="fe-rg-panel" id="feRelatedWidget" hidden>
+          <div class="fe-rg-panel-head">
+            <h2>You May Also Like</h2>
+            <span>SIMILAR TITLES</span>
+          </div>
+          <div class="fe-rg-vgrid" id="feRelatedList"></div>
+        </section>
+
+        <section class="fe-rg-panel">
+          <div class="fe-rg-panel-head">
+            <h2>Follow RAGE</h2>
+            <span>COMMUNITY</span>
+          </div>
+          <div class="fe-rg-social-grid">
+            <a class="fe-rg-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-x-twitter"></i>
+              <div><strong>X (Twitter)</strong><small>@rageruntime</small></div>
+            </a>
+            <a class="fe-rg-social-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-instagram"></i>
+              <div><strong>Instagram</strong><small>@rageruntime</small></div>
+            </a>
+          </div>
+        </section>
+
+        <section class="fe-rg-panel">
+          <div class="fe-rg-panel-head">
+            <h2>Explore &amp; Legal</h2>
+            <span>RAGE STORE</span>
+          </div>
+          <div class="fe-rg-legal-grid">
+            <a class="fe-rg-legal-link" href="../about-us.html"><span>About Us</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a class="fe-rg-legal-link" href="../privacy-policy.html"><span>Privacy Policy</span><i class="fa-solid fa-chevron-right"></i></a>
+            <a class="fe-rg-legal-link" href="../terms.html"><span>Terms &amp; Conditions</span><i class="fa-solid fa-chevron-right"></i></a>
+                        <a class="fe-rg-legal-link" href="../contact.html"><span>Contact Us</span><i class="fa-solid fa-chevron-right"></i></a>
+          </div>
+        </section>
+      </div>
     </div>
-        <aside class="fe-mm-sidebar">
-            <div class="fe-mm-widget">
-        <h4 class="fe-mm-widget-title">Search Store</h4>
-        <form class="fe-mm-search-form" id="feSidebarSearchForm">
-          <input type="search" id="feSidebarSearchInput" placeholder="Search games, apps, software..." aria-label="Search" autocomplete="off">
-          <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
-        </form>
-        <p class="fe-mm-search-hint" id="feSidebarSearchHint">Search across Games, Apps and PC Software in the RAGE store.</p>
-        <div class="fe-mm-search-results" id="feSidebarSearchResults" hidden></div>
-      </div>
 
-      
-      
-      <div class="fe-mm-widget fe-mm-specs-widget">
-        <h4 class="fe-mm-widget-title"><i class="fa-solid fa-microchip" style="color:#6ce7dc;"></i> System Requirements</h4>
-        <p class="fe-mm-sidebar-text">High Download Speed</p>
+    
+    <section class="fe-rg-panel fe-full-shots-wrap">
+      <div class="fe-rg-panel-head">
+        <h2>Screenshots &amp; Artwork</h2>
+        <span>1 IMAGES</span>
       </div>
-
-      <div class="fe-mm-widget">
-        <h4 class="fe-mm-widget-title">About RAGE</h4>
-        <p class="fe-mm-about-copy">RAGE brings games, apps, PC software and entertainment together in one place. Explore titles, check available details and previews, and discover something new.</p>
-        <a class="fe-mm-text-link" href="../index.html"><i class="fa-solid fa-compass"></i> Explore the store <i class="fa-solid fa-arrow-right"></i></a>
+      <div class="fe-shots-carousel">
+        <button type="button" class="fe-shot-arrow prev" aria-label="Previous screenshots" onclick="scrollShots(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="fe-shots-track" id="feShotsTrack"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_MzM3NyCB9-ZhNjPtzzudyeN4Mlr8ANJrHjq1V5OsoQ&amp;s=10" alt="Cat-Catch for Firefox" loading="lazy" data-src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_MzM3NyCB9-ZhNjPtzzudyeN4Mlr8ANJrHjq1V5OsoQ&amp;s=10" data-fb="../logo.png" onerror="this.src=this.dataset.fb" onclick="switchMedia('img', this.dataset.src);document.getElementById('detailsVideoStage').scrollIntoView({behavior:'smooth'})"></div>
+        <button type="button" class="fe-shot-arrow next" aria-label="Next screenshots" onclick="scrollShots(1)"><i class="fa-solid fa-chevron-right"></i></button>
       </div>
-      <div class="fe-mm-widget">
-        <h4 class="fe-mm-widget-title">Follow RAGE</h4>
-        <a href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link">
-          <span class="fe-mm-social-icon"><i class="fa-brands fa-x-twitter"></i></span>
-          <span><strong>X / Twitter</strong><small>@rageruntime · News and updates</small></span>
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </a>
-        <a href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer" class="fe-mm-social-link fe-mm-social-instagram">
-          <span class="fe-mm-social-icon"><i class="fa-brands fa-instagram"></i></span>
-          <span><strong>Instagram</strong><small>Updates and store highlights</small></span>
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </a>
-      </div>
-            <div class="fe-mm-widget">
-        <h4 class="fe-mm-widget-title">Useful Pages</h4>
-        <nav class="fe-mm-page-links">
-          <a href="../index.html"><i class="fa-solid fa-store"></i><span>Store Home</span><i class="fa-solid fa-chevron-right"></i></a>
-          <a href="../privacy-policy.html"><i class="fa-solid fa-shield-halved"></i><span>Privacy Policy</span><i class="fa-solid fa-chevron-right"></i></a>
-          <a href="../terms.html"><i class="fa-solid fa-file-contract"></i><span>Terms of Service</span><i class="fa-solid fa-chevron-right"></i></a>
-          <a href="../contact.html"><i class="fa-regular fa-envelope"></i><span>Contact &amp; Support</span><i class="fa-solid fa-chevron-right"></i></a>
-        </nav>
-      </div>
-      <div class="fe-mm-widget" id="feRelatedWidget" hidden>
-        <h4 class="fe-mm-widget-title" style="font-size:13px;text-transform:none;letter-spacing:-0.2px;border-bottom:0;padding-bottom:0;">You may also like</h4>
-        <p class="fe-rel-sub">Discover more titles with similar tags, genres, or categories.</p>
-        <div class="fe-rel-list" id="feRelatedList"></div>
-      </div>
-    </aside>
+    </section>
 
   </main>
-  <footer class="ae-product-footer"><span>RAGE Store · Discover your next favourite.</span><span>Publisher details and download availability may change.</span></footer>
-</div>
-<div class="fe-got-backdrop" id="feGotModal" onclick="if(event.target===this)this.classList.remove('open')">
-  <div class="fe-got-modal">
-    <button type="button" class="fe-got-close" onclick="document.getElementById('feGotModal').classList.remove('open')"><i class="fa-solid fa-xmark"></i></button>
-    <div class="fe-got-head">
-      <img class="fe-got-logo" src="../logo.png" alt="RAGE" onerror="this.src='../favicon.png'">
-      <div>
-        <div class="fe-got-kicker">RAGE DESKTOP CLIENT</div>
-        <h2>Launch in RAGE?</h2>
+
+  <footer class="fe-site-footer">
+    <div class="fe-site-footer-inner">
+      <div class="fe-sf-brand-col">
+        <div class="fe-sf-brand-row">
+          <img src="../logo.png" alt="RAGE" data-fb="../favicon.png" onerror="this.src=this.dataset.fb">
+          <div class="fe-sf-brand-name"><strong>RAGE</strong><span>RUNTIME FOR APPS, GAMES, ENTERTAINMENT</span></div>
+          <span class="fe-sf-pill">RAGE</span>
+        </div>
+        <p class="fe-sf-copy">© 2026 RAGE. All rights reserved. All trademarks and software listings belong to their respective publishers and owners.</p>
+        <div class="fe-sf-socials">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="../contact.html" aria-label="Contact"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="fe-sf-col">
+        <h4>RAGE</h4>
+        <ul>
+          <li><a href="../about-us.html">About RAGE</a></li>
+          <li><a href="../index.html">All Products</a></li>
+          <li><a href="../index.html">Entertainment</a></li>
+          <li><a href="../developer-console.html">Creator Upload</a></li>
+        </ul>
+      </div>
+      <div class="fe-sf-col">
+        <h4>ECOSYSTEM</h4>
+        <ul>
+          <li><a href="../rage-download.html">RAGE Client</a></li>
+          <li><a href="../ledgerOS-rage.html">LedgerOS</a></li>
+        </ul>
+      </div>
+      <div class="fe-sf-col">
+        <h4>LEGAL</h4>
+        <ul>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms of Service</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../about-us.html">About Us</a></li>
+          <li><a href="../privacy-policy.html">Cookies</a></li>
+        </ul>
+      </div>
+      <div class="fe-sf-col">
+        <h4>MORE</h4>
+        <ul>
+          <li><a href="../rage-download.html">Get RAGE</a></li>
+          <li><a href="../contact.html">Get Support</a></li>
+          <li><a href="../terms.html">Guidelines</a></li>
+        </ul>
       </div>
     </div>
-    <p class="fe-got-copy">Streaming <strong id="feGotName" style="color:#fff;">this title</strong> requires the <strong style="color:#fff;">RAGE PC App</strong>. Is RAGE already installed on your computer?</p>
-    <div class="fe-got-actions">
-      <a href="#" id="feGotYes" class="fe-got-choice yes">
-        <div class="fe-got-choice-top"><i class="fa-solid fa-play"></i><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-        <strong>Yes, Open RAGE</strong>
-        <span>Launch installed PC app &amp; play</span>
-      </a>
-      <a href="../rage-download.html" class="fe-got-choice no">
-        <div class="fe-got-choice-top"><i class="fa-solid fa-download"></i><i class="fa-solid fa-arrow-right"></i></div>
-        <strong>No, Download Client</strong>
-        <span>Get RAGE for Windows PC</span>
-      </a>
-    </div>
-    <div class="fe-got-foot">
-      <span>RAGE STREAM PROTOCOL</span>
-      <span>Powered by RAGE</span>
-    </div>
-  </div>
+  </footer>
 </div>
 
 <script>
 function switchMedia(kind, src, btn) {
   const stage = document.getElementById("detailsVideoStage");
-  if (!stage) return;
-  document.querySelectorAll(".ae-video-chip, .ae-screenshot-thumb").forEach(el => el.classList.remove("active"));
+  if (!stage || !src) return;
+  document.querySelectorAll(".fe-rg-thumb").forEach(el => el.classList.remove("active"));
   if (btn) btn.classList.add("active");
-  if (kind === "embed") stage.innerHTML = '<iframe src="' + src + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
-  else if (kind === "direct") stage.innerHTML = '<video src="' + src + '" controls autoplay playsinline></video>';
-  else stage.innerHTML = '<img src="' + src + '" style="width:100%;height:100%;object-fit:contain;">';
+  stage.innerHTML = "";
+  if (kind === "embed") {
+    const f = document.createElement("iframe");
+    f.src = src;
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.allowFullscreen = true;
+    stage.appendChild(f);
+  } else if (kind === "direct") {
+    const v = document.createElement("video");
+    v.src = src;
+    v.controls = true;
+    v.autoplay = true;
+    v.playsInline = true;
+    stage.appendChild(v);
+  } else {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Preview";
+    stage.appendChild(img);
+  }
 }
-function openWatchPrompt(url, title) {
-  if (!url || url === "#") return;
-  document.getElementById("feGotName").textContent = title;
-  document.getElementById("feGotYes").href = "fistengine://watch?url=" + encodeURIComponent(url) + "&title=" + encodeURIComponent(title);
-  document.getElementById("feGotModal").classList.add("open");
+
+function switchReqTab(mode, btn) {
+  const minPane = document.getElementById("feReqMinPane");
+  const recPane = document.getElementById("feReqRecPane");
+  if (!minPane || !recPane) return;
+  document.querySelectorAll(".fe-req-tab").forEach(t => t.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  minPane.hidden = mode !== "min";
+  recPane.hidden = mode !== "rec";
 }
-(async function loadRelatedSidebar() {
-  const widget = document.getElementById("feRelatedWidget");
-  const listEl = document.getElementById("feRelatedList");
-  if (!widget || !listEl) return;
-  const currentCol = "apps";
+
+function scrollShots(dir) {
+  const track = document.getElementById("feShotsTrack");
+  if (!track) return;
+  track.scrollBy({ left: dir * 700, behavior: "smooth" });
+}
+
+(async function initStoreCatalogWidgets() {
   const currentSlug = "products/cat-catch-for-firefox.html";
   const currentCat = "tools";
   const currentTags = new Set(["cat-catch","download encrypted files","extension","chunk files download"]);
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+  const widget = document.getElementById("feRelatedWidget");
+  const listEl = document.getElementById("feRelatedList");
+  const navWrap = document.getElementById("feNavSearchWrap");
+  const sForm = document.getElementById("feSidebarSearchForm");
+  const sInput = document.getElementById("feSidebarSearchInput");
+  const sDrop = document.getElementById("feSidebarSearchDropdown");
+
+  function renderIndexCards(items) {
+    if (!widget || !listEl || !items.length) return;
+    listEl.innerHTML = "";
+    items.forEach(p => {
+      const card = document.createElement("a");
+      card.className = "fe-idx-card";
+      card.href = "../" + p.staticUrl;
+
+      const thumb = document.createElement("div");
+      thumb.className = "fe-idx-thumb";
+
+      const img = document.createElement("img");
+      img.src = p.icon || p.backgroundUrl || "../logo.png";
+      img.alt = p.name || "";
+      img.loading = "lazy";
+      img.onerror = function () { this.src = "../logo.png"; };
+
+      const badge = document.createElement("span");
+      badge.className = "fe-idx-badge";
+      badge.textContent = p.category || "Store";
+
+      thumb.append(img, badge);
+
+      const body = document.createElement("div");
+      body.className = "fe-idx-body";
+
+      const titleEl = document.createElement("div");
+      titleEl.className = "fe-idx-title";
+      titleEl.textContent = p.name || "Untitled";
+
+      const subEl = document.createElement("div");
+      subEl.className = "fe-idx-sub";
+      subEl.textContent = p.developer || p.android || p.contentType || "RAGE Store";
+
+      const foot = document.createElement("div");
+      foot.className = "fe-idx-foot";
+      const leftSpan = document.createElement("span");
+      leftSpan.textContent = p.version ? "v" + p.version : "Latest";
+      const rightSpan = document.createElement("span");
+      rightSpan.textContent = p.size || "Free";
+      foot.append(leftSpan, rightSpan);
+
+      body.append(titleEl, subEl, foot);
+      card.append(thumb, body);
+      listEl.appendChild(card);
+    });
+    widget.hidden = false;
+  }
+
+  function renderNavDropdown(matches) {
+    if (!sDrop) return;
+    sDrop.innerHTML = "";
+    if (!matches.length) {
+      const head = document.createElement("div");
+      head.className = "fe-nav-dd-head";
+      head.innerHTML = "<span>No matching titles found</span>";
+      sDrop.appendChild(head);
+      sDrop.hidden = false;
+      return;
+    }
+    const head = document.createElement("div");
+    head.className = "fe-nav-dd-head";
+    head.innerHTML = "<span>Search results</span><span>Top " + matches.length + " matches</span>";
+    sDrop.appendChild(head);
+
+    const list = document.createElement("div");
+    list.className = "fe-nav-dd-list";
+
+    matches.forEach(p => {
+      const row = document.createElement("a");
+      row.className = "fe-nav-dd-row";
+      row.href = "../" + p.staticUrl;
+
+      const img = document.createElement("img");
+      img.src = p.backgroundUrl || (Array.isArray(p.screenshots) && p.screenshots[0]) || p.icon || "../logo.png";
+      img.alt = p.name || "";
+      img.onerror = function () { this.src = "../logo.png"; };
+
+      const info = document.createElement("div");
+      const t = document.createElement("div");
+      t.className = "fe-nav-dd-title";
+      t.textContent = p.name || "Untitled";
+      const m = document.createElement("div");
+      m.className = "fe-nav-dd-sub";
+      m.textContent = p.price || p.size || [p.category, p.version ? "v" + p.version : ""].filter(Boolean).join(" · ") || "Free";
+
+      info.append(t, m);
+      row.append(img, info);
+      list.appendChild(row);
+    });
+    sDrop.appendChild(list);
+    sDrop.hidden = false;
+  }
+
+
   try {
-        const res = await fetch("../data/catalog.json");
+    const res = await fetch("../data/catalog.json");
     if (!res.ok) return;
     const cat = await res.json();
-    const pool = Array.isArray(cat[currentCol]) ? cat[currentCol] : [];
+    const pool = Array.isArray(cat.apps) ? cat.apps : [];
 
-    // Wire up live & Enter search within this exact section
-    const sForm = document.getElementById("feSidebarSearchForm");
-    const sInput = document.getElementById("feSidebarSearchInput");
-    const sBox = document.getElementById("feSidebarSearchResults");
-    const sHint = document.getElementById("feSidebarSearchHint");
-    const runSectionSearch = (limit = 6) => {
-      const q = (sInput?.value || "").trim().toLowerCase();
-      if (!q) {
-        if (sBox) { sBox.hidden = true; sBox.innerHTML = ""; }
-        if (sHint) sHint.hidden = false;
-        return;
-      }
-      if (sHint) sHint.hidden = true;
-      const matches = pool.filter(p => {
-        const hay = [
-          p.name, p.title, p.category, p.developer, p.language, p.year,
-          ...(Array.isArray(p.tags) ? p.tags : [])
-        ].filter(Boolean).join(" ").toLowerCase();
-        return hay.includes(q);
-      }).slice(0, limit);
-      if (!sBox) return;
-      sBox.hidden = false;
-      if (!matches.length) {
-        sBox.innerHTML = '<div class="fe-mm-sr-empty">No matching titles found in this section.</div>';
-        return;
-      }
-      sBox.innerHTML = matches.map(p => {
-        const n = p.name || p.title || "Untitled";
-        const im = p.icon || p.coverUrl || p.backgroundUrl || "../logo.png";
-        const mt = [p.category, p.year || p.version, p.quality || p.size].filter(Boolean).join(" · ");
-        return '<a class="fe-mm-sr-item" href="../' + esc(p.staticUrl) + '">' +
-          '<img src="' + esc(im) + '" alt="' + esc(n) + '" onerror="this.src=\'../logo.png\'">' +
-          '<div class="fe-mm-sr-info"><div class="fe-mm-sr-title">' + esc(n) + '</div><div class="fe-mm-sr-meta">' + esc(mt) + '</div></div>' +
-        '</a>';
-      }).join("");
-    };
-    sInput?.addEventListener("input", () => runSectionSearch(6));
-    sForm?.addEventListener("submit", e => { e.preventDefault(); runSectionSearch(15); });
-
-    const scored = pool
+    const related = pool
       .filter(p => p && p.staticUrl && p.staticUrl !== currentSlug)
       .map(p => {
-        const pTags = Array.isArray(p.tags) ? p.tags.map(t => String(t).toLowerCase().trim()) : [];
         let score = 0;
-        pTags.forEach(t => { if (currentTags.has(t)) score += 3; });
+        (Array.isArray(p.tags) ? p.tags : []).forEach(t => {
+          if (currentTags.has(String(t).toLowerCase().trim())) score += 3;
+        });
         if (currentCat && String(p.category || "").toLowerCase() === currentCat) score += 2;
         return { item: p, score };
       })
       .sort((a, b) => b.score - a.score)
-      .slice(0, 6)
+      .slice(0, 9)
       .map(x => x.item);
-    if (!scored.length) return;
-    listEl.innerHTML = scored.map(p => {
-      const tName = p.name || p.title || "Untitled";
-      const img = p.icon || p.coverUrl || p.backgroundUrl || "../logo.png";
-      const meta = [p.year || p.version, p.quality || p.size, p.language || p.android || p.contentType].filter(Boolean).join(" · ");
-      const tagsTxt = Array.isArray(p.tags) && p.tags.length ? p.tags.slice(0, 3).join(", ") : (p.category || "");
-      return '<a class="fe-rel-card" href="../' + esc(p.staticUrl) + '">' +
-        '<img src="' + esc(img) + '" alt="' + esc(tName) + '" loading="lazy" onerror="this.src=\'../logo.png\'">' +
-        '<div class="fe-rel-body">' +
-          '<div class="fe-rel-top"><span class="fe-rel-cat">' + esc(p.category || "RAGE") + '</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>' +
-          '<div class="fe-rel-title">' + esc(tName) + '</div>' +
-          (meta ? '<div class="fe-rel-meta">' + esc(meta) + '</div>' : '') +
-          (tagsTxt ? '<div class="fe-rel-tags"><i class="fa-solid fa-tag"></i>' + esc(tagsTxt) + '</div>' : '') +
-          '<p class="fe-rel-desc">' + esc(p.description || "") + '</p>' +
-        '</div>' +
-      '</a>';
-    }).join("");
-    widget.hidden = false;
+
+    renderIndexCards(related);
+
+    const runSearch = () => {
+      const q = (sInput?.value || "").trim().toLowerCase();
+      if (!q) {
+        if (sDrop) sDrop.hidden = true;
+        return;
+      }
+      const hits = pool.filter(p => {
+        const hay = [p.name, p.category, p.developer, ...(Array.isArray(p.tags) ? p.tags : [])]
+          .filter(Boolean).join(" ").toLowerCase();
+        return hay.includes(q);
+      }).slice(0, 5);
+      renderNavDropdown(hits);
+    };
+
+    sInput?.addEventListener("input", runSearch);
+    sInput?.addEventListener("focus", () => { if ((sInput.value || "").trim()) runSearch(); });
+    sForm?.addEventListener("submit", e => { e.preventDefault(); runSearch(); });
+    document.addEventListener("click", e => {
+      if (navWrap && !navWrap.contains(e.target) && sDrop) sDrop.hidden = true;
+    });
   } catch (_) {}
 })();
+
 </script>
 <script src="../fe-protect.js"></script>
 </body>
