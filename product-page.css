@@ -2000,7 +2000,24 @@ img, video, iframe { max-width: 100%; }
 .fe-product-page-v2 .fe-rg-social-grid { gap: 9px; }
 .fe-product-page-v2 .fe-rg-social-btn { min-height: 63px; padding: 12px; border-color: rgba(173, 203, 239, .13); border-radius: 11px; background: rgba(5, 12, 23, .62); }
 .fe-product-page-v2 .fe-rg-social-btn:hover { transform: translateY(-3px); border-color: rgba(117, 238, 226, .43); background: rgba(21, 44, 65, .87); }
-.fe-product-page-v2 .fe-rg-social-btn i { width: 23px; color: #8fece6; font-size: 18px; text-align: center; }
+.fe-product-page-v2 .fe-rg-social-btn i {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 17px;
+}
+
+.fe-product-page-v2 .fe-rg-social-btn .fa-instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(214, 36, 159, 0.35);
+}
+
 .fe-product-page-v2 .fe-rg-social-btn strong { color: #eff6ff; font-size: 11px; }
 .fe-product-page-v2 .fe-rg-social-btn small { color: #8da6c4; font-size: 9px; line-height: 1.45; }
 .fe-product-page-v2 .fe-rg-legal-grid { gap: 8px; }
