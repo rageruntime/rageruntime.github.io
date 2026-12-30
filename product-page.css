@@ -1187,60 +1187,145 @@ img, video, iframe { max-width: 100%; }
 }
 
 /* ============================================================================
-   NAVBAR SEARCH DROPDOWN, 3-COL INDEX CARDS, FULL-WIDTH CAROUSEL & RAGE FOOTER
+   NAVBAR SEARCH DROPDOWN (EXACT INDEX.HTML STYLE) & RAGE LIBRARY BREADCRUMBS
 ============================================================================ */
 .ae-product-topbar {
   gap: 16px;
 }
 .fe-nav-search {
   position: relative;
-  width: min(100%, 380px);
+  width: 410px;
+  max-width: 100%;
   margin-left: auto;
 }
 .fe-nav-search-box {
   display: flex;
   align-items: center;
-  height: 38px;
-  padding: 0 12px;
-  border-radius: 8px;
-  background: rgba(11, 18, 30, 0.95);
-  border: 1px solid rgba(108, 231, 220, 0.28);
-  gap: 8px;
+  gap: 10px;
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  background: rgba(11, 18, 30, .92);
+  border: 1px solid rgba(211, 226, 255, .2);
+  border-radius: 3px;
 }
 .fe-nav-search-box:focus-within {
-  border-color: #6ce7dc;
+  background: rgba(14, 22, 36, .98);
+  border-color: rgba(108, 231, 220, .6);
 }
 .fe-nav-search-box i {
   color: #6ce7dc;
-  font-size: 13px;
+  font-size: 14px;
+  flex: none;
 }
 .fe-nav-search-box input {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   height: 100%;
   border: 0;
   outline: 0;
   background: transparent;
-  color: #ffffff;
-  font-size: 12px;
+  color: #eaf1ff;
+  font-size: 13px;
+  font-weight: 500;
+}
+.fe-nav-search-box input::placeholder {
+  color: #8b9bb4;
+  opacity: 1;
 }
 .fe-nav-search-dd {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 6px);
+  left: 0;
   right: 0;
-  width: min(92vw, 420px);
-  z-index: 999;
+  z-index: 9999;
+  background: linear-gradient(180deg, #1b2838, #141e2b);
+  border: 1px solid #486b8f;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, .85);
   padding: 10px;
-  border-radius: 12px;
-  background: #0c1422;
-  border: 1px solid rgba(108, 231, 220, 0.38);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.88);
-  display: grid;
-  gap: 7px;
+  color: #dbe7f5;
 }
 .fe-nav-search-dd[hidden] {
   display: none !important;
 }
+.fe-nav-dd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8fb3d4;
+  padding: 2px 4px 8px;
+}
+.fe-nav-dd-list {
+  display: grid;
+  gap: 6px;
+}
+.fe-nav-dd-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 6px 8px;
+  background: rgba(42, 71, 94, .48);
+  border: 1px solid transparent;
+  text-decoration: none;
+  color: #fff;
+  transition: background .15s, border-color .15s;
+}
+.fe-nav-dd-row:hover {
+  background: rgba(102, 192, 244, .25);
+  border-color: rgba(108, 231, 220, .5);
+}
+.fe-nav-dd-row img {
+  width: 96px;
+  height: 46px;
+  object-fit: cover;
+  background: #0d1520;
+  display: block;
+}
+.fe-nav-dd-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f4f8ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fe-nav-dd-sub {
+  font-size: 11px;
+  color: #9ec0de;
+  margin-top: 2px;
+}
+
+/* RAGE LIBRARY > PRODUCTS / DOWNLOAD / WATCH > ITEM NAME Breadcrumb */
+.fe-lib-crumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #8b9bb4;
+}
+.fe-lib-crumb a {
+  color: #9eb0c9;
+  transition: color 0.16s;
+}
+.fe-lib-crumb a:hover {
+  color: #6ce7dc;
+}
+.fe-lib-crumb i {
+  font-size: 8.5px;
+  color: #5b6d87;
+}
+.fe-lib-crumb strong {
+  color: #6ce7dc;
+  font-weight: 900;
+}
+
 
 /* Index-Style Store Cards (3 in a Row) */
 .fe-rg-vgrid {
