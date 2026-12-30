@@ -2237,13 +2237,16 @@ img, video, iframe { max-width: 100%; }
 @keyframes feCardPopReveal {
   0% {
     opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.985);
+    transform: translate3d(0, 85px, 0) scale(0.86);
+    filter: blur(4px);
   }
   100% {
     opacity: 1;
     transform: none;
+    filter: blur(0);
   }
 }
+
 
 
 @supports (animation-timeline: view()) {
@@ -2292,7 +2295,7 @@ img, video, iframe { max-width: 100%; }
   .ae-product-page .fe-site-footer {
     animation: feCardPopReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-timeline: view(block);
-    animation-range: entry 0% cover 30%;
+    animation-range: entry 0% cover 42%;
   }
 }
 
