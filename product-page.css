@@ -2332,15 +2332,27 @@ img, video, iframe { max-width: 100%; }
   padding-top: 24px;
 }
 
-/* Remove the giant enclosing card around the main column */
+/* Remove the giant enclosing card & let children place directly into the main grid */
 .ae-product-page.is-ent-layout .fe-mm-main-col {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
+  display: contents;
 }
+
+.ae-product-page.is-ent-layout .ae-product-hero,
+.ae-product-page.is-ent-layout .ae-product-showcase {
+  grid-column: 1;
+}
+
+.ae-product-page.is-ent-layout .fe-mm-sidebar {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+/* Full-Width Screenshots Strip Across Both Columns */
+.ae-product-page.is-ent-layout .ae-screenshots-section {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
 
 /* Open hero section without boxed shell */
 .ae-product-page.is-ent-layout .ae-product-hero {
