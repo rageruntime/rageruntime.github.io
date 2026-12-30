@@ -2321,3 +2321,136 @@ img, video, iframe { max-width: 100%; }
   }
 }
 
+/* ============================================================================
+   DOWNLOADS & WATCH PAGES — OPEN EDITORIAL LAYOUT (MATCHING PRODUCT PAGES)
+   Removes giant outer cards & heavy boxes; lets content sit cleanly on canvas
+============================================================================ */
+.ae-product-page.is-ent-layout .ae-product-main {
+  width: min(1320px, calc(100% - 64px));
+  grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.82fr);
+  gap: clamp(28px, 4vw, 56px);
+  padding-top: 24px;
+}
+
+/* Remove the giant enclosing card around the main column */
+.ae-product-page.is-ent-layout .fe-mm-main-col {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Open hero section without boxed shell */
+.ae-product-page.is-ent-layout .ae-product-hero {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Clean open poster & action header (no dark box) */
+.ae-product-page.is-ent-layout .fe-mm-poster-card {
+  padding: 18px 0 24px;
+  margin: 0 0 20px;
+  border: 0;
+  border-top: 1px solid rgba(156, 181, 213, 0.19);
+  border-bottom: 1px solid rgba(156, 181, 213, 0.19);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Storyline, Media & Screenshots become clean open sections with top dividers */
+.ae-product-page.is-ent-layout #detailsDescriptionSection,
+.ae-product-page.is-ent-layout .ae-product-showcase,
+.ae-product-page.is-ent-layout .ae-screenshots-section {
+  margin-top: 22px;
+  padding: 22px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(156, 181, 213, 0.19);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ae-product-page.is-ent-layout .ae-product-media-column {
+  border-radius: 4px;
+  border: 1px solid rgba(166, 190, 219, 0.2);
+  background: #050a12;
+}
+
+/* Right sidebar widgets become clean open sections (no stacked dark cards) */
+.ae-product-page.is-ent-layout .fe-mm-sidebar {
+  gap: 0;
+}
+
+.ae-product-page.is-ent-layout .fe-mm-widget {
+  padding: 20px 0 22px;
+  border: 0;
+  border-top: 1px solid rgba(156, 181, 213, 0.19);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ae-product-page.is-ent-layout .fe-mm-widget:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ae-product-page.is-ent-layout .fe-mm-specs-widget,
+.ae-product-page.is-ent-layout .fe-mm-storyline-widget {
+  border-left: 0;
+}
+
+/* Clean flat inputs & subtle glass buttons matching Product pages */
+.ae-product-page.is-ent-layout .fe-mm-search-form {
+  border-radius: 4px;
+  background: rgba(11, 18, 30, 0.72);
+  border-color: rgba(156, 181, 213, 0.22);
+}
+
+.ae-product-page.is-ent-layout .fe-mm-social-link {
+  border-radius: 4px;
+  background: rgba(16, 28, 44, 0.52);
+  border-color: rgba(156, 181, 213, 0.16);
+}
+
+.ae-product-page.is-ent-layout .fe-mm-social-link:hover {
+  border-color: rgba(117, 238, 226, 0.45);
+  background: rgba(22, 38, 58, 0.78);
+}
+
+.ae-product-page.is-ent-layout .fe-rel-card {
+  border-radius: 4px;
+  background: rgba(16, 28, 44, 0.48);
+  border-color: rgba(156, 181, 213, 0.16);
+}
+
+.ae-product-page.is-ent-layout .fe-rel-card:hover {
+  border-color: rgba(117, 238, 226, 0.5);
+  background: rgba(22, 38, 58, 0.76);
+}
+
+.ae-product-page.is-ent-layout .details-screenshots img {
+  border-radius: 4px;
+}
+
+@media (max-width: 1000px) {
+  .ae-product-page.is-ent-layout .ae-product-main {
+    width: min(100% - 36px, 760px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ae-product-page.is-ent-layout .ae-product-main {
+    width: calc(100% - 28px);
+    padding-top: 16px;
+  }
+}
