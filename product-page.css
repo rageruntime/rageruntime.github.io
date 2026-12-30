@@ -2013,45 +2013,6 @@ img, video, iframe { max-width: 100%; }
 .fe-product-page-v2 .fe-sf-socials a { display: inline-flex; align-items: center; justify-content: center; width: 35px; height: 35px; border: 1px solid rgba(167, 198, 235, .14); border-radius: 9px; background: rgba(255, 255, 255, .03); }
 .fe-product-page-v2 .fe-sf-socials a:hover { border-color: rgba(117, 238, 226, .35); background: rgba(117, 238, 226, .08); }
 
-/* Universal Scroll Reveal — Product, Downloads & Watch Pages */
-.ae-product-page .fe-scroll-reveal,
-.ae-product-page [data-reveal] {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
-.fe-reveal-ready .ae-product-page .fe-scroll-reveal,
-.fe-reveal-ready .ae-product-page [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 22px, 0) scale(.985);
-  filter: blur(2px);
-  transition:
-    opacity .62s cubic-bezier(.22, 1, .36, 1),
-    transform .62s cubic-bezier(.22, 1, .36, 1),
-    filter .62s cubic-bezier(.22, 1, .36, 1);
-  transition-delay: var(--fe-reveal-delay, 0ms);
-  will-change: opacity, transform, filter;
-}
-
-.fe-reveal-ready .ae-product-page .fe-scroll-reveal.is-visible,
-.fe-reveal-ready .ae-product-page [data-reveal].is-visible,
-.fe-reveal-ready .ae-product-page [data-reveal].is-revealed {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fe-reveal-ready .ae-product-page .fe-scroll-reveal,
-  .fe-reveal-ready .ae-product-page [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    transition: none !important;
-  }
-}
-
 
 @media (max-width: 1120px) {
   .fe-product-page-v2 .fe-rg-hero { grid-template-columns: minmax(0, 1fr); }
@@ -2105,12 +2066,6 @@ img, video, iframe { max-width: 100%; }
   .fe-product-page-v2 .fe-rg-facts-grid { grid-template-columns: minmax(0, 1fr); }
   .fe-product-page-v2 .fe-nav-search { width: 56vw; }
   .fe-product-page-v2 .fe-nav-search-box input::placeholder { color: transparent; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fe-product-page-v2 *,
-  .fe-product-page-v2 *::before,
-  .fe-product-page-v2 *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
 /* ======================================================================
@@ -2275,52 +2230,13 @@ img, video, iframe { max-width: 100%; }
   .fe-product-page-v2 .fe-full-shots-wrap { padding: 20px 0 23px !important; }
 }
 
-/* Universal Card Scroll Reveal — Product, Downloads & Watch Pages */
-.ae-product-page .fe-scroll-reveal {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
-.fe-reveal-ready .ae-product-page .fe-scroll-reveal {
-  opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(.975);
-  filter: blur(2px);
-  transition:
-    opacity .62s cubic-bezier(.22, 1, .36, 1),
-    transform .62s cubic-bezier(.22, 1, .36, 1),
-    filter .62s cubic-bezier(.22, 1, .36, 1);
-  transition-delay: var(--fe-reveal-delay, 0ms);
-  will-change: opacity, transform, filter;
-}
-
-.fe-reveal-ready .ae-product-page .fe-scroll-reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0);
-}
-
-.fe-reveal-ready .ae-product-page .fe-scroll-reveal.fe-reveal-done {
-  transition-delay: 0ms !important;
-  will-change: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fe-reveal-ready .ae-product-page .fe-scroll-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    transition: none !important;
-  }
-}
-
 /* ============================================================================
-   INSTANT CSS SCROLL REVEAL (PRODUCT, DOWNLOADS & WATCH — ALL EXISTING PAGES)
+   UNIVERSAL SCROLL REVEAL — PRODUCT, DOWNLOADS & WATCH CARDS
 ============================================================================ */
 @keyframes feCardPopReveal {
   0% {
     opacity: 0;
-    transform: translate3d(0, 32px, 0) scale(0.95);
+    transform: translate3d(0, 34px, 0) scale(0.96);
   }
   100% {
     opacity: 1;
@@ -2347,7 +2263,27 @@ img, video, iframe { max-width: 100%; }
   .ae-product-page .fe-mm-social-link {
     animation: feCardPopReveal linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 22%;
+    animation-range: entry 0% cover 24%;
+  }
+}
+
+@supports not (animation-timeline: view()) {
+  .fe-reveal-ready .ae-product-page .fe-scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(.975);
+    transition:
+      opacity .62s cubic-bezier(.22, 1, .36, 1),
+      transform .62s cubic-bezier(.22, 1, .36, 1);
+    transition-delay: var(--fe-reveal-delay, 0ms);
+  }
+
+  .fe-reveal-ready .ae-product-page .fe-scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .fe-reveal-ready .ae-product-page .fe-scroll-reveal.fe-reveal-done {
+    transition-delay: 0ms !important;
   }
 }
 
