@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T19:22:00.984Z",
+  "updatedAt": "2026-12-30T19:25:12.068Z",
   "apps": [
     {
       "id": "WjFBbCYFIKlxPoBwQXFs",
@@ -8898,22 +8898,35 @@
   "entertainment": [
     {
       "id": "Pc328YJZ98JKPuNa8cbG",
-      "rating": "8.1 / 10",
-      "sortOrder": 31,
       "videos": [],
-      "coverUrl": "https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
-      "episodeCount": 0,
-      "year": "2024",
-      "seasonCount": 0,
-      "language": "Hindi Dubbed",
+      "topHeroBanner": false,
       "trailerUrl": "https://www.youtube.com/watch?v=U2Qp5pL3ovA",
-      "backgroundUrl": "https://image.tmdb.org/t/p/w1280/eZ239CUp1d6OryZEBPnO2n87gMG.jpg",
-      "badge": "",
-      "runtime": "167 min",
       "downloadUrl": "https://www.mp4moviez.software/dl.php?id=61208&q=720&title=Dune:-Part-Two-(2024)-Hindi-Dubbed",
       "recommended": false,
+      "rating": "8.1 / 10",
+      "sortOrder": 31,
+      "showEpisodes": false,
       "status": "Released",
+      "cast": "Timothée Chalamet, Zendaya, Rebecca Ferguson, Javier Bardem, Josh Brolin, Austin Butler, Florence Pugh, Dave Bautista, Christopher Walken, Léa Seydoux, Stellan Skarsgård, Charlotte Rampling",
+      "desktopOnlyDownload": false,
+      "featured": false,
+      "runtime": "167 min",
       "quality": "720p",
+      "title": "Dune: Part Two",
+      "downloadLinks": [
+        {
+          "label": "240p",
+          "url": "https://www.mp4moviez.software/dl.php?id=61208&q=240&title=Dune:-Part-Two-(2024)-Hindi-Dubbed"
+        },
+        {
+          "label": "360p",
+          "url": "https://www.mp4moviez.software/dl.php?id=61208&q=360&title=Dune:-Part-Two-(2024)-Hindi-Dubbed"
+        },
+        {
+          "label": "480p",
+          "url": "https://www.mp4moviez.software/dl.php?id=61208&q=480&title=Dune:-Part-Two-(2024)-Hindi-Dubbed"
+        }
+      ],
       "tags": [
         "Science Fiction",
         "Adventure",
@@ -8943,39 +8956,27 @@
         "Dune: Part Two",
         "movies"
       ],
-      "tagline": "Long live the fighters.",
-      "imdbId": "tt15239678",
-      "downloadLinks": [
-        {
-          "url": "https://www.mp4moviez.software/dl.php?id=61208&q=240&title=Dune:-Part-Two-(2024)-Hindi-Dubbed",
-          "label": "240p"
-        },
-        {
-          "label": "360p",
-          "url": "https://www.mp4moviez.software/dl.php?id=61208&q=360&title=Dune:-Part-Two-(2024)-Hindi-Dubbed"
-        },
-        {
-          "url": "https://www.mp4moviez.software/dl.php?id=61208&q=480&title=Dune:-Part-Two-(2024)-Hindi-Dubbed",
-          "label": "480p"
-        }
-      ],
-      "description": "Dune: Part Two (2024) picks up right where the first movie ends, following Paul Atreides as he joins the Fremen, falls in love with Chani, and leads a guerrilla war against House Harkonnen—only to embrace the dark, prophetic messiah role he feared, seizing the Imperial throne and triggering a massive galactic holy war.\n\nBecoming Fremen & Guerrilla Warfare\n\n• Joining the Tribe: Paul and his pregnant mother, Lady Jessica, earn their place among the Fremen. Paul learns desert survival, rides a giant sandworm, and adopts the Fremen names Usul and Muad'Dib.\n• Romance & Resistance: Paul and Chani fall in love while launching deadly raids on Harkonnen spice harvesters, crippling spice production.\n• Lady Jessica's Manipulation: Jessica drinks the poisonous Water of Life (sandworm bile) to become the Fremen Reverend Mother, awakening the mind of her unborn daughter, Alia. Jessica actively spreads religious propaganda in the south, convincing millions of Fremen that Paul is their prophesied savior, the Lisan al-Gaib.\n• A Ruthless New Enemy: Frustrated by his nephew Rabban's failures, Baron Harkonnen hands control of Arrakis to his sadistic, deadly younger nephew, Feyd-Rautha, who wipes out northern Fremen strongholds.",
       "category": "movies",
-      "tmdbId": "693134",
-      "title": "Dune: Part Two",
+      "seasonCount": 0,
       "createdAt": {
         "type": "firestore/timestamp/1.0",
         "seconds": 1797086590,
         "nanoseconds": 842000000
       },
-      "showEpisodes": false,
-      "country": "United States",
       "updatedAt": {
         "type": "firestore/timestamp/1.0",
-        "seconds": 1797461795,
-        "nanoseconds": 703000000
+        "seconds": 1798658708,
+        "nanoseconds": 50000000
       },
-      "cast": "Timothée Chalamet, Zendaya, Rebecca Ferguson, Javier Bardem, Josh Brolin, Austin Butler, Florence Pugh, Dave Bautista, Christopher Walken, Léa Seydoux, Stellan Skarsgård, Charlotte Rampling",
+      "tagline": "Long live the fighters.",
+      "tmdbId": "693134",
+      "country": "United States",
+      "imdbId": "tt15239678",
+      "backgroundUrl": "https://image.tmdb.org/t/p/w1280/eZ239CUp1d6OryZEBPnO2n87gMG.jpg",
+      "episodeCount": 0,
+      "badge": "",
+      "language": "Hindi Dubbed",
+      "description": "Dune: Part Two (2024) picks up right where the first movie ends, following Paul Atreides as he joins the Fremen, falls in love with Chani, and leads a guerrilla war against House Harkonnen—only to embrace the dark, prophetic messiah role he feared, seizing the Imperial throne and triggering a massive galactic holy war.\n\nBecoming Fremen & Guerrilla Warfare\n\n• Joining the Tribe: Paul and his pregnant mother, Lady Jessica, earn their place among the Fremen. Paul learns desert survival, rides a giant sandworm, and adopts the Fremen names Usul and Muad'Dib.\n• Romance & Resistance: Paul and Chani fall in love while launching deadly raids on Harkonnen spice harvesters, crippling spice production.\n• Lady Jessica's Manipulation: Jessica drinks the poisonous Water of Life (sandworm bile) to become the Fremen Reverend Mother, awakening the mind of her unborn daughter, Alia. Jessica actively spreads religious propaganda in the south, convincing millions of Fremen that Paul is their prophesied savior, the Lisan al-Gaib.\n• A Ruthless New Enemy: Frustrated by his nephew Rabban's failures, Baron Harkonnen hands control of Arrakis to his sadistic, deadly younger nephew, Feyd-Rautha, who wipes out northern Fremen strongholds.",
       "screenshots": [
         "https://image.tmdb.org/t/p/w780/eZ239CUp1d6OryZEBPnO2n87gMG.jpg",
         "https://image.tmdb.org/t/p/w780/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg",
@@ -8988,8 +8989,8 @@
         "https://image.tmdb.org/t/p/w780/87IVlclAfWL6mdicU1DDuxdwXwe.jpg",
         "https://image.tmdb.org/t/p/w780/lDrlJzuLdg2bKcvek4ZpmN3Lo47.jpg"
       ],
-      "featured": false,
-      "topHeroBanner": false,
+      "coverUrl": "https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+      "year": "2024",
       "collectionType": "entertainment",
       "staticUrl": "download/dune-part-two.html"
     },
