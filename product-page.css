@@ -2232,20 +2232,21 @@ img, video, iframe { max-width: 100%; }
 }
 
 /* ============================================================================
-   UNIVERSAL SCROLL REVEAL — PRODUCT, DOWNLOADS & WATCH CARDS
+   UNIVERSAL SCROLL REVEAL — CARDS, BUTTONS, TAGS & TEXT (PRODUCT, DOWNLOAD & WATCH)
 ============================================================================ */
 @keyframes feCardPopReveal {
   0% {
     opacity: 0;
-    transform: translate3d(0, 34px, 0) scale(0.96);
+    transform: translate3d(0, 58px, 0) scale(0.92);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: none;
   }
 }
 
 @supports (animation-timeline: view()) {
+  /* Cards & Panels */
   .ae-product-page .fe-rg-spec-box,
   .ae-product-page .fe-rg-fact,
   .ae-product-page .fe-rg-lower-grid .fe-rg-panel,
@@ -2260,12 +2261,40 @@ img, video, iframe { max-width: 100%; }
   .ae-product-page .details-screenshots img,
   .ae-product-page .fe-mm-widget,
   .ae-product-page .fe-rel-card,
-  .ae-product-page .fe-mm-social-link {
-    animation: feCardPopReveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  .ae-product-page .fe-mm-social-link,
+  /* All Buttons, Mirrors, Pills & Tags */
+  .ae-product-page .details-download,
+  .ae-product-page .fe-rg-mirror-btn,
+  .ae-product-page .details-download-mirror,
+  .ae-product-page .details-official-link,
+  .ae-product-page .fe-ag-trailer-jump,
+  .ae-product-page .fe-req-tab,
+  .ae-product-page .fe-mm-text-link,
+  .ae-product-page .fe-mm-page-links a,
+  .ae-product-page .details-tags span,
+  .ae-product-page .fe-rg-pill,
+  .ae-product-page .fe-ag-pill,
+  /* Section Headings & Text Blocks */
+  .ae-product-page .fe-rg-panel-head,
+  .ae-product-page .fe-rg-body-copy,
+  .ae-product-page .fe-rg-storyline-title,
+  .ae-product-page .fe-req-content,
+  .ae-product-page .fe-mm-post-title,
+  .ae-product-page .fe-mm-intro-check,
+  .ae-product-page .fe-mm-site-note,
+  .ae-product-page .fe-mm-section-heading,
+  .ae-product-page .fe-mm-info-list li,
+  .ae-product-page .ae-section-heading,
+  .ae-product-page #detailsDescription,
+  .ae-product-page .fe-mm-about-copy,
+  .ae-product-page .fe-mm-sidebar-text,
+  .ae-product-page .fe-site-footer {
+    animation: feCardPopReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-timeline: view(block);
-    animation-range: entry 0% cover 28%;
+    animation-range: entry 0% cover 34%;
   }
 }
+
 
 
 @supports not (animation-timeline: view()) {
