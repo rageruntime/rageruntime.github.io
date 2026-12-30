@@ -576,16 +576,23 @@ function initProductScrollReveal() {
   const page = document.querySelector(".ae-product-page");
   if (!page) return;
   const selector = [
-    ".fe-rg-hero",
     ".fe-rg-spec-box",
     ".fe-rg-fact",
     ".fe-rg-lower-grid .fe-rg-panel",
     ".fe-idx-card",
     ".fe-rg-social-btn",
     ".fe-rg-legal-link",
-    ".fe-full-shots-wrap",
-    ".fe-shots-track img"
+    ".fe-shots-track img",
+    ".details-download",
+    ".fe-rg-mirror-btn",
+    ".details-official-link",
+    ".fe-req-tab",
+    ".details-tags span",
+    ".fe-rg-panel-head",
+    ".fe-rg-body-copy",
+    ".fe-req-content"
   ].join(",");
+
 
     document.body.classList.add("fe-reveal-ready");
 
