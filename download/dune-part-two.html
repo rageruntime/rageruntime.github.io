@@ -28,6 +28,7 @@
   </header>
 
   <main class="ae-product-main">
+    <nav class="product-breadcrumb rage-ent-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">RAGE</a><i class="fa-solid fa-chevron-right"></i><span>DOWNLOAD</span><i class="fa-solid fa-chevron-right"></i><strong>Dune: Part Two</strong></nav>
     <div class="fe-mm-main-col">
       <section class="ae-product-hero">
         <div class="fe-ag-poster-col">
@@ -36,8 +37,6 @@
           
         </div>
                 <div class="ae-product-hero-copy">
-          <div class="product-breadcrumb"><a href="../index.html">RAGE LIBRARY</a><i class="fa-solid fa-chevron-right"></i><span>DOWNLOAD</span><i class="fa-solid fa-chevron-right"></i><strong>Dune: Part Two</strong></div>
-
           
           <div class="fe-mm-post-tags"><i class="fa-solid fa-tags"></i> 720p, 2024, Hindi Dubbed, movies, Science Fiction, Adventure, based on novel or book, sandstorm, chosen one, sequel, distant future, creature, planet, desert, destiny, giant worm, space opera, sand dune, allegorical, messiah, fall from grace, vengeance, religious allegory, giant creature, power, ambiguous, antagonistic, melodramatic, en, Dune: Part Two, movies</div>
           <h2 class="fe-mm-post-title">Download Dune: Part Two (2024)</h2>
@@ -246,6 +245,17 @@ function openWatchPrompt(url, title) {
   document.getElementById("feGotYes").href = "fistengine://watch?url=" + encodeURIComponent(url) + "&title=" + encodeURIComponent(title);
   document.getElementById("feGotModal").classList.add("open");
 }
+(function initRageScrollReveal() {
+  const root = document.querySelector(".ae-product-page");
+  if (!root) return;
+  const targets = [...root.querySelectorAll(".rage-ent-breadcrumb, .ae-product-hero, .details-section, .ae-product-showcase, .ae-screenshots-section, .fe-mm-widget, .fe-site-footer")];
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) { targets.forEach(el => el.classList.add("rage-reveal", "is-visible")); return; }
+  targets.forEach((el, i) => { el.classList.add("rage-reveal"); el.style.setProperty("--rage-reveal-delay", ((i % 4) * 60) + "ms"); });
+  document.body.classList.add("rage-reveal-ready");
+  const observer = new IntersectionObserver((entries, obs) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); obs.unobserve(entry.target); } }); }, { threshold: 0.1, rootMargin: "0px 0px -4% 0px" });
+  targets.forEach(el => observer.observe(el));
+})();
 (async function loadRelatedSidebar() {
   const widget = document.getElementById("feRelatedWidget");
   const listEl = document.getElementById("feRelatedList");
