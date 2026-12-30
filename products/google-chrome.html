@@ -51,7 +51,7 @@
         <div class="fe-rg-top-card">
           <img class="fe-rg-poster" src="https://image.winudf.com/v2/image1/Y29tLmFuZHJvaWQuY2hyb21lX2ljb25femgtVFdfMTc4MTU1NzQwM18wNDA/icon.webp?w=140&amp;fakeurl=1&amp;type=.webp" alt="Google Chrome" loading="eager" data-fb="../logo.png" onerror="this.src=this.dataset.fb">
           <div class="fe-rg-title-wrap">
-            <div class="fe-rg-kicker"><span class="fe-rg-kicker-dot"></span> RAGE STORE <span aria-hidden="true">/</span> Apps</div>
+            <div class="fe-rg-kicker"><span class="fe-rg-kicker-dot"></span> RAGE STORE <span aria-hidden="true">/</span> PC Software</div>
             <h1>Google Chrome</h1>
             <div class="fe-rg-dev">Developed by GOOGLE</div>
           </div>
@@ -59,16 +59,16 @@
         <div class="fe-rg-pills">
           
           
-          <span class="fe-rg-pill"><i class="fa-solid fa-desktop"></i> Apps</span>
-          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 4.5 / 5</span>
+          <span class="fe-rg-pill"><i class="fa-solid fa-desktop"></i> PC Software</span>
+          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 4.9 / 5</span>
           <span class="fe-rg-pill"><i class="fa-solid fa-layer-group"></i> Apps</span>
           <span class="fe-rg-pill verified"><i class="fa-solid fa-circle-check"></i> RAGE Verified</span>
           
         </div>
         <p class="fe-rg-summary-short">Explore full details, previews, and download options on RAGE.</p>
-        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Platform</span><strong>Apps</strong></div><div class="fe-rg-spec-box"><span>Compatibility</span><strong>Android</strong></div></div>
+        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Platform</span><strong>PC Software</strong></div><div class="fe-rg-spec-box"><span>Compatibility</span><strong>PC</strong></div></div>
         <div class="fe-rg-actions" id="feDownloadsContainer">
-          <a class="details-download" href="https://d.apkpure.com/b/XAPK/com.android.chrome?version=latest" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download Google Chrome</a>
+          <a class="details-download" href="https://dl.google.com/tag/s/appguid%3D%7B8A69D345-D564-463C-AFF1-A69D9E530F96%7D%26iid%3D%7B17FD1758-A047-0F30-15A4-5555DCB295D3%7D%26lang%3Den%26browser%3D4%26usagestats%3D1%26appname%3DGoogle%2520Chrome%26needsadmin%3Dprefers%26ap%3D-arch_x64-statsdef_1%26installdataindex%3Dempty/update2/installers/ChromeSetup.exe" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download Google Chrome</a>
           
           
         </div>
@@ -84,7 +84,7 @@
         </div>
         <span>OFFICIAL LISTING INFO</span>
       </div>
-      <div class="fe-rg-facts-grid"><div class="fe-rg-fact"><span>Developer</span><strong>GOOGLE</strong></div><div class="fe-rg-fact"><span>Category</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Content Type</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Platform / Device</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Compatibility</span><strong>Android</strong></div><div class="fe-rg-fact"><span>Rating</span><strong>4.5 / 5</strong></div><div class="fe-rg-fact"><span>RAGE Collection</span><strong>Popular Apps</strong></div><div class="fe-rg-fact"><span>Listing Status</span><strong>RAGE Verified</strong></div></div>
+      <div class="fe-rg-facts-grid"><div class="fe-rg-fact"><span>Developer</span><strong>GOOGLE</strong></div><div class="fe-rg-fact"><span>Category</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Content Type</span><strong>PC Software</strong></div><div class="fe-rg-fact"><span>Platform / Device</span><strong>PC Software</strong></div><div class="fe-rg-fact"><span>Compatibility</span><strong>PC</strong></div><div class="fe-rg-fact"><span>Rating</span><strong>4.9 / 5</strong></div><div class="fe-rg-fact"><span>RAGE Collection</span><strong>Popular Apps</strong></div><div class="fe-rg-fact"><span>Listing Status</span><strong>RAGE Verified</strong></div></div>
     </section>
 
     <div class="fe-rg-lower-grid">
@@ -96,7 +96,7 @@
           </div>
           <p class="fe-rg-body-copy">Explore full details, previews, and download options on RAGE.</p>
           
-          <div class="details-tags" style="margin-top:18px;"><span>google</span><span>chrome</span><span>google chrome</span><span>internet</span><span>Android</span><span>android</span><span>browsers</span><span>browser</span></div>
+          <div class="details-tags" style="margin-top:18px;"><span>google</span><span>chrome</span><span>google chrome</span><span>web</span><span>internet</span><span>browser</span><span>browsers</span></div>
         </section>
 
               </div>
@@ -316,7 +316,7 @@ function scrollShots(dir) {
 (async function initStoreCatalogWidgets() {
   const currentSlug = "products/google-chrome.html";
   const currentCat = "apps";
-  const currentTags = new Set(["google","chrome","google chrome","internet","android","android","browsers","browser"]);
+  const currentTags = new Set(["google","chrome","google chrome","web","internet","browser","browsers"]);
   const widget = document.getElementById("feRelatedWidget");
   const listEl = document.getElementById("feRelatedList");
   const navWrap = document.getElementById("feNavSearchWrap");
@@ -471,7 +471,7 @@ function scrollShots(dir) {
         });
         if (currentCat && String(p.category || "").toLowerCase() === currentCat) score += 2;
         const candidateType = String(p.contentType || "").toLowerCase();
-        if (candidateType && candidateType === String("Apps").toLowerCase()) score += 1;
+        if (candidateType && candidateType === String("PC Software").toLowerCase()) score += 1;
         return { item: p, score };
       })
       .filter(x => x.score > 0)
