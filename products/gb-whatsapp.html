@@ -20,14 +20,14 @@
 <link rel="stylesheet" href="../product-page.css">
 </head>
 <body>
-<div class="ae-product-page">
+<div class="ae-product-page fe-product-page-v2">
   <div class="ae-product-background"><img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXfeEsNIVXCVYZmW92-s0TTN_5h1lC2AiM_z2dTalHYJZOFS66QvkPsua6s0Bz9OJkGttGf5lUWtoBRRek2RaJSxvBSJQVKmGk3TFfJxgr1zUzIyYw5_4MXfCegTjujoMlzya3ADhw?key=9U-6WN71z7P9bfAitj9Hz9fo" alt="" onerror="this.parentElement.style.display='none'"><div class="ae-product-background-shade"></div></div>
     <header class="ae-product-topbar">
     <a class="ae-product-brand" href="../index.html"><img src="../logo.png" alt="RAGE" data-fb="../favicon.png" onerror="this.src=this.dataset.fb"><span>RAGE</span></a>
     <div class="fe-nav-search" id="feNavSearchWrap">
       <form class="fe-nav-search-box" id="feSidebarSearchForm">
         <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="search" id="feSidebarSearchInput" placeholder="Search the store..." autocomplete="off">
+        <input type="search" id="feSidebarSearchInput" placeholder="Search products, publishers, categories or tags..." aria-label="Search products by name, publisher, category or tag" autocomplete="off">
       </form>
       <div class="fe-nav-search-dd" id="feSidebarSearchDropdown" hidden></div>
     </div>
@@ -35,7 +35,7 @@
 
     <main class="ae-product-main">
     <nav class="fe-lib-crumb" aria-label="Breadcrumb">
-      <a href="../index.html">RAGE LIBRARY</a>
+      <a href="../index.html">RAGE</a>
       <i class="fa-solid fa-chevron-right"></i>
       <a href="../index.html">PRODUCTS</a>
       <i class="fa-solid fa-chevron-right"></i>
@@ -49,22 +49,24 @@
       </div>
       <div class="fe-rg-info">
         <div class="fe-rg-top-card">
-          <img class="fe-rg-poster" src="data:image/jpeg;base64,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" alt="GB Whatsapp" data-fb="../logo.png" onerror="this.src=this.dataset.fb">
-          <div>
-            <div class="fe-rg-kicker">RAGE STORE · Apps</div>
+          <img class="fe-rg-poster" src="data:image/jpeg;base64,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" alt="GB Whatsapp" loading="eager" data-fb="../logo.png" onerror="this.src=this.dataset.fb">
+          <div class="fe-rg-title-wrap">
+            <div class="fe-rg-kicker"><span class="fe-rg-kicker-dot"></span> RAGE STORE <span aria-hidden="true">/</span> Apps</div>
             <h1>GB Whatsapp</h1>
-            <div class="fe-rg-dev">Hong Kong Weifeng Technology Co Limited</div>
+            <div class="fe-rg-dev">Developed by Hong Kong Weifeng Technology Co Limited</div>
           </div>
         </div>
         <div class="fe-rg-pills">
-          <span class="fe-rg-pill ver">LATEST</span>
-          <span class="fe-rg-pill">Free</span>
-          <span class="fe-rg-pill">Apps</span>
-          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 4.5</span>
-          <span class="fe-rg-pill">Apps</span>
+          
+          
+          <span class="fe-rg-pill"><i class="fa-solid fa-desktop"></i> Apps</span>
+          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 4.5 / 5</span>
+          <span class="fe-rg-pill"><i class="fa-solid fa-layer-group"></i> Apps</span>
+          <span class="fe-rg-pill verified"><i class="fa-solid fa-circle-check"></i> RAGE Verified</span>
+          
         </div>
         <p class="fe-rg-summary-short">Explore full details, previews, and download options on RAGE.</p>
-        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Developer</span><strong>Hong Kong Weifeng Technology Co Limited</strong></div><div class="fe-rg-spec-box"><span>Platform</span><strong>Apps</strong></div></div>
+        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Platform</span><strong>Apps</strong></div><div class="fe-rg-spec-box"><span>Compatibility</span><strong>Android</strong></div></div>
         <div class="fe-rg-actions" id="feDownloadsContainer">
           <a class="details-download" href="https://d.apkpure.com/b/APK/com.geeksoftware.gbwhatsapp?version=latest" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download GB Whatsapp</a>
           
@@ -73,9 +75,21 @@
       </div>
     </section>
 
-        <div class="fe-rg-lower-grid">
+    
+    <section class="fe-rg-panel fe-rg-facts-panel" data-reveal="panel">
+      <div class="fe-rg-panel-head">
+        <div>
+          <span class="fe-rg-eyebrow">THE DETAILS</span>
+          <h2>Product Specifications</h2>
+        </div>
+        <span>OFFICIAL LISTING INFO</span>
+      </div>
+      <div class="fe-rg-facts-grid"><div class="fe-rg-fact"><span>Developer</span><strong>Hong Kong Weifeng Technology Co Limited</strong></div><div class="fe-rg-fact"><span>Category</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Content Type</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Platform / Device</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Compatibility</span><strong>Android</strong></div><div class="fe-rg-fact"><span>Rating</span><strong>4.5 / 5</strong></div><div class="fe-rg-fact"><span>RAGE Collection</span><strong>Popular Apps</strong></div><div class="fe-rg-fact"><span>Listing Status</span><strong>RAGE Verified</strong></div></div>
+    </section>
+
+    <div class="fe-rg-lower-grid">
       <div class="fe-rg-col-left">
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>About GB Whatsapp</h2>
             <span>OVERVIEW</span>
@@ -92,7 +106,7 @@
 
         
 
-        <section class="fe-rg-panel" id="feRelatedWidget" hidden>
+        <section class="fe-rg-panel" id="feRelatedWidget" hidden data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>You May Also Like</h2>
             <span>SIMILAR TITLES</span>
@@ -100,24 +114,24 @@
           <div class="fe-rg-vgrid" id="feRelatedList"></div>
         </section>
 
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>Follow RAGE</h2>
             <span>COMMUNITY</span>
           </div>
           <div class="fe-rg-social-grid">
-            <a class="fe-rg-social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer">
+            <a class="fe-rg-social-btn" href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-x-twitter"></i>
-              <div><strong>X (Twitter)</strong><small>@rageruntime</small></div>
+              <div><strong>X (Twitter)</strong><small>@rageruntime · News & updates</small></div>
             </a>
-            <a class="fe-rg-social-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+            <a class="fe-rg-social-btn" href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-instagram"></i>
-              <div><strong>Instagram</strong><small>@rageruntime</small></div>
+              <div><strong>Instagram</strong><small>@rageruntime · Store highlights</small></div>
             </a>
           </div>
         </section>
 
-        <section class="fe-rg-panel">
+        <section class="fe-rg-panel" data-reveal="panel">
           <div class="fe-rg-panel-head">
             <h2>Explore &amp; Legal</h2>
             <span>RAGE STORE</span>
@@ -146,8 +160,8 @@
         </div>
         <p class="fe-sf-copy">© 2026 RAGE. All rights reserved. All trademarks and software listings belong to their respective publishers and owners.</p>
         <div class="fe-sf-socials">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://instagram.com/rageruntime" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/rageruntime" target="_blank" rel="noopener noreferrer" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
           <a href="../contact.html" aria-label="Contact"><i class="fa-regular fa-envelope"></i></a>
         </div>
       </div>
@@ -218,14 +232,80 @@ function switchMedia(kind, src, btn) {
 }
 
 function switchReqTab(mode, btn) {
-  const minPane = document.getElementById("feReqMinPane");
-  const recPane = document.getElementById("feReqRecPane");
+  const panel = btn ? btn.closest(".fe-system-requirements") : document.querySelector(".fe-system-requirements");
+  if (!panel) return;
+  const minPane = panel.querySelector("#feReqMinPane");
+  const recPane = panel.querySelector("#feReqRecPane");
   if (!minPane || !recPane) return;
-  document.querySelectorAll(".fe-req-tab").forEach(t => t.classList.remove("active"));
-  if (btn) btn.classList.add("active");
+  panel.querySelectorAll(".fe-req-tab").forEach(tab => {
+    const active = tab === btn;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-selected", active ? "true" : "false");
+  });
   minPane.hidden = mode !== "min";
   recPane.hidden = mode !== "rec";
 }
+
+function initProductScrollReveal() {
+  const page = document.querySelector(".ae-product-page");
+  if (!page) return;
+  const selector = [
+    ".fe-rg-spec-box",
+    ".fe-rg-fact",
+    ".fe-rg-lower-grid .fe-rg-panel",
+    ".fe-idx-card",
+    ".fe-rg-social-btn",
+    ".fe-rg-legal-link",
+    ".fe-shots-track img",
+    ".details-download",
+    ".fe-rg-mirror-btn",
+    ".details-official-link",
+    ".fe-req-tab",
+    ".details-tags span",
+    ".fe-rg-panel-head",
+    ".fe-rg-body-copy",
+    ".fe-req-content"
+  ].join(",");
+
+
+    document.body.classList.add("fe-reveal-ready");
+
+  const observer = ("IntersectionObserver" in window)
+
+    ? new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add("is-visible");
+          currentObserver.unobserve(el);
+          setTimeout(() => el.classList.add("fe-reveal-done"), 750);
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" })
+    : null;
+
+  const bindCards = (scope = page) => {
+    const nodes = [...(scope.querySelectorAll ? scope.querySelectorAll(selector) : [])];
+    const parentCount = new WeakMap();
+    nodes.forEach(el => {
+      if (el.dataset.feRevealBound || el.closest("[hidden]")) return;
+      el.dataset.feRevealBound = "1";
+      const parent = el.parentElement || page;
+      const idx = parentCount.get(parent) || 0;
+      parentCount.set(parent, idx + 1);
+      el.classList.add("fe-scroll-reveal");
+      el.style.setProperty("--fe-reveal-delay", ((idx % 6) * 65) + "ms");
+      if (observer) observer.observe(el);
+      else el.classList.add("is-visible", "fe-reveal-done");
+    });
+  };
+
+  bindCards(page);
+  new MutationObserver(mutations => {
+    mutations.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) bindCards(n); }));
+  }).observe(page, { childList: true, subtree: true });
+}
+initProductScrollReveal();
+
 
 function scrollShots(dir) {
   const track = document.getElementById("feShotsTrack");
@@ -293,26 +373,58 @@ function scrollShots(dir) {
     widget.hidden = false;
   }
 
-  function renderNavDropdown(matches) {
+  let runSearch = () => {};
+
+  function renderNavDropdown(matches, tagSuggestions = []) {
     if (!sDrop) return;
-    sDrop.innerHTML = "";
+    sDrop.replaceChildren();
+    const head = document.createElement("div");
+    head.className = "fe-nav-dd-head";
+    const left = document.createElement("span");
+    left.textContent = (sInput?.value || "").trim() ? "Search results" : "Discover RAGE";
+    const right = document.createElement("span");
+    right.textContent = matches.length ? (matches.length + " product" + (matches.length === 1 ? "" : "s")) : "Browse by tag";
+    head.append(left, right);
+    sDrop.appendChild(head);
+
+    if (tagSuggestions.length) {
+      const tagWrap = document.createElement("div");
+      tagWrap.className = "fe-nav-dd-tags";
+      const tagLabel = document.createElement("span");
+      tagLabel.className = "fe-nav-dd-tags-label";
+      tagLabel.textContent = "SEARCH TAGS";
+      tagWrap.appendChild(tagLabel);
+      tagSuggestions.forEach(tag => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "fe-nav-tag-suggestion";
+        button.textContent = tag;
+        button.addEventListener("click", () => {
+          if (!sInput) return;
+          sInput.value = tag;
+          runSearch();
+          sInput.focus();
+        });
+        tagWrap.appendChild(button);
+      });
+      sDrop.appendChild(tagWrap);
+    }
+
     if (!matches.length) {
-      const head = document.createElement("div");
-      head.className = "fe-nav-dd-head";
-      head.innerHTML = "<span>No matching titles found</span>";
-      sDrop.appendChild(head);
+      const empty = document.createElement("div");
+      empty.className = "fe-nav-dd-empty";
+      empty.textContent = (sInput?.value || "").trim()
+        ? "No matching products yet. Try one of the search tags above."
+        : "Start typing a product, publisher, category or search tag.";
+      sDrop.appendChild(empty);
       sDrop.hidden = false;
       return;
     }
-    const head = document.createElement("div");
-    head.className = "fe-nav-dd-head";
-    head.innerHTML = "<span>Search results</span><span>Top " + matches.length + " matches</span>";
-    sDrop.appendChild(head);
 
     const list = document.createElement("div");
     list.className = "fe-nav-dd-list";
-
     matches.forEach(p => {
+      if (!p.staticUrl) return;
       const row = document.createElement("a");
       row.className = "fe-nav-dd-row";
       row.href = "../" + p.staticUrl;
@@ -320,16 +432,18 @@ function scrollShots(dir) {
       const img = document.createElement("img");
       img.src = p.backgroundUrl || (Array.isArray(p.screenshots) && p.screenshots[0]) || p.icon || "../logo.png";
       img.alt = p.name || "";
+      img.loading = "lazy";
       img.onerror = function () { this.src = "../logo.png"; };
 
       const info = document.createElement("div");
+      info.className = "fe-nav-dd-info";
       const t = document.createElement("div");
       t.className = "fe-nav-dd-title";
       t.textContent = p.name || "Untitled";
       const m = document.createElement("div");
       m.className = "fe-nav-dd-sub";
-      m.textContent = p.price || p.size || [p.category, p.version ? "v" + p.version : ""].filter(Boolean).join(" · ") || "Free";
-
+      m.textContent = [p.developer || p.publisher, p.category || p.contentType, p.version ? "v" + p.version : ""]
+        .filter(Boolean).join(" · ") || p.size || "RAGE Store";
       info.append(t, m);
       row.append(img, info);
       list.appendChild(row);
@@ -340,43 +454,98 @@ function scrollShots(dir) {
 
 
   try {
-    const res = await fetch("../data/catalog.json");
+    const res = await fetch("../data/catalog.json", { cache: "no-store" });
     if (!res.ok) return;
     const cat = await res.json();
-    const pool = Array.isArray(cat.apps) ? cat.apps : [];
+    const pool = Array.isArray(cat.apps) ? cat.apps.filter(Boolean) : [];
+    // Keep this reference for tag suggestions; all suggestions are drawn from the store catalog.
+    const poolForTags = pool;
 
     const related = pool
-      .filter(p => p && p.staticUrl && p.staticUrl !== currentSlug)
+      .filter(p => p.staticUrl && p.staticUrl !== currentSlug)
       .map(p => {
         let score = 0;
-        (Array.isArray(p.tags) ? p.tags : []).forEach(t => {
-          if (currentTags.has(String(t).toLowerCase().trim())) score += 3;
+        const candidateTags = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        candidateTags.forEach(t => {
+          if (currentTags.has(String(t).toLowerCase().trim())) score += 4;
         });
         if (currentCat && String(p.category || "").toLowerCase() === currentCat) score += 2;
+        const candidateType = String(p.contentType || "").toLowerCase();
+        if (candidateType && candidateType === String("Apps").toLowerCase()) score += 1;
         return { item: p, score };
       })
+      .filter(x => x.score > 0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 9)
       .map(x => x.item);
 
     renderIndexCards(related);
 
-    const runSearch = () => {
+    const getTagSuggestions = (query = "") => {
+      const q = String(query || "").trim().toLowerCase();
+      const counts = new Map();
+      poolForTags.forEach(p => {
+        const entries = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        entries.forEach(tag => {
+          const clean = String(tag || "").trim();
+          const key = clean.toLowerCase();
+          if (!clean || (q && !key.includes(q))) return;
+          counts.set(clean, (counts.get(clean) || 0) + 1);
+        });
+      });
+      return [...counts.entries()]
+        .sort((a, b) => (b[1] - a[1]) || a[0].localeCompare(b[0]))
+        .slice(0, 6)
+        .map(([tag]) => tag);
+    };
+
+    runSearch = () => {
       const q = (sInput?.value || "").trim().toLowerCase();
+      const tagsForDropdown = getTagSuggestions(q);
       if (!q) {
-        if (sDrop) sDrop.hidden = true;
+        const popular = [...pool]
+          .sort((a, b) => Number(b.featured === true) - Number(a.featured === true))
+          .filter(p => p.staticUrl)
+          .slice(0, 5);
+        renderNavDropdown(popular, getTagSuggestions(""));
         return;
       }
-      const hits = pool.filter(p => {
-        const hay = [p.name, p.category, p.developer, ...(Array.isArray(p.tags) ? p.tags : [])]
-          .filter(Boolean).join(" ").toLowerCase();
-        return hay.includes(q);
-      }).slice(0, 5);
-      renderNavDropdown(hits);
+
+      const tokens = q.split(/s+/).filter(Boolean);
+      const hits = pool.map(p => {
+        const productTags = Array.isArray(p.tags) ? p.tags : (typeof p.tags === "string" ? p.tags.split(",") : []);
+        const fields = {
+          name: String(p.name || "").toLowerCase(),
+          developer: String(p.developer || "").toLowerCase(),
+          publisher: String(p.publisher || "").toLowerCase(),
+          category: String(p.category || "").toLowerCase(),
+          type: String(p.contentType || "").toLowerCase(),
+          platform: String(p.android || "").toLowerCase(),
+          tags: productTags.join(" ").toLowerCase(),
+          game: [p.gameModes, p.franchise, p.gameEngine].filter(Boolean).join(" ").toLowerCase(),
+          description: String(p.description || "").toLowerCase()
+        };
+        const allText = Object.values(fields).join(" ");
+        if (!tokens.every(token => allText.includes(token))) return null;
+        let score = 0;
+        if (fields.name === q) score += 100;
+        if (fields.name.startsWith(q)) score += 35;
+        if (fields.name.includes(q)) score += 20;
+        if (fields.developer.includes(q) || fields.publisher.includes(q)) score += 12;
+        if (fields.tags.includes(q)) score += 14;
+        if (fields.category.includes(q) || fields.type.includes(q)) score += 8;
+        if (fields.platform.includes(q) || fields.game.includes(q)) score += 5;
+        if (p.featured === true) score += 1;
+        return { item: p, score };
+      }).filter(Boolean)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 6)
+        .map(x => x.item);
+      renderNavDropdown(hits, tagsForDropdown);
     };
 
     sInput?.addEventListener("input", runSearch);
-    sInput?.addEventListener("focus", () => { if ((sInput.value || "").trim()) runSearch(); });
+    sInput?.addEventListener("focus", runSearch);
     sForm?.addEventListener("submit", e => { e.preventDefault(); runSearch(); });
     document.addEventListener("click", e => {
       if (navWrap && !navWrap.contains(e.target) && sDrop) sDrop.hidden = true;
