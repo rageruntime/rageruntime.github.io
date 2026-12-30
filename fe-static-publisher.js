@@ -1275,10 +1275,14 @@ function openWatchPrompt(url, title) {
     });
   };
 
-  bindCards(page);
+    bindCards(page);
   new MutationObserver(mutations => {
-    mutations.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) bindCards(n); }));
-  }).observe(page, { childList: true, subtree: true });
+    mutations.forEach(m => {
+      if (m.type === "attributes" && m.target.nodeType === 1) bindCards(m.target);
+      m.addedNodes.forEach(n => { if (n.nodeType === 1) bindCards(n); });
+    });
+  }).observe(page, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+
 })();
 <\/script>
 <script src="../fe-protect.js"><\/script>
