@@ -28,6 +28,7 @@
   </header>
 
   <main class="ae-product-main">
+    <nav class="product-breadcrumb rage-ent-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">RAGE</a><i class="fa-solid fa-chevron-right"></i><span>DOWNLOAD</span><i class="fa-solid fa-chevron-right"></i><strong>Avatar: The Way of Water</strong></nav>
     <div class="fe-mm-main-col">
       <section class="ae-product-hero">
         <div class="fe-ag-poster-col">
@@ -36,8 +37,6 @@
           
         </div>
                 <div class="ae-product-hero-copy">
-          <div class="product-breadcrumb"><a href="../index.html">RAGE LIBRARY</a><i class="fa-solid fa-chevron-right"></i><span>DOWNLOAD</span><i class="fa-solid fa-chevron-right"></i><strong>Avatar: The Way of Water</strong></div>
-
           
           <div class="fe-mm-post-tags"><i class="fa-solid fa-tags"></i> 720p, 2022, Hindi Dubbed, movies, Action, Adventure, Science Fiction, dying and death, loss of loved one, tribe, alien life-form, resurrection, dysfunctional family, sequel, alien planet, distant future, transhumanism, adopted child, rebirth, motion capture, family dynamics, adopted son, stronger villain, complex, war, bold, complicated, demeaning, exhilarated, en, Avatar: The Way of Water, anime</div>
           <h2 class="fe-mm-post-title">Download Avatar: The Way of Water (2022)</h2>
@@ -239,6 +238,7 @@ function openWatchPrompt(url, title) {
   document.getElementById("feGotYes").href = "fistengine://watch?url=" + encodeURIComponent(url) + "&title=" + encodeURIComponent(title);
   document.getElementById("feGotModal").classList.add("open");
 }
+
 (async function loadRelatedSidebar() {
   const widget = document.getElementById("feRelatedWidget");
   const listEl = document.getElementById("feRelatedList");
@@ -306,7 +306,7 @@ function openWatchPrompt(url, title) {
       .slice(0, 6)
       .map(x => x.item);
     if (!scored.length) return;
-    listEl.innerHTML = scored.map(p => {
+        listEl.innerHTML = scored.map(p => {
       const tName = p.name || p.title || "Untitled";
       const img = p.icon || p.coverUrl || p.backgroundUrl || "../logo.png";
       const meta = [p.year || p.version, p.quality || p.size, p.language || p.android || p.contentType].filter(Boolean).join(" · ");
@@ -324,6 +324,61 @@ function openWatchPrompt(url, title) {
     }).join("");
     widget.hidden = false;
   } catch (_) {}
+})();
+
+(function initEntScrollReveal() {
+  const page = document.querySelector(".ae-product-page");
+  if (!page) return;
+  const selector = [
+    ".fe-mm-poster-card",
+    "#detailsDescriptionSection",
+    ".ae-product-showcase",
+    ".ae-screenshots-section",
+    ".details-screenshots img",
+    ".fe-mm-widget",
+    ".fe-rel-card",
+    ".fe-mm-social-link"
+  ].join(",");
+
+    document.body.classList.add("fe-reveal-ready");
+
+  const observer = ("IntersectionObserver" in window)
+
+    ? new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          el.classList.add("is-visible");
+          currentObserver.unobserve(el);
+          setTimeout(() => el.classList.add("fe-reveal-done"), 750);
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" })
+    : null;
+
+  const bindCards = (scope = page) => {
+    const nodes = [...(scope.querySelectorAll ? scope.querySelectorAll(selector) : [])];
+    const parentCount = new WeakMap();
+    nodes.forEach(el => {
+      if (el.dataset.feRevealBound || el.closest("[hidden]")) return;
+      el.dataset.feRevealBound = "1";
+      const parent = el.parentElement || page;
+      const idx = parentCount.get(parent) || 0;
+      parentCount.set(parent, idx + 1);
+      el.classList.add("fe-scroll-reveal");
+      el.style.setProperty("--fe-reveal-delay", ((idx % 6) * 65) + "ms");
+      if (observer) observer.observe(el);
+      else el.classList.add("is-visible", "fe-reveal-done");
+    });
+  };
+
+    bindCards(page);
+  new MutationObserver(mutations => {
+    mutations.forEach(m => {
+      if (m.type === "attributes" && m.target.nodeType === 1) bindCards(m.target);
+      m.addedNodes.forEach(n => { if (n.nodeType === 1) bindCards(n); });
+    });
+  }).observe(page, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+
 })();
 </script>
 <script src="../fe-protect.js"></script>
