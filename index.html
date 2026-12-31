@@ -11247,10 +11247,18 @@ renderTopHeroBanner();
 </style>
 
 <style>
-.store-nav-wrap,
-.fe-steam-search-host,
-.fe-steam-dd {
+html, body {
   overflow-anchor: none !important;
+}
+
+.store-nav-wrap,
+.store-nav,
+.search-wrapper {
+  overflow: visible !important;
+}
+
+.search-wrapper {
+  position: relative !important;
 }
 
 .fe-steam-search-host {
@@ -11301,11 +11309,12 @@ renderTopHeroBanner();
 }
 
 .fe-steam-dd {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  right: 0;
-  z-index: 9999;
+  position: absolute !important;
+  top: calc(100% + 6px) !important;
+  right: 0 !important;
+  left: auto !important;
+  width: min(410px, 92vw) !important;
+  z-index: 99999 !important;
   background: linear-gradient(180deg, #1b2838, #141e2b);
   border: 1px solid #486b8f;
   box-shadow: 0 20px 48px rgba(0, 0, 0, .85);
@@ -11313,6 +11322,7 @@ renderTopHeroBanner();
   color: #dbe7f5;
   font-family: Inter, system-ui, sans-serif;
 }
+
 .fe-steam-dd[hidden] { display: none !important; }
 .fe-steam-dd-head {
   display: flex;
@@ -11370,7 +11380,7 @@ renderTopHeroBanner();
 </style>
 <script>
 (function initSteamStoreDropdown() {
-  // 1. Block global key handlers (like fe-live-editor.js) from hijacking keystrokes while typing in ANY input
+  // 1. Block global key handlers (like fe-live-editor.js) from hijacking keystrokes while typing
   ["keydown", "keyup", "keypress"].forEach(evtName => {
     window.addEventListener(evtName, function (e) {
       const el = document.activeElement;
@@ -11382,14 +11392,19 @@ renderTopHeroBanner();
     }, true);
   });
 
-  // 2. Hard-block programmatic scrollTo / scrollIntoView while user is typing in search
+  // 2. Freeze accidental scroll while typing letters, but release immediately on Enter
   let typingFreezeY = null;
   let typingFreezeTimer = null;
 
   function lockScrollWhileTyping() {
     if (typingFreezeY === null) typingFreezeY = window.scrollY;
     clearTimeout(typingFreezeTimer);
-    typingFreezeTimer = setTimeout(() => { typingFreezeY = null; }, 500);
+    typingFreezeTimer = setTimeout(() => { typingFreezeY = null; }, 450);
+  }
+
+  function unlockScrollNow() {
+    clearTimeout(typingFreezeTimer);
+    typingFreezeY = null;
   }
 
   const origScrollTo = window.scrollTo.bind(window);
@@ -11415,34 +11430,16 @@ renderTopHeroBanner();
     if (!input || input.dataset.feSteamBound) return;
     input.dataset.feSteamBound = "1";
 
-    const host = input.parentElement;
-    if (!host) return;
-    host.classList.add("fe-steam-search-host");
+    const labelBox = input.parentElement;
+    const wrapper = input.closest(".search-wrapper") || labelBox;
+    if (!wrapper) return;
+    if (labelBox) labelBox.classList.add("fe-steam-search-host");
 
+    // Mount inside .search-wrapper so it stays locked to the sticky search bar
     const dd = document.createElement("div");
     dd.className = "fe-steam-dd";
     dd.hidden = true;
-    document.body.appendChild(dd);
-
-        function positionDropdown() {
-      if (dd.hidden) return;
-      const rect = host.getBoundingClientRect();
-      if (rect.width === 0 || rect.bottom <= 0) {
-        dd.style.visibility = "hidden";
-        return;
-      }
-      dd.style.visibility = "visible";
-      dd.style.top = `${Math.round(rect.bottom + 6)}px`;
-      dd.style.left = `${Math.round(rect.left)}px`;
-      dd.style.width = `${Math.round(rect.width)}px`;
-    }
-
-    // Keep dropdown glued pixel-for-pixel under the sticky search bar on every frame while open
-    (function trackDropdownPosition() {
-      if (!dd.hidden) positionDropdown();
-      requestAnimationFrame(trackDropdownPosition);
-    })();
-
+    wrapper.appendChild(dd);
 
     let timer = null;
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
@@ -11466,7 +11463,6 @@ renderTopHeroBanner();
 
       if (!hits.length) {
         dd.innerHTML = `<div class="fe-steam-dd-head"><span>No matching titles found</span></div>`;
-        positionDropdown();
         return;
       }
 
@@ -11488,38 +11484,53 @@ renderTopHeroBanner();
           `</a>`;
         }).join("") +
         `</div>`;
-      positionDropdown();
     }
 
-    input.addEventListener("keydown", lockScrollWhileTyping);
+    input.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        unlockScrollNow();
+        clearTimeout(timer);
+        dd.hidden = true;
+        setTimeout(() => {
+          const gamesEl = document.getElementById("games");
+          if (gamesEl) {
+            const top = gamesEl.getBoundingClientRect().top + window.scrollY - 68;
+            origScrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          }
+        }, 40);
+      } else if (e.key === "Escape") {
+        dd.hidden = true;
+      } else {
+        lockScrollWhileTyping();
+      }
+    }, true);
+
     input.addEventListener("input", () => {
       lockScrollWhileTyping();
       clearTimeout(timer);
       const q = input.value.trim().toLowerCase();
       if (!q) { dd.hidden = true; return; }
       dd.hidden = false;
-      positionDropdown();
       dd.innerHTML = `<div class="fe-steam-dd-head"><span class="fe-steam-dd-spin"><i class="fa-solid fa-circle-notch fa-spin"></i> Searching store...</span></div>`;
       timer = setTimeout(() => renderResults(q), 180);
     });
 
     input.addEventListener("focus", () => {
-      lockScrollWhileTyping();
       if (input.value.trim()) {
         dd.hidden = false;
-        positionDropdown();
         renderResults(input.value.trim().toLowerCase());
       }
     });
 
     document.addEventListener("click", e => {
-      if (!host.contains(e.target) && !dd.contains(e.target)) dd.hidden = true;
+      if (!wrapper.contains(e.target)) dd.hidden = true;
     });
   }
 
   attach();
   setTimeout(attach, 500);
 })();
+
 </script>
 
 
