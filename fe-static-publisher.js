@@ -297,7 +297,8 @@ export function generateProductHtml(item, collectionType = "apps") {
 
     const steamUrl = String(item.steamUrl || item.steamLink || "").trim();
     const epicUrl = String(item.epicUrl || item.epicGamesUrl || item.epicLink || "").trim();
-        const epicSvg = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4.5 2h15A1.5 1.5 0 0 1 21 3.5v13.06a2 2 0 0 1-.88 1.66l-7.28 4.88a1.5 1.5 0 0 1-1.68 0l-7.28-4.88A2 2 0 0 1 3 16.56V3.5A1.5 1.5 0 0 1 4.5 2zm4.25 3.5v9.8l3.25 2.18 3.25-2.18V5.5h-6.5zm1.5 1.4h3.5v1.35h-2.1v1.2h1.85v1.3h-1.85v1.25h2.1v1.35h-3.5V6.9z"/></svg>`;
+            const epicSvg = `<svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M12 6h40a3 3 0 0 1 3 3v33.5a4 4 0 0 1-1.75 3.31l-19.5 13.2a3.1 3.1 0 0 1-3.5 0l-19.5-13.2A4 4 0 0 1 9 42.5V9a3 3 0 0 1 3-3z" fill="currentColor"/><text x="32" y="29" text-anchor="middle" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="14" letter-spacing="0.6">EPIC</text><text x="32" y="40" text-anchor="middle" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="7.2" letter-spacing="0.8">GAMES</text><path d="M21 44.5L32 51.5L43 44.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
 
     const storeSupportBanners = [
       steamUrl ? `<a class="fe-rg-store-banner steam" href="${escapeHtml(steamUrl)}" target="_blank" rel="noopener noreferrer">
