@@ -297,7 +297,8 @@ export function generateProductHtml(item, collectionType = "apps") {
 
     const steamUrl = String(item.steamUrl || item.steamLink || "").trim();
     const epicUrl = String(item.epicUrl || item.epicGamesUrl || item.epicLink || "").trim();
-    const epicSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 2h16a1 1 0 0 1 1 1v13.2a2 2 0 0 1-.86 1.64l-7.5 5.2a1.1 1.1 0 0 1-1.28 0l-7.5-5.2A2 2 0 0 1 3 16.2V3a1 1 0 0 1 1-1zm3.5 3v10.2l4.5 3.1 4.5-3.1V5h-9zm2 2h5v1.8h-3v1.6h2.6v1.8h-2.6v1.8h3v1.8h-5V7z"/></svg>`;
+        const epicSvg = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4.5 2h15A1.5 1.5 0 0 1 21 3.5v13.06a2 2 0 0 1-.88 1.66l-7.28 4.88a1.5 1.5 0 0 1-1.68 0l-7.28-4.88A2 2 0 0 1 3 16.56V3.5A1.5 1.5 0 0 1 4.5 2zm4.25 3.5v9.8l3.25 2.18 3.25-2.18V5.5h-6.5zm1.5 1.4h3.5v1.35h-2.1v1.2h1.85v1.3h-1.85v1.25h2.1v1.35h-3.5V6.9z"/></svg>`;
+
     const storeSupportBanners = [
       steamUrl ? `<a class="fe-rg-store-banner steam" href="${escapeHtml(steamUrl)}" target="_blank" rel="noopener noreferrer">
         <span class="fe-rg-sb-left"><span class="fe-rg-sb-icon"><i class="fa-brands fa-steam"></i></span><span>Support the developers by purchasing the game</span></span>
@@ -594,7 +595,8 @@ function switchReqTab(mode, btn) {
 function initProductScrollReveal() {
   const page = document.querySelector(".ae-product-page");
   if (!page) return;
-  const selector = [
+    const selector = [
+    ".fe-rg-store-banner",
     ".fe-rg-spec-box",
     ".fe-rg-fact",
     ".fe-rg-lower-grid .fe-rg-panel",
