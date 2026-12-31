@@ -2530,3 +2530,96 @@ img, video, iframe { max-width: 100%; }
     padding-top: 16px;
   }
 }
+
+/* ============================================================================
+   STEAM & EPIC GAMES DEVELOPER SUPPORT BANNERS (PRODUCT PAGES)
+============================================================================ */
+.fe-rg-store-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+.fe-rg-store-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: rgba(30, 39, 52, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #9aa8bc;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.fe-rg-store-banner:hover {
+  background: rgba(40, 52, 70, 0.88);
+  border-color: rgba(108, 231, 220, 0.38);
+  transform: translateY(-1px);
+}
+
+.fe-rg-store-banner.steam:hover {
+  border-color: rgba(102, 192, 244, 0.55);
+}
+
+.fe-rg-sb-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.fe-rg-sb-icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #111827;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.fe-rg-store-banner.epic .fe-rg-sb-icon {
+  border-radius: 7px;
+  background: #ffffff;
+  color: #0b0f17;
+}
+
+.fe-rg-sb-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.fe-rg-sb-right i {
+  font-size: 12px;
+  color: #8fa3c0;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.fe-rg-store-banner:hover .fe-rg-sb-right i {
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 640px) {
+  .fe-rg-store-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+  }
+  .fe-rg-sb-right {
+    padding-left: 41px;
+  }
+}
