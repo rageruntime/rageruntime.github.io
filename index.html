@@ -4669,16 +4669,22 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
 }
 </style>
 <style id="fe-index-full-wallpaper-style">
-  #feIndexWallpaperLayer {
+    #feIndexWallpaperLayer {
     position: fixed;
     top: 52px; /* Starts right below the sticky nav bar */
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
     overflow: hidden;
   }
+  body.has-store-wallpaper .fe-top-hero-banner,
+  body.has-store-wallpaper .store-layout {
+    position: relative;
+    z-index: 1;
+  }
+
   #feIndexWallpaperLayer[hidden] {
     display: none !important;
   }
