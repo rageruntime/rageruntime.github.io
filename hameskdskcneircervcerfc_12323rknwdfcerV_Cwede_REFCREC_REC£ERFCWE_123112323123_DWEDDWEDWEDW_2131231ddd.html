@@ -1496,10 +1496,26 @@ Manage all applications published on AppExio.
     <button type="button" class="btn btn-primary" id="ghExportAppsBtn" style="height:38px;">Export Apps</button>
     <button type="button" class="btn btn-primary" id="ghExportDownloadBtn" style="height:38px;">Export Download Ent</button>
     <button type="button" class="btn btn-primary" id="ghExportWatchBtn" style="height:38px;">Export Watch Ent</button>
-    <button type="button" class="btn btn-secondary" id="ghUpdateCatalogBtn" style="height:38px;">Sync catalog.json &amp; Sitemap</button>
+        <button type="button" class="btn btn-secondary" id="ghUpdateCatalogBtn" style="height:38px;">Sync catalog.json &amp; Sitemap</button>
   </div>
 
 </section>
+
+<!-- INDEX PAGE FULL BACKGROUND WALLPAPER (STEAM SEASONAL STYLE) -->
+<section class="panel" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px;border-color:rgba(108,231,220,0.28);">
+  <div style="flex:1 1 300px;">
+    <strong style="font-size:12px;color:#6ce7dc;display:block;margin-bottom:6px;">
+      <i class="fa-solid fa-panorama"></i> Storefront Full-Page Wallpaper (Down of Nav to Footer on index.html)
+    </strong>
+    <input id="storeBgUrlInput" type="url" placeholder="Paste wallpaper image URL (e.g. https://...winter-sale-bg.jpg) or leave empty to remove" style="height:38px;">
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
+    <span id="storeBgStatus" style="font-size:11px;color:#9299a8;align-self:center;margin-right:4px;"></span>
+    <button type="button" class="btn btn-primary" id="saveStoreBgBtn" style="height:38px;">Save Wallpaper</button>
+    <button type="button" class="btn btn-secondary" id="clearStoreBgBtn" style="height:38px;">Clear</button>
+  </div>
+</section>
+
 
 
 
@@ -2525,6 +2541,8 @@ import {
     addDoc,
     updateDoc,
     deleteDoc,
+    getDoc,
+    setDoc,
     doc,
     serverTimestamp,
     onSnapshot,
@@ -4903,6 +4921,49 @@ document.getElementById("ghUpdateCatalogBtn")?.addEventListener("click", async (
         btn.textContent = "Sync catalog.json & Sitemap";
     }
 });
+
+// Storefront Full-Page Wallpaper Control (index.html)
+(async function initStorefrontWallpaperControl() {
+    const input = document.getElementById("storeBgUrlInput");
+    const saveBtn = document.getElementById("saveStoreBgBtn");
+    const clearBtn = document.getElementById("clearStoreBgBtn");
+    const status = document.getElementById("storeBgStatus");
+    if (!input || !saveBtn) return;
+
+    const settingsRef = doc(db, "site_settings", "storefront");
+    try {
+        const snap = await getDoc(settingsRef);
+        if (snap.exists() && snap.data()?.wallpaperUrl) {
+            input.value = snap.data().wallpaperUrl;
+            status.textContent = "Active on index.html";
+        }
+    } catch (err) {
+        console.warn("Could not load storefront wallpaper setting:", err);
+    }
+
+    async function saveWallpaper(url) {
+        saveBtn.disabled = true;
+        status.textContent = "Saving...";
+        try {
+            await setDoc(settingsRef, { wallpaperUrl: url, updatedAt: Date.now() }, { merge: true });
+            status.textContent = url ? "Wallpaper updated live!" : "Wallpaper cleared.";
+            showToast(url ? "✓ Index background wallpaper saved!" : "✓ Index background wallpaper removed.");
+        } catch (err) {
+            console.error(err);
+            status.textContent = "Save failed";
+            showToast("Failed to save wallpaper: " + err.message);
+        } finally {
+            saveBtn.disabled = false;
+        }
+    }
+
+    saveBtn.addEventListener("click", () => saveWallpaper(input.value.trim()));
+    clearBtn?.addEventListener("click", () => {
+        input.value = "";
+        saveWallpaper("");
+    });
+})();
+
 
 
 </script>
