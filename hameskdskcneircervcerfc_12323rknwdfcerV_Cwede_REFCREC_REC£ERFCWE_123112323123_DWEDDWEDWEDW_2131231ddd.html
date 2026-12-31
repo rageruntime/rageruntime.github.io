@@ -1926,12 +1926,24 @@ Compatible
 
 <div class="field">
   <label>Official / Store Website</label>
-  <input id="homepage" type="url" placeholder="https://steampowered.com...">
+  <input id="homepage" type="url" placeholder="https://example.com...">
+</div>
+
+<div class="field">
+  <label>Steam Store Link <span>(optional · shows "Get it on Steam" banner)</span></label>
+  <input id="steamUrl" type="url" placeholder="https://steampowered.com...">
+</div>
+
+<div class="field">
+  <label>Epic Games Store Link <span>(optional · shows "Get it on Epic Games" banner)</span></label>
+  <input id="epicUrl" type="url" placeholder="https://epicgames.com...">
 </div>
 
 </div>
 
 </section>
+
+
 
 
 
@@ -3280,9 +3292,13 @@ function editApp(id) {
     setValue("gameModes", app.gameModes || "");
     setValue("franchise", app.franchise || "");
     setValue("gameEngine", app.gameEngine || "");
-    setValue("igdbId", app.igdbId || "");
+        setValue("igdbId", app.igdbId || "");
     setValue("homepage", app.homepage || "");
+    setValue("steamUrl", app.steamUrl || "");
+    setValue("epicUrl", app.epicUrl || "");
     setValue("storyline", app.storyline || "");
+
+
 
     setValue(
         "description",
@@ -3548,14 +3564,21 @@ function collectFormData() {
         gameEngine:
             get("gameEngine"),
 
-        igdbId:
+                igdbId:
             get("igdbId"),
 
         homepage:
             get("homepage"),
 
+        steamUrl:
+            get("steamUrl"),
+
+        epicUrl:
+            get("epicUrl"),
+
         storyline:
             get("storyline"),
+
 
         category:
             get("category"),
@@ -4704,11 +4727,13 @@ async function applyRawgGameToForm(gameIdOrSlug) {
     rawgStatusEl.textContent = "Fetching 100% full game details, all screenshots, trailers & PC requirements...";
     try {
         const slug = encodeURIComponent(gameIdOrSlug);
-        const [details, shotsData, moviesData] = await Promise.all([
+                const [details, shotsData, moviesData, storesData] = await Promise.all([
             feRawgFetch("/games/" + slug),
             feRawgFetch("/games/" + slug + "/screenshots", { page_size: 40 }).catch(() => ({ results: [] })),
-            feRawgFetch("/games/" + slug + "/movies").catch(() => ({ results: [] }))
+            feRawgFetch("/games/" + slug + "/movies").catch(() => ({ results: [] })),
+            feRawgFetch("/games/" + slug + "/stores").catch(() => ({ results: [] }))
         ]);
+
 
         const devs = (details.developers || []).map(d => d.name).filter(Boolean);
         const pubs = (details.publishers || []).map(p => p.name).filter(Boolean);
@@ -4732,7 +4757,16 @@ async function applyRawgGameToForm(gameIdOrSlug) {
             .map(m => m.data?.max || m.data?.["480"])
             .filter(Boolean);
 
-        const officialSite = details.website || (details.stores || [])[0]?.url || "";
+                        const storesList = [
+            ...(Array.isArray(storesData?.results) ? storesData.results : []),
+            ...(Array.isArray(details.stores) ? details.stores : [])
+        ];
+        const steamEntry = storesList.find(s => s.store?.slug === "steam" || /steampowered\.com/i.test(s.url || ""));
+        const epicEntry = storesList.find(s => s.store?.slug === "epic-games" || /epicgames\.com/i.test(s.url || ""));
+
+        const enginesList = (details.engines || []).map(e => e.name).filter(Boolean);
+
+        const officialSite = details.website || storesList[0]?.url || "";
         const releaseDateStr = details.released
             ? new Date(details.released).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })
             : "";
@@ -4749,11 +4783,14 @@ async function applyRawgGameToForm(gameIdOrSlug) {
         setValue("rating", starRating);
         setValue("releaseDate", releaseDateStr);
         setValue("ageRating", details.esrb_rating?.name ? `ESRB: ${details.esrb_rating.name}` : "");
-        setValue("gameModes", genres.join(" · "));
+        setValue("gameModes", [genres.join(" · "), details.playtime ? `${details.playtime}h avg playtime` : ""].filter(Boolean).join(" · "));
         setValue("franchise", details.metacritic ? `Metacritic: ${details.metacritic}/100` : "");
-        setValue("gameEngine", "");
+        setValue("gameEngine", enginesList.join(", "));
         setValue("igdbId", String(details.id || ""));
         setValue("homepage", officialSite);
+        if (document.getElementById("steamUrl")) setValue("steamUrl", steamEntry?.url || "");
+        if (document.getElementById("epicUrl")) setValue("epicUrl", epicEntry?.url || "");
+
 
         setValue("icon", details.background_image || uniqueShots[0] || "");
         setValue("detailsBackground", details.background_image_additional || details.background_image || uniqueShots[0] || "");
