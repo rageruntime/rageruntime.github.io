@@ -289,13 +289,29 @@ export function generateProductHtml(item, collectionType = "apps") {
       ? `<span class="fe-rg-pill featured"><i class="fa-solid fa-bolt"></i> Featured</span>`
       : "";
 
-    const storeMirrors = mirrors.map((m, i) => {
+        const storeMirrors = mirrors.map((m, i) => {
       const label = (typeof m === "object" ? m.label : "") || `Mirror ${i + 1}`;
       const url = typeof m === "object" ? m.url : m;
       return url ? `<a class="fe-rg-mirror-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> ${escapeHtml(label)}</a>` : "";
     }).join("");
 
+    const steamUrl = String(item.steamUrl || item.steamLink || "").trim();
+    const epicUrl = String(item.epicUrl || item.epicGamesUrl || item.epicLink || "").trim();
+    const epicSvg = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 2h16a1 1 0 0 1 1 1v13.2a2 2 0 0 1-.86 1.64l-7.5 5.2a1.1 1.1 0 0 1-1.28 0l-7.5-5.2A2 2 0 0 1 3 16.2V3a1 1 0 0 1 1-1zm3.5 3v10.2l4.5 3.1 4.5-3.1V5h-9zm2 2h5v1.8h-3v1.6h2.6v1.8h-2.6v1.8h3v1.8h-5V7z"/></svg>`;
+    const storeSupportBanners = [
+      steamUrl ? `<a class="fe-rg-store-banner steam" href="${escapeHtml(steamUrl)}" target="_blank" rel="noopener noreferrer">
+        <span class="fe-rg-sb-left"><span class="fe-rg-sb-icon"><i class="fa-brands fa-steam"></i></span><span>Support the developers by purchasing the game</span></span>
+        <span class="fe-rg-sb-right"><strong>Get it on Steam</strong><i class="fa-solid fa-arrow-up-right"></i></span>
+      </a>` : "",
+      epicUrl ? `<a class="fe-rg-store-banner epic" href="${escapeHtml(epicUrl)}" target="_blank" rel="noopener noreferrer">
+        <span class="fe-rg-sb-left"><span class="fe-rg-sb-icon">${epicSvg}</span><span>Support the developers by purchasing the game</span></span>
+        <span class="fe-rg-sb-right"><strong>Get it on Epic Games</strong><i class="fa-solid fa-arrow-up-right"></i></span>
+      </a>` : ""
+    ].filter(Boolean).join("");
+    const storeSupportHtml = storeSupportBanners ? `<div class="fe-rg-store-banners">${storeSupportBanners}</div>` : "";
+
     return `<!DOCTYPE html>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -369,11 +385,14 @@ export function generateProductHtml(item, collectionType = "apps") {
           ${storeMirrors ? `<div class="fe-rg-mirrors">${storeMirrors}</div>` : ""}
           ${item.homepage ? `<a class="details-official-link" href="${escapeHtml(item.homepage)}" target="_blank" rel="noopener noreferrer">Official Website</a>` : ""}
         </div>
-      </div>
+            </div>
     </section>
+
+    ${storeSupportHtml}
 
     ${fullMetaHtml ? `
     <section class="fe-rg-panel fe-rg-facts-panel" data-reveal="panel">
+
       <div class="fe-rg-panel-head">
         <div>
           <span class="fe-rg-eyebrow">THE DETAILS</span>
