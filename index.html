@@ -11370,22 +11370,70 @@ renderTopHeroBanner();
 </style>
 <script>
 (function initSteamStoreDropdown() {
+  // 1. Block global key handlers (like fe-live-editor.js) from hijacking keystrokes while typing in ANY input
+  ["keydown", "keyup", "keypress"].forEach(evtName => {
+    window.addEventListener(evtName, function (e) {
+      const el = document.activeElement;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) {
+        if (e.key !== "Enter" && e.key !== "Escape") {
+          e.stopImmediatePropagation();
+        }
+      }
+    }, true);
+  });
+
+  // 2. Hard-block programmatic scrollTo / scrollIntoView while user is typing in search
+  let typingFreezeY = null;
+  let typingFreezeTimer = null;
+
+  function lockScrollWhileTyping() {
+    if (typingFreezeY === null) typingFreezeY = window.scrollY;
+    clearTimeout(typingFreezeTimer);
+    typingFreezeTimer = setTimeout(() => { typingFreezeY = null; }, 500);
+  }
+
+  const origScrollTo = window.scrollTo.bind(window);
+  window.scrollTo = function (...args) {
+    if (typingFreezeY !== null) return;
+    return origScrollTo(...args);
+  };
+
+  const origScrollIntoView = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function (...args) {
+    if (typingFreezeY !== null) return;
+    return origScrollIntoView.apply(this, args);
+  };
+
+  window.addEventListener("scroll", () => {
+    if (typingFreezeY !== null && Math.abs(window.scrollY - typingFreezeY) > 1) {
+      origScrollTo({ top: typingFreezeY, behavior: "instant" });
+    }
+  }, { passive: true });
+
   function attach() {
     const input = document.querySelector('input[placeholder*="Search the store" i], #searchInput');
     if (!input || input.dataset.feSteamBound) return;
     input.dataset.feSteamBound = "1";
 
-        const labelBox = input.parentElement;
-    const host = input.closest(".search-wrapper") || labelBox;
+    const host = input.parentElement;
     if (!host) return;
-    if (labelBox) labelBox.classList.add("fe-steam-search-host");
-    host.style.position = "relative";
+    host.classList.add("fe-steam-search-host");
 
     const dd = document.createElement("div");
     dd.className = "fe-steam-dd";
     dd.hidden = true;
-    host.appendChild(dd);
+    document.body.appendChild(dd);
 
+    function positionDropdown() {
+      if (dd.hidden) return;
+      const rect = host.getBoundingClientRect();
+      dd.style.top = `${Math.round(rect.bottom + 6)}px`;
+      dd.style.left = `${Math.round(rect.left)}px`;
+      dd.style.width = `${Math.round(rect.width)}px`;
+    }
+
+    window.addEventListener("scroll", positionDropdown, { passive: true });
+    window.addEventListener("resize", positionDropdown, { passive: true });
 
     let timer = null;
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
@@ -11409,6 +11457,7 @@ renderTopHeroBanner();
 
       if (!hits.length) {
         dd.innerHTML = `<div class="fe-steam-dd-head"><span>No matching titles found</span></div>`;
+        positionDropdown();
         return;
       }
 
@@ -11416,7 +11465,7 @@ renderTopHeroBanner();
         `<div class="fe-steam-dd-head"><span>Search results</span><span>Top ${hits.length} matches</span></div>` +
         `<div class="fe-steam-dd-list">` +
         hits.map(item => {
-                    const title = item.name || item.title || "Untitled";
+          const title = item.name || item.title || "Untitled";
           const thumb = item.backgroundUrl || (item.screenshots && item.screenshots[0]) || item.icon || item.coverUrl || "logo.png";
           const sub = item.price || item.size || [item.category, item.year || item.version].filter(Boolean).join(" · ") || "Free";
           const isWatch = Boolean(item.isWatchEntertainment || item.collectionType === "watch_entertainment");
@@ -11425,39 +11474,37 @@ renderTopHeroBanner();
           const slug = String(title).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 75) || "item";
           const href = item.staticUrl || `${folder}/${slug}.html`;
           return `<a class="fe-steam-dd-row" href="${esc(href)}" onmousedown="window.location.href='${esc(href)}'">` +
-
             `<img src="${esc(thumb)}" alt="${esc(title)}" onerror="this.src='logo.png'">` +
             `<div><div class="fe-steam-dd-title">${esc(title)}</div><div class="fe-steam-dd-sub">${esc(sub)}</div></div>` +
           `</a>`;
         }).join("") +
         `</div>`;
+      positionDropdown();
     }
 
-        input.addEventListener("input", () => {
-      const keepY = window.scrollY;
+    input.addEventListener("keydown", lockScrollWhileTyping);
+    input.addEventListener("input", () => {
+      lockScrollWhileTyping();
       clearTimeout(timer);
       const q = input.value.trim().toLowerCase();
-      if (!q) {
-        dd.hidden = true;
-        return;
-      }
+      if (!q) { dd.hidden = true; return; }
       dd.hidden = false;
+      positionDropdown();
       dd.innerHTML = `<div class="fe-steam-dd-head"><span class="fe-steam-dd-spin"><i class="fa-solid fa-circle-notch fa-spin"></i> Searching store...</span></div>`;
-      if (Math.abs(window.scrollY - keepY) > 2) window.scrollTo(0, keepY);
-      timer = setTimeout(() => {
-        const yBeforeRender = window.scrollY;
-        renderResults(q);
-        if (Math.abs(window.scrollY - yBeforeRender) > 2) window.scrollTo(0, yBeforeRender);
-      }, 180);
+      timer = setTimeout(() => renderResults(q), 180);
     });
 
-
     input.addEventListener("focus", () => {
-      if (input.value.trim()) { dd.hidden = false; renderResults(input.value.trim().toLowerCase()); }
+      lockScrollWhileTyping();
+      if (input.value.trim()) {
+        dd.hidden = false;
+        positionDropdown();
+        renderResults(input.value.trim().toLowerCase());
+      }
     });
 
     document.addEventListener("click", e => {
-      if (!host.contains(e.target)) dd.hidden = true;
+      if (!host.contains(e.target) && !dd.contains(e.target)) dd.hidden = true;
     });
   }
 
@@ -11465,6 +11512,7 @@ renderTopHeroBanner();
   setTimeout(attach, 500);
 })();
 </script>
+
 
 <script>
 (function initRestrictedHeroRedirect() {
