@@ -2267,7 +2267,8 @@ img, video, iframe { max-width: 100%; }
 
 
 @supports (animation-timeline: view()) {
-  /* Cards & Panels */
+  /* Cards, Store Banners & Panels */
+  .ae-product-page .fe-rg-store-banner,
   .ae-product-page .fe-rg-spec-box,
   .ae-product-page .fe-rg-fact,
   .ae-product-page .fe-rg-lower-grid .fe-rg-panel,
@@ -2574,22 +2575,28 @@ img, video, iframe { max-width: 100%; }
 }
 
 .fe-rg-sb-icon {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   flex: none;
-  border-radius: 50%;
-  background: #ffffff;
-  color: #111827;
   display: grid;
   place-items: center;
-  font-size: 18px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 28px;
+}
+
+.fe-rg-store-banner.steam .fe-rg-sb-icon {
+  color: #ffffff;
+  filter: drop-shadow(0 2px 6px rgba(102, 192, 244, 0.25));
 }
 
 .fe-rg-store-banner.epic .fe-rg-sb-icon {
   border-radius: 7px;
-  background: #ffffff;
-  color: #0b0f17;
+  background: #12161f;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
 }
+
 
 .fe-rg-sb-right {
   display: inline-flex;
