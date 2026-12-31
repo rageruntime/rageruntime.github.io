@@ -4668,7 +4668,48 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
   .fe-skel-marquee { flex: 0 0 185px; width: 185px; height: 152px; }
 }
 </style>
+<style id="fe-index-full-wallpaper-style">
+  #feIndexWallpaperLayer {
+    position: fixed;
+    top: 52px; /* Starts right below the sticky nav bar */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  #feIndexWallpaperLayer[hidden] {
+    display: none !important;
+  }
+  #feIndexWallpaperLayer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.45;
+    filter: saturate(1.12);
+  }
+  /* Steam-style radial edge vignette + smooth fade into the footer */
+  #feIndexWallpaperLayer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 24%, rgba(8, 12, 20, 0.16) 0%, rgba(8, 12, 20, 0.76) 76%, rgba(8, 12, 20, 0.96) 100%),
+      linear-gradient(180deg, rgba(8, 12, 20, 0.28) 0%, rgba(8, 12, 20, 0.52) 58%, #070d16 100%);
+  }
+  body.has-store-wallpaper {
+    background: #080c14 !important;
+  }
+  body.has-store-wallpaper .store-footer {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(7, 13, 22, 0.76) 0%, #070d16 42%) !important;
+  }
+</style>
 </head>
+
 
 
 
@@ -5013,7 +5054,13 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
     </div>
   </div>
 
+        <!-- STEAM-STYLE FULL PAGE BACKGROUND WALLPAPER (ADMIN CONTROLLED) -->
+    <div id="feIndexWallpaperLayer" hidden aria-hidden="true">
+      <img id="feIndexWallpaperImg" src="" alt="">
+    </div>
+
     <!-- FULL-BLEED EDGE-TO-EDGE TOP HERO SPOTLIGHT (STORE & ENTERTAINMENT) -->
+
     <section class="fe-top-hero-banner" id="feTopHeroBanner" hidden aria-label="Top Spotlight">
       <img class="fe-top-hero-bg" id="feTopHeroBg" src="logo.png" alt="">
       <div class="fe-top-hero-shade" aria-hidden="true"></div>
@@ -10887,9 +10934,33 @@ renderTopHeroBanner();
            START APKCITY
         ====================================================== */
 
-        function startFistEngine() {
+                function startFistEngine() {
+            // Load Admin-Controlled Full Page Wallpaper
+            onSnapshot(doc(db, "site_settings", "storefront"), snap => {
+                const layer = document.getElementById("feIndexWallpaperLayer");
+                const img = document.getElementById("feIndexWallpaperImg");
+                const url = String(snap.data()?.wallpaperUrl || "").trim();
+                if (!layer || !img) return;
+                if (url) {
+                    img.src = url;
+                    img.onload = () => {
+                        layer.hidden = false;
+                        document.body.classList.add("has-store-wallpaper");
+                    };
+                    img.onerror = () => {
+                        layer.hidden = true;
+                        document.body.classList.remove("has-store-wallpaper");
+                    };
+                } else {
+                    layer.hidden = true;
+                    img.removeAttribute("src");
+                    document.body.classList.remove("has-store-wallpaper");
+                }
+            }, () => {});
+
             // Bind Entertainment independently so it remains reachable even if the app catalog has an issue.
             setupEntertainmentNavigation();
+
             startEntertainmentListener();
             // Load the admin-managed Firestore library and external public catalogs
             // independently so an outage in either source does not block the other.
