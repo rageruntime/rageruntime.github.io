@@ -2682,13 +2682,14 @@ img, video, iframe { max-width: 100%; }
 }
 
 /* Sharp 90-Degree Corners for Top Search Bar & Dropdown on Product Pages */
-.fe-site-header .fe-top-search,
-.fe-site-header .fe-top-search *,
-.fe-top-search,
-.fe-top-search input,
-.fe-top-search-results,
-.fe-top-search-item,
-.fe-top-search-item img {
+.fe-rg-topbar .fe-rg-search,
+.fe-rg-topbar .fe-rg-search *,
+.fe-rg-search,
+.fe-rg-search input,
+.fe-rg-search-results,
+.fe-rg-search-item,
+.fe-rg-search-item img {
   border-radius: 0 !important;
 }
+
 
