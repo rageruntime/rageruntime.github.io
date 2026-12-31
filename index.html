@@ -4634,6 +4634,34 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
 .fe-skel-card:nth-child(3n), .fe-skel-marquee:nth-child(3n) { animation-delay: 0.44s; }
 .fe-skel-card:nth-child(4n) { animation-delay: 0.66s; }
 
+/* Smooth Fade-In When Real Cards Replace Skeletons */
+@keyframes feRealCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.apps-grid .app-card,
+.fe-ent-card-grid .fe-ent-card,
+.fe-marquee-card,
+.ae-steam-slide,
+.fe-top-hero-banner:not([hidden]) {
+  animation: feRealCardFadeIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Subtle Wave Stagger Across Columns */
+.apps-grid .app-card:nth-child(6n+2), .fe-ent-card-grid .fe-ent-card:nth-child(6n+2) { animation-delay: 0.04s; }
+.apps-grid .app-card:nth-child(6n+3), .fe-ent-card-grid .fe-ent-card:nth-child(6n+3) { animation-delay: 0.08s; }
+.apps-grid .app-card:nth-child(6n+4), .fe-ent-card-grid .fe-ent-card:nth-child(6n+4) { animation-delay: 0.12s; }
+.apps-grid .app-card:nth-child(6n+5), .fe-ent-card-grid .fe-ent-card:nth-child(6n+5) { animation-delay: 0.16s; }
+.apps-grid .app-card:nth-child(6n+6), .fe-ent-card-grid .fe-ent-card:nth-child(6n+6) { animation-delay: 0.20s; }
+
+
 @media (max-width: 850px) {
   .fe-skel-hero { grid-template-columns: 1fr; min-height: 280px; }
   .fe-skel-hero-side { display: none; }
@@ -5113,13 +5141,21 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
           </button>
 
-          <div class="ae-carousel-viewport" id="entCarouselViewport" aria-live="polite">
+                    <div class="ae-carousel-viewport" id="entCarouselViewport" aria-live="polite">
             <div class="ae-carousel-track" id="entCarouselTrack">
-              <div class="ae-featured-empty" style="padding:36px;text-align:center;width:100%;">
-                Loading featured entertainment...
+              <div class="fe-skel-hero" aria-hidden="true">
+                <div></div>
+                <div class="fe-skel-hero-side">
+                  <div class="fe-skel-line lg"></div>
+                  <div class="fe-skel-line sm"></div>
+                  <div class="fe-skel-hero-thumbs"><div></div><div></div><div></div><div></div></div>
+                  <div class="fe-skel-line md"></div>
+                  <div class="fe-skel-line sm" style="margin-top:auto;"></div>
+                </div>
               </div>
             </div>
           </div>
+
 
           <button type="button" class="ae-stage-arrow next" id="entFeaturedNext" aria-label="Next entertainment item" hidden>
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
@@ -5147,7 +5183,21 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
         <span class="fe-ent-category-indicator"><i class="fa-solid fa-layer-group"></i> <span id="entertainmentCategoryCount">0 titles</span></span>
       </div>
       <div id="entertainmentStatus" class="fe-ent-status" role="status" aria-live="polite">Connecting to the RAGE entertainment library…</div>
-      <div class="fe-ent-card-grid" id="entertainmentGrid" aria-live="polite"></div>
+            <div class="fe-ent-card-grid" id="entertainmentGrid" aria-live="polite">
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+      </div>
+
     </section>
     <span id="appCount" class="fe-visually-hidden">0+</span>
     
@@ -5778,9 +5828,11 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
         let activeGlobalEntertainmentQuery = "";
         let entertainmentSpotlightId = "";
         let entertainmentSpotlightMediaKey = "";
+                let entertainmentLoaded = false;
         let entertainmentLoadError = null;
         let unsubscribeEntertainment = null;
         let unsubscribeWatchEntertainment = null;
+
 
         const WISHLIST_CACHE_PREFIX = "fistengine-wishlist-v1-";
         let wishlistToastTimer = null;
@@ -10559,12 +10611,20 @@ card.dataset.size = String(app.size || "");
                 grid.innerHTML = '<div class="fe-ent-empty"><i class="fa-solid fa-triangle-exclamation"></i><strong>Could not load entertainment</strong><span>The Apps store is still available. Check the browser console for the Firestore error.</span></div>';
                 return;
             }
-            status.classList.remove("is-error"); status.classList.remove("is-loading");
+                        status.classList.remove("is-error");
+            if (!entertainmentItems.length && !entertainmentLoaded) {
+                status.classList.add("is-loading");
+                status.textContent = "Loading entertainment titles…";
+                grid.innerHTML = Array(12).fill('<div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>').join("");
+                return;
+            }
+            status.classList.remove("is-loading");
             if (!entertainmentItems.length) {
                 status.textContent = "Your entertainment library is connected and waiting for its first title.";
                 grid.innerHTML = '<div class="fe-ent-empty"><i class="fa-solid fa-clapperboard"></i><strong>No titles published yet</strong><span>Titles added in the RAGE Entertainment Control Panel will appear here automatically.</span></div>';
                 return;
             }
+
             if (!visible.length) {
                 status.textContent = query ? `No ${meta.title.toLowerCase()} titles match “${query}”. Search checks titles, descriptions and admin-added tags.` : `No titles have been added to ${meta.title.toLowerCase()} yet.`;
                 grid.innerHTML = `<div class="fe-ent-empty"><i class="fa-solid ${meta.icon}"></i><strong>${query ? "No matching titles" : `No ${meta.title} yet`}</strong><span>${query ? "Try another title, genre, language or search tag." : "Add titles to this category from the RAGE Entertainment Control Panel."}</span></div>`;
@@ -10761,12 +10821,14 @@ renderTopHeroBanner();
             return [...list].sort((a, b) => (b.sortOrder - a.sortOrder) || (Number(b.featured) - Number(a.featured)) || (Number(b.recommended) - Number(a.recommended)) || String(a.title).localeCompare(String(b.title)));
         }
 
-                function startEntertainmentListener() {
+                        function startEntertainmentListener() {
             fetchStaticCatalog().then(catalog => {
                 if (!catalog) return;
+                entertainmentLoaded = true;
                 if (Array.isArray(catalog.entertainment)) {
                     entertainmentLoadError = null;
                     downloadEntertainmentItems = sortEntertainmentList(
+
                         catalog.entertainment.map(d => ({ ...d, isWatchEntertainment: false }))
                     );
                     if (entertainmentSectionType === "download") {
@@ -10791,9 +10853,11 @@ renderTopHeroBanner();
             if (unsubscribeEntertainment) unsubscribeEntertainment();
             if (unsubscribeWatchEntertainment) unsubscribeWatchEntertainment();
 
-            unsubscribeEntertainment = onSnapshot(collection(db, "entertainment"), snapshot => {
+                        unsubscribeEntertainment = onSnapshot(collection(db, "entertainment"), snapshot => {
+                entertainmentLoaded = true;
                 entertainmentLoadError = null;
                 downloadEntertainmentItems = sortEntertainmentList(snapshot.docs.map(d => normalizeEntDoc(d, false)));
+
                 if (entertainmentSectionType === "download") {
                     entertainmentItems = downloadEntertainmentItems;
                     renderEntertainmentCatalog();
