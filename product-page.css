@@ -2346,9 +2346,11 @@ img, video, iframe { max-width: 100%; }
 .ae-product-page.is-ent-layout .ae-product-main {
   width: min(1320px, calc(100% - 64px));
   grid-template-columns: minmax(0, 1.38fr) minmax(300px, 0.82fr);
-  gap: clamp(28px, 4vw, 56px);
-  padding-top: 24px;
+  column-gap: clamp(28px, 4vw, 56px);
+  row-gap: 6px;
+  padding-top: 14px;
 }
+
 
 /* Remove the giant enclosing card & let children place directly into the main grid */
 .ae-product-page.is-ent-layout .fe-mm-main-col {
@@ -2361,7 +2363,8 @@ img, video, iframe { max-width: 100%; }
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin: 0 0 12px !important;
+  margin: 0 0 4px !important;
+
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.35px;
@@ -2625,11 +2628,12 @@ img, video, iframe { max-width: 100%; }
 }
 
 .fe-rg-store-banner.epic .fe-rg-sb-icon {
-  border-radius: 7px;
-  background: #12161f;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1f242d;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
+
 
 
 .fe-rg-sb-right {
@@ -2665,14 +2669,22 @@ img, video, iframe { max-width: 100%; }
   }
 }
 
-/* Dim Background Image on Downloads & Watch Pages for Better Text Readability */
+/* Balanced Dim Background Image on Downloads & Watch Pages */
 .ae-product-page.is-ent-layout .ae-product-background img {
-  opacity: 0.22;
-  filter: blur(2.5px) brightness(0.75) saturate(1.05);
+  opacity: 0.36;
+  filter: blur(1.5px) brightness(0.92) saturate(1.1);
 }
 
 .ae-product-page.is-ent-layout .ae-product-background-shade {
   background:
-    linear-gradient(180deg, rgba(6, 10, 19, 0.58) 0%, rgba(6, 10, 19, 0.82) 45%, rgba(6, 10, 19, 0.96) 100%),
-    linear-gradient(90deg, rgba(6, 10, 19, 0.65) 0%, rgba(6, 10, 19, 0.38) 55%, rgba(6, 10, 19, 0.62) 100%);
+    linear-gradient(180deg, rgba(7, 11, 20, 0.34) 0%, rgba(7, 11, 20, 0.66) 52%, rgba(7, 11, 20, 0.92) 100%),
+    linear-gradient(90deg, rgba(7, 11, 20, 0.45) 0%, rgba(7, 11, 20, 0.16) 55%, rgba(7, 11, 20, 0.42) 100%);
+}
+
+/* Sharp Edges for Top Search Bar & Dropdown on Product Pages */
+.ae-product-page .fe-top-search,
+.ae-product-page .fe-top-search input,
+.ae-product-page .fe-top-search-results,
+.ae-product-page .fe-top-search-item {
+  border-radius: 0 !important;
 }
