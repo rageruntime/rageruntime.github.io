@@ -2577,45 +2577,61 @@ img, video, iframe { max-width: 100%; }
     position: static !important;
   }
 
-  /* Dissolve sidebar wrapper on mobile so Search moves to the very top */
-  .ae-product-page.is-ent-layout .fe-mm-sidebar {
+    /* Dissolve sidebar & search widget wrappers on mobile so Search docks into the top navbar */
+  .ae-product-page.is-ent-layout .fe-mm-sidebar,
+  .ae-product-page.is-ent-layout .fe-mm-widget:first-child,
+  .ae-product-page.is-ent-layout .fe-mm-widget:has(.fe-mm-search-form) {
     display: contents !important;
   }
 
-  /* Place Search Bar at the very top (above breadcrumb & title) */
-  .ae-product-page.is-ent-layout .fe-mm-widget:first-child {
-    order: -2 !important;
-    position: relative !important;
-    width: 100% !important;
-    margin: 0 0 14px !important;
-    padding: 0 0 14px !important;
-    border-top: 0 !important;
-    border-bottom: 1px solid rgba(156, 181, 213, 0.18) !important;
-  }
-
   .ae-product-page.is-ent-layout .fe-mm-widget:first-child .fe-mm-widget-title,
-  .ae-product-page.is-ent-layout .fe-mm-widget:first-child .fe-mm-search-hint {
+  .ae-product-page.is-ent-layout .fe-mm-widget:first-child .fe-mm-search-hint,
+  .ae-product-page.is-ent-layout .fe-mm-widget:has(.fe-mm-search-form) .fe-mm-widget-title,
+  .ae-product-page.is-ent-layout .fe-mm-widget:has(.fe-mm-search-form) .fe-mm-search-hint {
     display: none !important;
   }
 
+  /* Dock Search Bar right inside the Top Sticky Header next to RAGE Logo */
   .ae-product-page.is-ent-layout .fe-mm-search-form {
-    height: 42px !important;
-    border-radius: 6px !important;
-    border-color: rgba(108, 231, 220, 0.35) !important;
-    background: rgba(8, 14, 26, 0.92) !important;
+    position: fixed !important;
+    top: 8px !important;
+    left: 112px !important;
+    right: 12px !important;
+    z-index: 35 !important;
+    height: 38px !important;
+    border-radius: 0 !important;
+    border: 1px solid rgba(158, 196, 235, 0.28) !important;
+    background: rgba(9, 17, 30, 0.96) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
   }
 
   .ae-product-page.is-ent-layout .fe-mm-search-form input {
-    height: 42px !important;
-    font-size: 13px !important;
+    height: 38px !important;
+    font-size: 12px !important;
   }
 
-  /* Keep About, Follow RAGE & You May Also Like at the bottom */
-  .ae-product-page.is-ent-layout .fe-mm-widget:not(:first-child) {
+  /* Floating Dropdown Results Directly Below the Top Navbar */
+  .ae-product-page.is-ent-layout .fe-mm-search-results:not([hidden]) {
+    position: fixed !important;
+    top: 54px !important;
+    left: 10px !important;
+    right: 10px !important;
+    z-index: 9999 !important;
+    margin: 0 !important;
+    max-height: 70vh !important;
+    border-radius: 0 !important;
+    border: 1px solid #486b8f !important;
+    background: #0d1524 !important;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.9) !important;
+  }
+
+  /* Keep About, Follow RAGE & You May Also Like cleanly at the bottom */
+  .ae-product-page.is-ent-layout .fe-mm-widget:not(:first-child):not(:has(.fe-mm-search-form)) {
     order: 10 !important;
     width: 100% !important;
     position: static !important;
   }
+
 
 
   .ae-product-page.is-ent-layout .rage-ent-breadcrumb {
