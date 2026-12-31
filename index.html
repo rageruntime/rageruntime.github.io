@@ -4535,7 +4535,113 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
   background-color: rgba(9, 14, 24, 0.96) !important;
 }
 </style>
+
+<style id="fe-playstore-skeleton-shimmer">
+@keyframes feSkeletonPulse {
+  0%, 100% {
+    opacity: 0.35;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    border-color: rgba(108, 231, 220, 0.1);
+  }
+  50% {
+    opacity: 0.95;
+    box-shadow: 0 14px 34px rgba(108, 231, 220, 0.14), inset 0 0 28px rgba(108, 231, 220, 0.08);
+    border-color: rgba(108, 231, 220, 0.34);
+  }
+}
+
+@keyframes feSkeletonSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.fe-skel-card,
+.fe-skel-hero,
+.fe-skel-marquee {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, #162135 0%, #0d1422 100%);
+  border: 1px solid rgba(108, 231, 220, 0.14);
+  animation: feSkeletonPulse 1.75s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.fe-skel-card::after,
+.fe-skel-hero::after,
+.fe-skel-marquee::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(108, 231, 220, 0.11) 50%, transparent 100%);
+  animation: feSkeletonSweep 1.85s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Featured & Recommended Skeleton Stage */
+.fe-skel-hero {
+  width: 100%;
+  min-height: 465px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) 370px;
+}
+.fe-skel-hero-side {
+  padding: 20px 18px;
+  background: #0b1420;
+  border-left: 1px solid rgba(102, 192, 244, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fe-skel-hero-thumbs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 6px 0;
+}
+.fe-skel-hero-thumbs div {
+  aspect-ratio: 16 / 9;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Marquee Skeleton Strip */
+.fe-skel-marquee {
+  flex: 0 0 235px;
+  width: 235px;
+  height: 184px;
+}
+
+/* 6-Column Portrait Card Skeletons */
+.fe-skel-card {
+  aspect-ratio: 3 / 4.2;
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.fe-skel-line {
+  height: 12px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.fe-skel-line.lg { height: 22px; width: 72%; }
+.fe-skel-line.md { width: 82%; }
+.fe-skel-line.sm { width: 52%; height: 10px; }
+
+/* Stagger pulse wave across cards */
+.fe-skel-card:nth-child(2n), .fe-skel-marquee:nth-child(2n) { animation-delay: 0.22s; }
+.fe-skel-card:nth-child(3n), .fe-skel-marquee:nth-child(3n) { animation-delay: 0.44s; }
+.fe-skel-card:nth-child(4n) { animation-delay: 0.66s; }
+
+@media (max-width: 850px) {
+  .fe-skel-hero { grid-template-columns: 1fr; min-height: 280px; }
+  .fe-skel-hero-side { display: none; }
+  .fe-skel-marquee { flex: 0 0 185px; width: 185px; height: 152px; }
+}
+</style>
 </head>
+
 
 
 <body>
@@ -5061,13 +5167,21 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
           <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
         </button>
 
-        <div class="ae-carousel-viewport" id="aeCarouselViewport" aria-live="polite">
+                <div class="ae-carousel-viewport" id="aeCarouselViewport" aria-live="polite">
           <div class="ae-carousel-track" id="aeCarouselTrack">
-            <div class="ae-featured-empty" style="padding:36px;text-align:center;width:100%;">
-              Loading featured products...
+            <div class="fe-skel-hero" aria-hidden="true">
+              <div></div>
+              <div class="fe-skel-hero-side">
+                <div class="fe-skel-line lg"></div>
+                <div class="fe-skel-line sm"></div>
+                <div class="fe-skel-hero-thumbs"><div></div><div></div><div></div><div></div></div>
+                <div class="fe-skel-line md"></div>
+                <div class="fe-skel-line sm" style="margin-top:auto;"></div>
+              </div>
             </div>
           </div>
         </div>
+
 
         <button type="button" class="ae-stage-arrow next" id="aeFeaturedNext" aria-label="Next featured item" hidden>
           <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
@@ -5110,9 +5224,12 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
           <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feStoreMarqueePrev" aria-label="Scroll store items left">
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
           </button>
-          <div class="fe-marquee-viewport" id="feStoreMarqueeViewport">
-            <div class="fe-marquee-track" id="feStoreMarqueeTrack"></div>
+                    <div class="fe-marquee-viewport" id="feStoreMarqueeViewport">
+            <div class="fe-marquee-track" id="feStoreMarqueeTrack">
+              <div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div>
+            </div>
           </div>
+
           <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feStoreMarqueeNext" aria-label="Scroll store items right">
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
           </button>
@@ -5129,9 +5246,12 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
           <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feEntMarqueePrev" aria-label="Scroll entertainment items left">
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
           </button>
-          <div class="fe-marquee-viewport" id="feEntMarqueeViewport">
-            <div class="fe-marquee-track" id="feEntMarqueeTrack"></div>
+                    <div class="fe-marquee-viewport" id="feEntMarqueeViewport">
+            <div class="fe-marquee-track" id="feEntMarqueeTrack">
+              <div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div>
+            </div>
           </div>
+
           <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feEntMarqueeNext" aria-label="Scroll entertainment items right">
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
           </button>
@@ -5146,7 +5266,21 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
       <div class="section-header"><div class="section-title"><h2>For You</h2><p>Explore the latest additions to the RAGE library.</p></div><a href="#explore" class="view-all">View all <i class="fa-solid fa-arrow-right"></i></a></div>
       <div class="catalog-toolbar"><div class="catalog-tabs"><button type="button" class="category selected" data-catalog-view="for-you">For You</button><button type="button" class="category" data-catalog-view="games">Games</button><button type="button" class="category" data-catalog-view="apps">Apps</button><button type="button" class="category" data-catalog-view="pc-software">PC Software</button><button type="button" class="category" data-catalog-view="latest">Latest</button></div><span class="catalog-note">THE RAGE CATALOG</span></div>
       <div id="autoCatalogStatus" class="auto-catalog-status" role="status" aria-live="polite">Loading products from the RAGE library…</div>
-      <div class="apps-grid" id="gamesGrid"><div class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i><span>Loading games, apps and software...</span></div></div>
+            <div class="apps-grid" id="gamesGrid">
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+        <div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>
+      </div>
+
     </section>
 
         <section class="store-discovery-panel" id="storeDiscoveryPanel" aria-label="Explore RAGE">
@@ -6175,21 +6309,11 @@ document.getElementById("bannerSignUpBtn")?.addEventListener("click", () => open
             }
 
 
-            /* Loading state */
+                        /* Keep glowing skeleton cards visible while loading */
+            if (!gamesGrid.querySelector(".fe-skel-card")) {
+                gamesGrid.innerHTML = Array(12).fill('<div class="fe-skel-card"><div class="fe-skel-line md"></div><div class="fe-skel-line sm"></div></div>').join("");
+            }
 
-            gamesGrid.innerHTML = `
-
-                <div class="loading-state">
-
-                    <i class="fa-solid fa-spinner fa-spin"></i>
-
-                    <span>
-                        Loading apps & games...
-                    </span>
-
-                </div>
-
-            `;
 
 
             try {
