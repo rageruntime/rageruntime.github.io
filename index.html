@@ -11386,6 +11386,7 @@ html, body {
   }
 }
 
+/* Attached directly to .search-wrapper inside the sticky header — stays 100% locked to search bar */
 .fe-steam-dd {
   position: absolute !important;
   top: calc(100% + 6px) !important;
@@ -11400,6 +11401,26 @@ html, body {
   color: #dbe7f5;
   font-family: Inter, system-ui, sans-serif;
 }
+
+@media (max-width: 850px) {
+  .fe-steam-dd {
+    position: fixed !important;
+    top: 62px !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+  .fe-steam-dd-row {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .fe-steam-dd-row img {
+    width: 76px;
+    height: 42px;
+  }
+}
+
 
 .fe-steam-dd[hidden] { display: none !important; }
 .fe-steam-dd-head {
