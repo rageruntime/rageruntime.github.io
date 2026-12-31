@@ -52,24 +52,24 @@
         <div class="fe-rg-top-card">
           <img class="fe-rg-poster" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxyCx5jlJa_QuGL15KrfB-eZSxoYtxCk5LuwQt2GORog&amp;s" alt="MovieBox" loading="eager" data-fb="../logo.png" onerror="this.src=this.dataset.fb">
           <div class="fe-rg-title-wrap">
-            <div class="fe-rg-kicker"><span class="fe-rg-kicker-dot"></span> RAGE STORE <span aria-hidden="true">/</span> PC Software</div>
+            <div class="fe-rg-kicker"><span class="fe-rg-kicker-dot"></span> RAGE STORE <span aria-hidden="true">/</span> Apps</div>
             <h1>MovieBox</h1>
-            <div class="fe-rg-dev">Developed by Moviebox LLC</div>
+            <div class="fe-rg-dev">Developed by Movie Box LLC</div>
           </div>
         </div>
         <div class="fe-rg-pills">
           
           
-          <span class="fe-rg-pill"><i class="fa-solid fa-desktop"></i> PC Software</span>
-          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 4.8 / 5</span>
+          <span class="fe-rg-pill"><i class="fa-solid fa-desktop"></i> Apps</span>
+          <span class="fe-rg-pill rate"><i class="fa-solid fa-star"></i> 4.5 / 5</span>
           <span class="fe-rg-pill"><i class="fa-solid fa-layer-group"></i> Apps</span>
           <span class="fe-rg-pill verified"><i class="fa-solid fa-circle-check"></i> RAGE Verified</span>
           
         </div>
         <p class="fe-rg-summary-short">Explore full details, previews, and download options on RAGE.</p>
-        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Platform</span><strong>PC Software</strong></div><div class="fe-rg-spec-box"><span>Compatibility</span><strong>PC</strong></div></div>
+        <div class="fe-rg-specs-mini"><div class="fe-rg-spec-box"><span>Platform</span><strong>Apps</strong></div><div class="fe-rg-spec-box"><span>Compatibility</span><strong>Android</strong></div></div>
         <div class="fe-rg-actions" id="feDownloadsContainer">
-          <a class="details-download" href="https://movieboxapks.app/app/MovieBox.exe" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download MovieBox</a>
+          <a class="details-download" href="https://movieboxapks.app/app/MovieBox_v4.0.02.0828.03_latest.apk" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-download"></i> Download MovieBox</a>
           
           
         </div>
@@ -88,7 +88,7 @@
         </div>
         <span>OFFICIAL LISTING INFO</span>
       </div>
-      <div class="fe-rg-facts-grid"><div class="fe-rg-fact"><span>Developer</span><strong>Moviebox LLC</strong></div><div class="fe-rg-fact"><span>Category</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Content Type</span><strong>PC Software</strong></div><div class="fe-rg-fact"><span>Platform / Device</span><strong>PC Software</strong></div><div class="fe-rg-fact"><span>Compatibility</span><strong>PC</strong></div><div class="fe-rg-fact"><span>Rating</span><strong>4.8 / 5</strong></div><div class="fe-rg-fact"><span>RAGE Collection</span><strong>Popular Apps</strong></div><div class="fe-rg-fact"><span>Listing Status</span><strong>RAGE Verified</strong></div></div>
+      <div class="fe-rg-facts-grid"><div class="fe-rg-fact"><span>Developer</span><strong>Movie Box LLC</strong></div><div class="fe-rg-fact"><span>Category</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Content Type</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Platform / Device</span><strong>Apps</strong></div><div class="fe-rg-fact"><span>Compatibility</span><strong>Android</strong></div><div class="fe-rg-fact"><span>Rating</span><strong>4.5 / 5</strong></div><div class="fe-rg-fact"><span>RAGE Collection</span><strong>Popular Apps</strong></div><div class="fe-rg-fact"><span>Listing Status</span><strong>RAGE Verified</strong></div></div>
     </section>
 
     <div class="fe-rg-lower-grid">
@@ -100,7 +100,7 @@
           </div>
           <p class="fe-rg-body-copy">Explore full details, previews, and download options on RAGE.</p>
           
-          <div class="details-tags" style="margin-top:18px;"><span>movie box</span><span>movies</span><span>anime</span><span>films</span></div>
+          <div class="details-tags" style="margin-top:18px;"><span>movie box android</span><span>movie box</span><span>moviebox</span><span>watch</span><span>movies</span></div>
         </section>
 
               </div>
@@ -321,7 +321,7 @@ function scrollShots(dir) {
 (async function initStoreCatalogWidgets() {
   const currentSlug = "products/moviebox.html";
   const currentCat = "apps";
-  const currentTags = new Set(["movie box","movies","anime","films"]);
+  const currentTags = new Set(["movie box android","movie box","moviebox","watch","movies"]);
   const widget = document.getElementById("feRelatedWidget");
   const listEl = document.getElementById("feRelatedList");
   const navWrap = document.getElementById("feNavSearchWrap");
@@ -476,7 +476,7 @@ function scrollShots(dir) {
         });
         if (currentCat && String(p.category || "").toLowerCase() === currentCat) score += 2;
         const candidateType = String(p.contentType || "").toLowerCase();
-        if (candidateType && candidateType === String("PC Software").toLowerCase()) score += 1;
+        if (candidateType && candidateType === String("Apps").toLowerCase()) score += 1;
         return { item: p, score };
       })
       .filter(x => x.score > 0)
