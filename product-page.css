@@ -2591,19 +2591,25 @@ img, video, iframe { max-width: 100%; }
     display: none !important;
   }
 
+    /* Release stacking context on main so fixed search bar sits ABOVE the top navbar */
+  .ae-product-page.is-ent-layout .ae-product-main {
+    z-index: auto !important;
+  }
+
   /* Dock Search Bar right inside the Top Sticky Header next to RAGE Logo */
   .ae-product-page.is-ent-layout .fe-mm-search-form {
     position: fixed !important;
     top: 8px !important;
     left: 112px !important;
     right: 12px !important;
-    z-index: 35 !important;
+    z-index: 120 !important;
     height: 38px !important;
     border-radius: 0 !important;
     border: 1px solid rgba(158, 196, 235, 0.28) !important;
     background: rgba(9, 17, 30, 0.96) !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45) !important;
   }
+
 
   .ae-product-page.is-ent-layout .fe-mm-search-form input {
     height: 38px !important;
