@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T11:36:57.228Z",
+  "updatedAt": "2026-12-31T11:44:18.362Z",
   "apps": [
     {
       "id": "WjFBbCYFIKlxPoBwQXFs",
@@ -629,35 +629,23 @@
     {
       "id": "BaHzeqpLgdc6T1n6pnSR",
       "recommendedRequirements": "OS: Android 10+ / iOS 15.0+\nProcessor: Helio G90 / Snapdragon 660 / Apple A11 or higher\nMemory: 4 GB – 8 GB RAM\nStorage: 5 GB+ free space\nPerformance: 40–60 FPS",
-      "screenshots": [
-        "https://play-lh.googleusercontent.com/pcsb/AEecphbop9h_nvNXcb829pnlgQ02_apO7kk3g5XAnORbuoh-hd_LCBwFB5r6C1N9E4uy3tET-IFnFLPXaszQDKsjW6W0-OFtPyM=w1052-h592-rw",
-        "https://play-lh.googleusercontent.com/Z4AUXxFP-W3jFkLf9QWQ6dxR2b9Zs0ibe42zOgicdT71s5xzxzDlOfpcD3LBloZCwoLXnWNlAcEv-fl58Kk6dA=w526-h296-rw",
-        "https://play-lh.googleusercontent.com/SmpG1e5G30JAF5FOn8IQW6J4tWc73XwXjSWom7GM6Wx2FBr9TNgrQuO6MtnltGu0UrzibUmz8ikn3wJqwUciDw=w526-h296-rw"
-      ],
-      "epicUrl": "",
-      "updatedAt": {
+      "featured": false,
+      "ageRating": "Teen (13+)",
+      "franchise": "PUBG",
+      "createdAt": {
         "type": "firestore/timestamp/1.0",
-        "seconds": 1798717013,
-        "nanoseconds": 21000000
+        "seconds": 1794871069,
+        "nanoseconds": 924000000
       },
       "downloads": "Android 8.0+",
-      "apk": "https://f.gbcass.com/PUBGMOBILE_Global_4.7.0_Flash-uawebsite82DFB986.apk",
-      "minimumRequirements": "OS: Android 5.1+ / iOS 13.0+\nProcessor: Entry-level Quad-Core / equivalent\nMemory: 2 GB RAM\nStorage: 1 GB free space (Android) / 2 GB (iOS)\nPerformance: 25–30 FPS",
-      "ageRating": "",
-      "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsjqTWP_eoxtOYxyW8KZMkhXPdcMQHRfo3nKhgfypxm1LO-yuLQ_KPjpk&s=10",
-      "releaseDate": "",
-      "category": "Games",
-      "size": "0.98 GB",
-      "name": "PUBG MOBILE FLASH",
-      "featured": false,
-      "steamUrl": "",
-      "topHeroBanner": false,
-      "developer": "Krafton, Inc.",
-      "storyline": "Set in the official PUBG Universe, PUBG Mobile Flash drops you straight into the deadly survival tournament known as the Battlegrounds.\nIn 1965, a brutal Soviet military occupation and subsequent rebellion left the isolated island of Erangel in ruins. Only one young boy survived the devastation: Sergei Kalimnick. Decades later in 1994, driven by the dark legacy of underground survival tapes and armed with Tythonic Industries' experimental Blue Zone technology, Kalimnick turned Erangel into the ultimate proving ground.\n\nNow, 100 contenders parachute onto the abandoned island with nothing. Scavenge weapons, gear, and vehicles across war-torn towns and military bases while outrunning the lethal shrinking Blue Zone—because in the Battlegrounds, only the last one standing wins.",
-      "detailsBackground": "https://cdn-www.bluestacks.com/bs-images/PUBG-Mobile-FLASH-vs-PUBG-Mobile-%E2%80%93-Which-Is-Better-and-Is-It-Worth-It.webp",
-      "version": "4.7.0",
+      "videos": [
+        "https://appexiodev.github.io/database/Everything you need to know about PUBG MOBILE FLASH!.mp4"
+      ],
+      "description": "PUBG MOBILE FLASH is an official, lightweight version of PUBG MOBILE launched worldwide on November 13, 2026. Co-developed by Lightspeed Studios and Krafton, it delivers the core Battle Royale experience with a smaller file size, reduced system demands, and full cross-play with the main app.\n\nKey Features\n\n• Small Download Size: Starts at under 0.96 GB on Android and under 2 GB (approx. 1.75–2 GB) on iOS.\n• Pre-installed Core Gameplay: The classic Erangel map and Classic Battle Royale mode come pre-installed so you can jump straight into a match without extra downloads.\n• On-Demand Resources: Additional maps, modes, events, and high-res assets can be downloaded selectively whenever you choose.\n• Device Accessibility: Optimized for entry-level and mid-range smartphones, supporting devices with as little as 2 GB of RAM.\n• Account Continuity: Log in with your existing PUBG MOBILE account to keep your skins, inventory, progress, friends list, and match history.\n• Cross-Play: Seamlessly play and team up with friends using the standard PUBG MOBILE app.\n• Simplified Lobby: Features a cleaner, lighter lobby design and smart outfit displays that minimize local storage usage.\n• Security: Uses the same BANPAN anti-cheat and real-time security systems as the main game.",
+      "gameEngine": "Unreal Engine 4",
       "verified": true,
-      "publisher": "",
+      "minimumRequirements": "OS: Android 5.1+ / iOS 13.0+\nProcessor: Entry-level Quad-Core / equivalent\nMemory: 2 GB RAM\nStorage: 1 GB free space (Android) / 2 GB (iOS)\nPerformance: 25–30 FPS",
+      "version": "4.7.0",
       "tags": [
         "pubg",
         "pubg flash",
@@ -670,25 +658,37 @@
         "pubg android",
         "pubg flash android"
       ],
-      "videos": [
-        "https://appexiodev.github.io/database/Everything you need to know about PUBG MOBILE FLASH!.mp4"
-      ],
-      "homepage": "",
-      "franchise": "",
-      "gameModes": "",
-      "gameEngine": "",
-      "createdAt": {
+      "category": "Games",
+      "updatedAt": {
         "type": "firestore/timestamp/1.0",
-        "seconds": 1794871069,
-        "nanoseconds": 924000000
+        "seconds": 1798717454,
+        "nanoseconds": 832000000
       },
-      "homepageSection": "popular",
-      "contentType": "Games",
       "igdbId": "",
       "whatsNew": "-Light Weight version of PUBG MOBILE\n-Same lobby for PUBG MOBILE and FLASH\n-Improved Experience for Lower Devices\n-Improved Graphics",
-      "rating": 4.7,
-      "description": "PUBG MOBILE FLASH is an official, lightweight version of PUBG MOBILE launched worldwide on November 13, 2026. Co-developed by Lightspeed Studios and Krafton, it delivers the core Battle Royale experience with a smaller file size, reduced system demands, and full cross-play with the main app.\n\nKey Features\n\n• Small Download Size: Starts at under 0.96 GB on Android and under 2 GB (approx. 1.75–2 GB) on iOS.\n• Pre-installed Core Gameplay: The classic Erangel map and Classic Battle Royale mode come pre-installed so you can jump straight into a match without extra downloads.\n• On-Demand Resources: Additional maps, modes, events, and high-res assets can be downloaded selectively whenever you choose.\n• Device Accessibility: Optimized for entry-level and mid-range smartphones, supporting devices with as little as 2 GB of RAM.\n• Account Continuity: Log in with your existing PUBG MOBILE account to keep your skins, inventory, progress, friends list, and match history.\n• Cross-Play: Seamlessly play and team up with friends using the standard PUBG MOBILE app.\n• Simplified Lobby: Features a cleaner, lighter lobby design and smart outfit displays that minimize local storage usage.\n• Security: Uses the same BANPAN anti-cheat and real-time security systems as the main game.",
+      "steamUrl": "",
+      "name": "PUBG MOBILE FLASH",
+      "contentType": "Games",
+      "developer": "Krafton, Inc.",
+      "homepage": "https://www.pubgmobile.com/en/flash/",
+      "size": "0.98 GB",
       "android": "Android",
+      "epicUrl": "",
+      "storyline": "Set in the official PUBG Universe, PUBG Mobile Flash drops you straight into the deadly survival tournament known as the Battlegrounds.\nIn 1965, a brutal Soviet military occupation and subsequent rebellion left the isolated island of Erangel in ruins. Only one young boy survived the devastation: Sergei Kalimnick. Decades later in 1994, driven by the dark legacy of underground survival tapes and armed with Tythonic Industries' experimental Blue Zone technology, Kalimnick turned Erangel into the ultimate proving ground.\n\nNow, 100 contenders parachute onto the abandoned island with nothing. Scavenge weapons, gear, and vehicles across war-torn towns and military bases while outrunning the lethal shrinking Blue Zone—because in the Battlegrounds, only the last one standing wins.",
+      "apk": "https://f.gbcass.com/PUBGMOBILE_Global_4.7.0_Flash-uawebsite82DFB986.apk",
+      "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsjqTWP_eoxtOYxyW8KZMkhXPdcMQHRfo3nKhgfypxm1LO-yuLQ_KPjpk&s=10",
+      "rating": 4.7,
+      "gameModes": "Multiplayer",
+      "homepageSection": "popular",
+      "topHeroBanner": false,
+      "releaseDate": "November 13, 2026",
+      "screenshots": [
+        "https://play-lh.googleusercontent.com/pcsb/AEecphbop9h_nvNXcb829pnlgQ02_apO7kk3g5XAnORbuoh-hd_LCBwFB5r6C1N9E4uy3tET-IFnFLPXaszQDKsjW6W0-OFtPyM=w1052-h592-rw",
+        "https://play-lh.googleusercontent.com/Z4AUXxFP-W3jFkLf9QWQ6dxR2b9Zs0ibe42zOgicdT71s5xzxzDlOfpcD3LBloZCwoLXnWNlAcEv-fl58Kk6dA=w526-h296-rw",
+        "https://play-lh.googleusercontent.com/SmpG1e5G30JAF5FOn8IQW6J4tWc73XwXjSWom7GM6Wx2FBr9TNgrQuO6MtnltGu0UrzibUmz8ikn3wJqwUciDw=w526-h296-rw"
+      ],
+      "detailsBackground": "https://cdn-www.bluestacks.com/bs-images/PUBG-Mobile-FLASH-vs-PUBG-Mobile-%E2%80%93-Which-Is-Better-and-Is-It-Worth-It.webp",
+      "publisher": "RAGE",
       "collectionType": "apps",
       "staticUrl": "products/pubg-mobile-flash.html"
     },
