@@ -11247,6 +11247,12 @@ renderTopHeroBanner();
 </style>
 
 <style>
+.store-nav-wrap,
+.fe-steam-search-host,
+.fe-steam-dd {
+  overflow-anchor: none !important;
+}
+
 .fe-steam-search-host {
   position: relative !important;
   display: flex !important;
@@ -11262,6 +11268,7 @@ renderTopHeroBanner();
   box-shadow: none !important;
   overflow: visible !important;
 }
+
 .fe-steam-search-host:focus-within {
   background: rgba(14, 22, 36, .98) !important;
   border-color: rgba(108, 231, 220, .6) !important;
@@ -11368,14 +11375,17 @@ renderTopHeroBanner();
     if (!input || input.dataset.feSteamBound) return;
     input.dataset.feSteamBound = "1";
 
-    const host = input.parentElement;
+        const labelBox = input.parentElement;
+    const host = input.closest(".search-wrapper") || labelBox;
     if (!host) return;
-    host.classList.add("fe-steam-search-host");
+    if (labelBox) labelBox.classList.add("fe-steam-search-host");
+    host.style.position = "relative";
 
     const dd = document.createElement("div");
     dd.className = "fe-steam-dd";
     dd.hidden = true;
     host.appendChild(dd);
+
 
     let timer = null;
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
@@ -11423,14 +11433,24 @@ renderTopHeroBanner();
         `</div>`;
     }
 
-    input.addEventListener("input", () => {
+        input.addEventListener("input", () => {
+      const keepY = window.scrollY;
       clearTimeout(timer);
       const q = input.value.trim().toLowerCase();
-      if (!q) { dd.hidden = true; return; }
+      if (!q) {
+        dd.hidden = true;
+        return;
+      }
       dd.hidden = false;
       dd.innerHTML = `<div class="fe-steam-dd-head"><span class="fe-steam-dd-spin"><i class="fa-solid fa-circle-notch fa-spin"></i> Searching store...</span></div>`;
-      timer = setTimeout(() => renderResults(q), 180);
+      if (Math.abs(window.scrollY - keepY) > 2) window.scrollTo(0, keepY);
+      timer = setTimeout(() => {
+        const yBeforeRender = window.scrollY;
+        renderResults(q);
+        if (Math.abs(window.scrollY - yBeforeRender) > 2) window.scrollTo(0, yBeforeRender);
+      }, 180);
     });
+
 
     input.addEventListener("focus", () => {
       if (input.value.trim()) { dd.hidden = false; renderResults(input.value.trim().toLowerCase()); }
