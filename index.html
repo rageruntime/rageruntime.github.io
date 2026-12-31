@@ -11424,16 +11424,25 @@ renderTopHeroBanner();
     dd.hidden = true;
     document.body.appendChild(dd);
 
-    function positionDropdown() {
+        function positionDropdown() {
       if (dd.hidden) return;
       const rect = host.getBoundingClientRect();
+      if (rect.width === 0 || rect.bottom <= 0) {
+        dd.style.visibility = "hidden";
+        return;
+      }
+      dd.style.visibility = "visible";
       dd.style.top = `${Math.round(rect.bottom + 6)}px`;
       dd.style.left = `${Math.round(rect.left)}px`;
       dd.style.width = `${Math.round(rect.width)}px`;
     }
 
-    window.addEventListener("scroll", positionDropdown, { passive: true });
-    window.addEventListener("resize", positionDropdown, { passive: true });
+    // Keep dropdown glued pixel-for-pixel under the sticky search bar on every frame while open
+    (function trackDropdownPosition() {
+      if (!dd.hidden) positionDropdown();
+      requestAnimationFrame(trackDropdownPosition);
+    })();
+
 
     let timer = null;
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
