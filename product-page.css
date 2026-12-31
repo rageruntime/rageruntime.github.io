@@ -2681,10 +2681,14 @@ img, video, iframe { max-width: 100%; }
     linear-gradient(90deg, rgba(7, 11, 20, 0.45) 0%, rgba(7, 11, 20, 0.16) 55%, rgba(7, 11, 20, 0.42) 100%);
 }
 
-/* Sharp Edges for Top Search Bar & Dropdown on Product Pages */
-.ae-product-page .fe-top-search,
-.ae-product-page .fe-top-search input,
-.ae-product-page .fe-top-search-results,
-.ae-product-page .fe-top-search-item {
+/* Sharp 90-Degree Corners for Top Search Bar & Dropdown on Product Pages */
+.fe-site-header .fe-top-search,
+.fe-site-header .fe-top-search *,
+.fe-top-search,
+.fe-top-search input,
+.fe-top-search-results,
+.fe-top-search-item,
+.fe-top-search-item img {
   border-radius: 0 !important;
 }
+
