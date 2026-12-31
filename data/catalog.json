@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T10:20:13.810Z",
+  "updatedAt": "2026-12-31T10:24:02.880Z",
   "apps": [
     {
       "id": "WjFBbCYFIKlxPoBwQXFs",
@@ -9504,8 +9504,39 @@
     },
     {
       "id": "5A0nJoGRXeEGIgagIWD4",
-      "backgroundUrl": "https://assets-in.bmscdn.com/discovery-catalog/events/et00455480-ymqyxzemwm-landscape.jpg",
+      "quality": "720p . 1.29 GB",
+      "episodeCount": 0,
+      "cast": "Shah Rukh Khan, Suhana Khan, Deepika Padukone, Anil Kapoor, Jackie Shroff, Kareena Kapoor Khan, Abhishek Bachchan, Rani Mukerji, Jaideep Ahlawat, Raghav Juyal, Abhay Verma, Arshad Warsi",
       "title": "King",
+      "createdAt": {
+        "type": "firestore/timestamp/1.0",
+        "seconds": 1798229035,
+        "nanoseconds": 926000000
+      },
+      "imdbId": "tt28228084",
+      "language": "Hindi",
+      "screenshots": [
+        "https://image.tmdb.org/t/p/w780/tInyP783MTHruydmJMSo7mfag1U.jpg",
+        "https://image.tmdb.org/t/p/w780/rgfZlNvLS3aDN5h30X6QqYggkDx.jpg",
+        "https://image.tmdb.org/t/p/w780/7Jb2BipPiZ2wdfXlIfWYVVY4fRe.jpg",
+        "https://image.tmdb.org/t/p/w780/yTyJQ9bSl9hq2QFd9vpOtzi5H7r.jpg",
+        "https://image.tmdb.org/t/p/w780/8ryrJNAQhzlmT5zYn49FlZ5q8iD.jpg",
+        "https://image.tmdb.org/t/p/w780/fpuW1P1myNIM4uRfyfgS8JEfLbi.jpg",
+        "https://image.tmdb.org/t/p/w780/4XwP2LfaO8Nk00yXqhVeEZOixBP.jpg",
+        "https://image.tmdb.org/t/p/w780/JiyZHUJ3svc7hz8JZYvHXfp5Yy.jpg",
+        "https://image.tmdb.org/t/p/w780/legcPRSOLsbDDQjppNYy7akOazM.jpg",
+        "https://image.tmdb.org/t/p/w780/dbyFp8tGiPzeNzJWJQ0gKastIY8.jpg"
+      ],
+      "sortOrder": 0,
+      "category": "movies",
+      "seasonCount": 0,
+      "topHeroBanner": true,
+      "backgroundUrl": "https://assets-in.bmscdn.com/discovery-catalog/events/et00455480-ymqyxzemwm-landscape.jpg",
+      "updatedAt": {
+        "type": "firestore/timestamp/1.0",
+        "seconds": 1798712639,
+        "nanoseconds": 105000000
+      },
       "tags": [
         "Action",
         "Thriller",
@@ -9529,68 +9560,37 @@
         "किंग",
         "anime"
       ],
-      "desktopOnlyDownload": true,
-      "createdAt": {
-        "type": "firestore/timestamp/1.0",
-        "seconds": 1798229035,
-        "nanoseconds": 926000000
-      },
       "recommended": false,
+      "badge": "",
+      "country": "India",
       "coverUrl": "https://image.tmdb.org/t/p/w500/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
-      "cast": "Shah Rukh Khan, Suhana Khan, Deepika Padukone, Anil Kapoor, Jackie Shroff, Kareena Kapoor Khan, Abhishek Bachchan, Rani Mukerji, Jaideep Ahlawat, Raghav Juyal, Abhay Verma, Arshad Warsi",
-      "quality": "720p . 1.29 GB",
+      "status": "Released",
+      "desktopOnlyDownload": true,
+      "tagline": "In the world of KING, everyone has a game to play!",
       "featured": true,
-      "videos": [],
-      "description": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
-      "downloadUrl": "https://pixeldrain.dev/api/file/yssnX64j?download",
-      "trailerUrl": "https://www.youtube.com/watch?v=6AEju7_sZxg",
-      "seasonCount": 0,
-      "year": "2026",
       "rating": "7.2 / 10",
-      "episodeCount": 0,
-      "language": "Hindi",
+      "videos": [],
+      "downloadUrl": "https://pixeldrain.dev/api/file/yssnX64j?download",
+      "runtime": "197 min",
       "downloadLinks": [
         {
-          "url": "https://hubcloud.mov/box/7q9b88qeysak7kk",
-          "label": "480p (830 MB)"
+          "label": "480p (830 MB)",
+          "url": "https://hubcloud.mov/box/7q9b88qeysak7kk"
         },
         {
-          "url": "https://hubcloud.mov/box/fojlmrp0j3y7rtk",
-          "label": "1080p HEVC (3 GB)"
+          "label": "1080p HEVC (3 GB)",
+          "url": "https://hubcloud.mov/box/fojlmrp0j3y7rtk"
         },
         {
           "label": "1080p UHQ 4k (28 GB)",
           "url": "https://hubcloud.mov/box/pxdgyy3uhq6cwia"
         }
       ],
-      "country": "India",
-      "category": "movies",
-      "updatedAt": {
-        "type": "firestore/timestamp/1.0",
-        "seconds": 1798578052,
-        "nanoseconds": 582000000
-      },
-      "topHeroBanner": true,
-      "badge": "",
-      "sortOrder": 0,
-      "tagline": "In the world of KING, everyone has a game to play!",
-      "status": "Released",
-      "showEpisodes": false,
-      "screenshots": [
-        "https://image.tmdb.org/t/p/w780/tInyP783MTHruydmJMSo7mfag1U.jpg",
-        "https://image.tmdb.org/t/p/w780/rgfZlNvLS3aDN5h30X6QqYggkDx.jpg",
-        "https://image.tmdb.org/t/p/w780/7Jb2BipPiZ2wdfXlIfWYVVY4fRe.jpg",
-        "https://image.tmdb.org/t/p/w780/yTyJQ9bSl9hq2QFd9vpOtzi5H7r.jpg",
-        "https://image.tmdb.org/t/p/w780/8ryrJNAQhzlmT5zYn49FlZ5q8iD.jpg",
-        "https://image.tmdb.org/t/p/w780/fpuW1P1myNIM4uRfyfgS8JEfLbi.jpg",
-        "https://image.tmdb.org/t/p/w780/4XwP2LfaO8Nk00yXqhVeEZOixBP.jpg",
-        "https://image.tmdb.org/t/p/w780/JiyZHUJ3svc7hz8JZYvHXfp5Yy.jpg",
-        "https://image.tmdb.org/t/p/w780/legcPRSOLsbDDQjppNYy7akOazM.jpg",
-        "https://image.tmdb.org/t/p/w780/dbyFp8tGiPzeNzJWJQ0gKastIY8.jpg"
-      ],
-      "runtime": "197 min",
-      "imdbId": "tt28228084",
+      "year": "2026",
       "tmdbId": "1145110",
+      "description": "Mentor and disciple embark on a perilous journey, pushing their survival skills to the limit against overwhelming odds and unforgiving environments.",
+      "trailerUrl": "https://www.youtube.com/watch?v=6AEju7_sZxg",
+      "showEpisodes": false,
       "collectionType": "entertainment",
       "staticUrl": "download/king.html"
     },
