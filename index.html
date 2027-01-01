@@ -3604,6 +3604,10 @@ html {
 .fe-marquee-kicker.ent {
   color: #a4d007;
 }
+.fe-marquee-kicker.watch {
+  color: #a995ff;
+}
+
 .fe-marquee-count {
   color: #8f98a0;
   font-size: 10px;
@@ -5355,30 +5359,48 @@ header, nav, .topbar, .header, .fe-got-backdrop, .modal-backdrop {
         </div>
       </div>
 
-      <!-- Row 2: All Entertainment Items (Right -> Left) -->
+            <!-- Row 2: Download Entertainment Stream (Right -> Left) -->
       <div class="fe-marquee-block">
         <div class="fe-marquee-head">
-          <span class="fe-marquee-kicker ent"><i class="fa-solid fa-clapperboard"></i> ENTERTAINMENT STREAM</span>
-          <span class="fe-marquee-count" id="feEntMarqueeCount">All Entertainment Titles</span>
+          <span class="fe-marquee-kicker ent"><i class="fa-solid fa-download"></i> DOWNLOAD ENTERTAINMENT STREAM</span>
+          <span class="fe-marquee-count" id="feDownloadEntMarqueeCount">Download Titles</span>
         </div>
         <div class="fe-marquee-stage">
-          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feEntMarqueePrev" aria-label="Scroll entertainment items left">
+          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feDownloadEntMarqueePrev" aria-label="Scroll download entertainment left">
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
           </button>
-                    <div class="fe-marquee-viewport" id="feEntMarqueeViewport">
-            <div class="fe-marquee-track" id="feEntMarqueeTrack">
+          <div class="fe-marquee-viewport" id="feDownloadEntMarqueeViewport">
+            <div class="fe-marquee-track" id="feDownloadEntMarqueeTrack">
               <div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div>
             </div>
           </div>
+          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feDownloadEntMarqueeNext" aria-label="Scroll download entertainment right">
+            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
+          </button>
+        </div>
+      </div>
 
-          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feEntMarqueeNext" aria-label="Scroll entertainment items right">
+      <!-- Row 3: Watch Entertainment Stream (Left -> Right) -->
+      <div class="fe-marquee-block">
+        <div class="fe-marquee-head">
+          <span class="fe-marquee-kicker watch"><i class="fa-solid fa-play"></i> WATCH ENTERTAINMENT STREAM</span>
+          <span class="fe-marquee-count" id="feWatchEntMarqueeCount">Watch Titles</span>
+        </div>
+        <div class="fe-marquee-stage">
+          <button type="button" class="ae-stage-arrow prev fe-marquee-arrow" id="feWatchEntMarqueePrev" aria-label="Scroll watch entertainment left">
+            <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M20 2 L4 20 L20 38 L23 34.5 L10.5 20 L23 5.5 Z"/></svg>
+          </button>
+          <div class="fe-marquee-viewport" id="feWatchEntMarqueeViewport">
+            <div class="fe-marquee-track" id="feWatchEntMarqueeTrack">
+              <div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div><div class="fe-skel-marquee"></div>
+            </div>
+          </div>
+          <button type="button" class="ae-stage-arrow next fe-marquee-arrow" id="feWatchEntMarqueeNext" aria-label="Scroll watch entertainment right">
             <svg viewBox="0 0 24 40" aria-hidden="true"><path d="M4 2 L20 20 L4 38 L1 34.5 L13.5 20 L1 5.5 Z"/></svg>
           </button>
         </div>
       </div>
     </section>
-
-
 
 
     <section class="section" id="games">
@@ -9097,7 +9119,8 @@ card.dataset.size = String(app.size || "");
             return String(app?.detailsBackground || app?.screenshots?.[0] || app?.icon || "logo.png").trim() || "logo.png";
         }
           
-                                const feMarqueeControllers = { store: null, ent: null };
+                                        const feMarqueeControllers = { store: null, downloadEnt: null, watchEnt: null };
+
 
         function buildMarqueeCard(item, isEntertainment = false) {
             const product = isEntertainment ? entertainmentAsProduct(item) : item;
@@ -9336,7 +9359,7 @@ card.dataset.size = String(app.size || "");
             state.rafId = requestAnimationFrame(step);
         }
 
-        function refreshDualMarquees() {
+                function refreshDualMarquees() {
             const storeAll = (Array.isArray(manualCatalogApps) ? manualCatalogApps : []).filter(item => !item.external);
             initContinuousMarquee("store", {
                 trackId: "feStoreMarqueeTrack",
@@ -9349,22 +9372,35 @@ card.dataset.size = String(app.size || "");
                 isEntertainment: false
             });
 
-                        const combinedEnt = sortEntertainmentList([
-                ...(Array.isArray(downloadEntertainmentItems) ? downloadEntertainmentItems : []),
-                ...(Array.isArray(watchEntertainmentItems) ? watchEntertainmentItems : [])
-            ]);
-            initContinuousMarquee("ent", {
-                trackId: "feEntMarqueeTrack",
-                prevId: "feEntMarqueePrev",
-                nextId: "feEntMarqueeNext",
-                countId: "feEntMarqueeCount",
-                items: combinedEnt,
+            const downloadList = sortEntertainmentList(
+                Array.isArray(downloadEntertainmentItems) ? downloadEntertainmentItems : []
+            );
+            initContinuousMarquee("downloadEnt", {
+                trackId: "feDownloadEntMarqueeTrack",
+                prevId: "feDownloadEntMarqueePrev",
+                nextId: "feDownloadEntMarqueeNext",
+                countId: "feDownloadEntMarqueeCount",
+                items: downloadList,
                 direction: "rtl",
                 speed: 42,
                 isEntertainment: true
             });
 
+            const watchList = sortEntertainmentList(
+                Array.isArray(watchEntertainmentItems) ? watchEntertainmentItems : []
+            );
+            initContinuousMarquee("watchEnt", {
+                trackId: "feWatchEntMarqueeTrack",
+                prevId: "feWatchEntMarqueePrev",
+                nextId: "feWatchEntMarqueeNext",
+                countId: "feWatchEntMarqueeCount",
+                items: watchList,
+                direction: "ltr",
+                speed: 42,
+                isEntertainment: true
+            });
         }
+
 
         (function startTopHeroBreathingZoom() {
             let phase = 0;
