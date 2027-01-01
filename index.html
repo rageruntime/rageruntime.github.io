@@ -10942,14 +10942,21 @@ renderTopHeroBanner();
         ====================================================== */
 
                 function startFistEngine() {
-            // Load Admin-Controlled Full Page Wallpaper
-            onSnapshot(doc(db, "site_settings", "storefront"), snap => {
+                        // Load Admin-Controlled Full Page Wallpaper (Separate PC & Mobile Responsive)
+            const mobileMq = window.matchMedia("(max-width: 768px)");
+            let cachedPcWall = "";
+            let cachedMobileWall = "";
+
+            function applyResponsiveWallpaper() {
                 const layer = document.getElementById("feIndexWallpaperLayer");
                 const img = document.getElementById("feIndexWallpaperImg");
-                const url = String(snap.data()?.wallpaperUrl || "").trim();
                 if (!layer || !img) return;
-                if (url) {
-                    img.src = url;
+                const activeUrl = mobileMq.matches
+                    ? (cachedMobileWall || cachedPcWall)
+                    : cachedPcWall;
+
+                if (activeUrl) {
+                    if (img.getAttribute("src") !== activeUrl) img.src = activeUrl;
                     img.onload = () => {
                         layer.hidden = false;
                         document.body.classList.add("has-store-wallpaper");
@@ -10963,7 +10970,17 @@ renderTopHeroBanner();
                     img.removeAttribute("src");
                     document.body.classList.remove("has-store-wallpaper");
                 }
+            }
+
+            mobileMq.addEventListener("change", applyResponsiveWallpaper);
+
+            onSnapshot(doc(db, "site_settings", "storefront"), snap => {
+                const data = snap.data() || {};
+                cachedPcWall = String(data.wallpaperUrl || "").trim();
+                cachedMobileWall = String(data.mobileWallpaperUrl || "").trim();
+                applyResponsiveWallpaper();
             }, () => {});
+
 
             // Bind Entertainment independently so it remains reachable even if the app catalog has an issue.
             setupEntertainmentNavigation();
