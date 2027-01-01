@@ -9301,8 +9301,27 @@ card.dataset.size = String(app.size || "");
                         }, 600);
                     });
 
+                                        // Two-Finger Touchpad Horizontal Swipe (PC / Laptop)
+                    viewport.addEventListener("wheel", (e) => {
+                        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 1) return;
+                        e.preventDefault();
+                        const ctrl = feMarqueeControllers[key];
+                        const loopW = getLoopWidth();
+                        if (!ctrl || loopW <= 0) return;
+                        ctrl.paused = true;
+                        ctrl.x = normalizeX(ctrl.x - e.deltaX, loopW);
+                        track.style.transform = `translate3d(${ctrl.x.toFixed(2)}px, 0, 0)`;
+                        clearTimeout(ctrl.resumeTimer);
+                        ctrl.resumeTimer = setTimeout(() => {
+                            if (feMarqueeControllers[key] && !feMarqueeControllers[key].isDragging) {
+                                feMarqueeControllers[key].paused = false;
+                            }
+                        }, 700);
+                    }, { passive: false });
+
                     // Block accidental click when user swiped/dragged
                     viewport.addEventListener("click", (e) => {
+
                         const ctrl = feMarqueeControllers[key];
                         if (ctrl && ctrl.movedDistance > 8) {
                             e.preventDefault();
