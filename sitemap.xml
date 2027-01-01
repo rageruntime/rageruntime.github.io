@@ -1036,11 +1036,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rageruntime.github.io/download/jumanji-open-world.html</loc>
-    <lastmod>2027-01-01</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://rageruntime.github.io/download/dune-part-two.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
@@ -1707,6 +1702,16 @@
   </url>
   <url>
     <loc>https://rageruntime.github.io/download/x2-x-men-2.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rageruntime.github.io/watch/jumanji-open-world.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rageruntime.github.io/watch/jumanji-open-world.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.8</priority>
   </url>
