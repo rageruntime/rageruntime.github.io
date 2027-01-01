@@ -3620,7 +3620,18 @@ html {
 .fe-marquee-viewport {
   width: 100%;
   overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
 }
+.fe-marquee-viewport.is-dragging {
+  cursor: grabbing;
+}
+.fe-marquee-viewport.is-dragging .fe-marquee-card {
+  pointer-events: none;
+}
+
 .fe-marquee-track {
   display: flex;
   align-items: stretch;
@@ -9131,9 +9142,10 @@ card.dataset.size = String(app.size || "");
             return card;
         }
 
-        function initContinuousMarquee(key, config) {
+                function initContinuousMarquee(key, config) {
             const track = document.getElementById(config.trackId);
             const stage = track?.closest(".fe-marquee-stage");
+            const viewport = stage?.querySelector(".fe-marquee-viewport");
             const prevBtn = document.getElementById(config.prevId);
             const nextBtn = document.getElementById(config.nextId);
             const countEl = document.getElementById(config.countId);
@@ -9165,12 +9177,24 @@ card.dataset.size = String(app.size || "");
             const state = {
                 x: 0,
                 paused: false,
+                isDragging: false,
+                movedDistance: 0,
+                startX: 0,
+                startOffset: 0,
+                resumeTimer: null,
                 rafId: null,
                 lastTime: performance.now(),
                 initialized: false
             };
 
             const getLoopWidth = () => track.scrollWidth / repeatTimes;
+
+            const normalizeX = (val, loopW) => {
+                if (!loopW || loopW <= 0) return val;
+                while (val > 0) val -= loopW;
+                while (val <= -loopW) val += loopW;
+                return val;
+            };
 
             function step(now) {
                 const dt = Math.min((now - state.lastTime) / 1000, 0.1);
@@ -9182,15 +9206,9 @@ card.dataset.size = String(app.size || "");
                         state.x = config.direction === "ltr" ? -loopW : 0;
                         state.initialized = true;
                     }
-                    if (!state.paused && !document.hidden && !document.body.classList.contains("details-open")) {
+                    if (!state.paused && !state.isDragging && !document.hidden && !document.body.classList.contains("details-open")) {
                         const delta = config.speed * dt;
-                        state.x += config.direction === "ltr" ? delta : -delta;
-
-                        if (config.direction === "ltr" && state.x >= 0) {
-                            state.x -= loopW;
-                        } else if (config.direction === "rtl" && state.x <= -loopW) {
-                            state.x += loopW;
-                        }
+                        state.x = normalizeX(state.x + (config.direction === "ltr" ? delta : -delta), loopW);
                         track.style.transform = `translate3d(${state.x.toFixed(2)}px, 0, 0)`;
                     }
                 }
@@ -9198,20 +9216,101 @@ card.dataset.size = String(app.size || "");
             }
 
             const nudge = (deltaPx) => {
+                const ctrl = feMarqueeControllers[key];
                 const loopW = getLoopWidth();
-                if (loopW <= 0) return;
-                state.x += deltaPx;
-                while (state.x > 0) state.x -= loopW;
-                while (state.x <= -loopW) state.x += loopW;
-                track.style.transform = `translate3d(${state.x.toFixed(2)}px, 0, 0)`;
+                if (!ctrl || loopW <= 0) return;
+                ctrl.x = normalizeX(ctrl.x + deltaPx, loopW);
+                track.style.transform = `translate3d(${ctrl.x.toFixed(2)}px, 0, 0)`;
             };
 
             if (!stage.dataset.marqueeBound) {
                 stage.dataset.marqueeBound = "true";
                 stage.addEventListener("mouseenter", () => { if (feMarqueeControllers[key]) feMarqueeControllers[key].paused = true; });
-                stage.addEventListener("mouseleave", () => { if (feMarqueeControllers[key]) feMarqueeControllers[key].paused = false; });
+                stage.addEventListener("mouseleave", () => { if (feMarqueeControllers[key] && !feMarqueeControllers[key].isDragging) feMarqueeControllers[key].paused = false; });
                 prevBtn?.addEventListener("click", () => nudge(320));
                 nextBtn?.addEventListener("click", () => nudge(-320));
+
+                if (viewport) {
+                    // Finger Touch Drag (Mobile / Tablet)
+                    viewport.addEventListener("touchstart", (e) => {
+                        const ctrl = feMarqueeControllers[key];
+                        if (!ctrl || !e.touches || !e.touches.length) return;
+                        clearTimeout(ctrl.resumeTimer);
+                        ctrl.isDragging = true;
+                        ctrl.paused = true;
+                        ctrl.movedDistance = 0;
+                        ctrl.startX = e.touches[0].clientX;
+                        ctrl.startOffset = ctrl.x;
+                        viewport.classList.add("is-dragging");
+                    }, { passive: true });
+
+                    viewport.addEventListener("touchmove", (e) => {
+                        const ctrl = feMarqueeControllers[key];
+                        if (!ctrl || !ctrl.isDragging || !e.touches || !e.touches.length) return;
+                        const dx = e.touches[0].clientX - ctrl.startX;
+                        ctrl.movedDistance = Math.max(ctrl.movedDistance, Math.abs(dx));
+                        const loopW = getLoopWidth();
+                        ctrl.x = normalizeX(ctrl.startOffset + dx, loopW);
+                        track.style.transform = `translate3d(${ctrl.x.toFixed(2)}px, 0, 0)`;
+                    }, { passive: true });
+
+                    const endTouch = () => {
+                        const ctrl = feMarqueeControllers[key];
+                        if (!ctrl || !ctrl.isDragging) return;
+                        ctrl.isDragging = false;
+                        viewport.classList.remove("is-dragging");
+                        clearTimeout(ctrl.resumeTimer);
+                        ctrl.resumeTimer = setTimeout(() => {
+                            if (feMarqueeControllers[key]) feMarqueeControllers[key].paused = false;
+                        }, 850);
+                    };
+                    viewport.addEventListener("touchend", endTouch, { passive: true });
+                    viewport.addEventListener("touchcancel", endTouch, { passive: true });
+
+                    // Mouse Drag (Desktop)
+                    viewport.addEventListener("mousedown", (e) => {
+                        const ctrl = feMarqueeControllers[key];
+                        if (!ctrl || e.button !== 0) return;
+                        clearTimeout(ctrl.resumeTimer);
+                        ctrl.isDragging = true;
+                        ctrl.paused = true;
+                        ctrl.movedDistance = 0;
+                        ctrl.startX = e.clientX;
+                        ctrl.startOffset = ctrl.x;
+                        viewport.classList.add("is-dragging");
+                    });
+
+                    window.addEventListener("mousemove", (e) => {
+                        const ctrl = feMarqueeControllers[key];
+                        if (!ctrl || !ctrl.isDragging) return;
+                        const dx = e.clientX - ctrl.startX;
+                        ctrl.movedDistance = Math.max(ctrl.movedDistance, Math.abs(dx));
+                        const loopW = getLoopWidth();
+                        ctrl.x = normalizeX(ctrl.startOffset + dx, loopW);
+                        track.style.transform = `translate3d(${ctrl.x.toFixed(2)}px, 0, 0)`;
+                    });
+
+                    window.addEventListener("mouseup", () => {
+                        const ctrl = feMarqueeControllers[key];
+                        if (!ctrl || !ctrl.isDragging) return;
+                        ctrl.isDragging = false;
+                        viewport.classList.remove("is-dragging");
+                        clearTimeout(ctrl.resumeTimer);
+                        ctrl.resumeTimer = setTimeout(() => {
+                            if (feMarqueeControllers[key]) feMarqueeControllers[key].paused = false;
+                        }, 600);
+                    });
+
+                    // Block accidental click when user swiped/dragged
+                    viewport.addEventListener("click", (e) => {
+                        const ctrl = feMarqueeControllers[key];
+                        if (ctrl && ctrl.movedDistance > 8) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            ctrl.movedDistance = 0;
+                        }
+                    }, true);
+                }
             }
 
             feMarqueeControllers[key] = state;
