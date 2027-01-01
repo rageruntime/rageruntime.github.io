@@ -1501,22 +1501,26 @@ Manage all applications published on AppExio.
 
 </section>
 
-<!-- INDEX PAGE FULL BACKGROUND WALLPAPER (STEAM SEASONAL STYLE) -->
-<section class="panel" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px;border-color:rgba(108,231,220,0.28);">
-  <div style="flex:1 1 300px;">
+<!-- INDEX PAGE FULL BACKGROUND WALLPAPER (PC & MOBILE SEPARATE) -->
+<section class="panel" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:20px;border-color:rgba(108,231,220,0.28);">
+  <div style="flex:1 1 280px;">
     <strong style="font-size:12px;color:#6ce7dc;display:block;margin-bottom:6px;">
-      <i class="fa-solid fa-panorama"></i> Storefront Full-Page Wallpaper (Down of Nav to Footer on index.html)
+      <i class="fa-solid fa-desktop"></i> PC / Desktop Storefront Wallpaper (index.html)
     </strong>
-    <input id="storeBgUrlInput" type="url" placeholder="Paste wallpaper image URL (e.g. https://...winter-sale-bg.jpg) or leave empty to remove" style="height:38px;">
+    <input id="storeBgUrlInput" type="url" placeholder="Paste PC landscape wallpaper URL (e.g. https://...winter-pc.jpg)" style="height:38px;">
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;">
-    <span id="storeBgStatus" style="font-size:11px;color:#9299a8;align-self:center;margin-right:4px;"></span>
-    <button type="button" class="btn btn-primary" id="saveStoreBgBtn" style="height:38px;">Save Wallpaper</button>
-    <button type="button" class="btn btn-secondary" id="clearStoreBgBtn" style="height:38px;">Clear</button>
+  <div style="flex:1 1 280px;">
+    <strong style="font-size:12px;color:#66c0f4;display:block;margin-bottom:6px;">
+      <i class="fa-solid fa-mobile-screen"></i> Phone / Mobile Storefront Wallpaper (Optional)
+    </strong>
+    <input id="storeMobileBgUrlInput" type="url" placeholder="Paste vertical phone wallpaper URL (e.g. https://...winter-mobile.jpg)" style="height:38px;">
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <span id="storeBgStatus" style="font-size:11px;color:#9299a8;margin-right:4px;"></span>
+    <button type="button" class="btn btn-primary" id="saveStoreBgBtn" style="height:38px;">Save Wallpapers</button>
+    <button type="button" class="btn btn-secondary" id="clearStoreBgBtn" style="height:38px;">Clear Both</button>
   </div>
 </section>
-
-
 
 
 
@@ -4922,9 +4926,10 @@ document.getElementById("ghUpdateCatalogBtn")?.addEventListener("click", async (
     }
 });
 
-// Storefront Full-Page Wallpaper Control (index.html)
+// Storefront Full-Page Wallpaper Control (PC + Mobile Separate for index.html)
 (async function initStorefrontWallpaperControl() {
     const input = document.getElementById("storeBgUrlInput");
+    const mobileInput = document.getElementById("storeMobileBgUrlInput");
     const saveBtn = document.getElementById("saveStoreBgBtn");
     const clearBtn = document.getElementById("clearStoreBgBtn");
     const status = document.getElementById("storeBgStatus");
@@ -4933,36 +4938,45 @@ document.getElementById("ghUpdateCatalogBtn")?.addEventListener("click", async (
     const settingsRef = doc(db, "site_settings", "storefront");
     try {
         const snap = await getDoc(settingsRef);
-        if (snap.exists() && snap.data()?.wallpaperUrl) {
-            input.value = snap.data().wallpaperUrl;
-            status.textContent = "Active on index.html";
+        if (snap.exists()) {
+            const data = snap.data() || {};
+            if (data.wallpaperUrl) input.value = data.wallpaperUrl;
+            if (mobileInput && data.mobileWallpaperUrl) mobileInput.value = data.mobileWallpaperUrl;
+            if (data.wallpaperUrl || data.mobileWallpaperUrl) status.textContent = "Active on index.html";
         }
     } catch (err) {
         console.warn("Could not load storefront wallpaper setting:", err);
     }
 
-    async function saveWallpaper(url) {
+    async function saveWallpapers(pcUrl, mobUrl) {
         saveBtn.disabled = true;
         status.textContent = "Saving...";
         try {
-            await setDoc(settingsRef, { wallpaperUrl: url, updatedAt: Date.now() }, { merge: true });
-            status.textContent = url ? "Wallpaper updated live!" : "Wallpaper cleared.";
-            showToast(url ? "✓ Index background wallpaper saved!" : "✓ Index background wallpaper removed.");
+            await setDoc(settingsRef, {
+                wallpaperUrl: pcUrl,
+                mobileWallpaperUrl: mobUrl,
+                updatedAt: Date.now()
+            }, { merge: true });
+            const hasAny = Boolean(pcUrl || mobUrl);
+            status.textContent = hasAny ? "Wallpapers updated live!" : "Wallpapers cleared.";
+            showToast(hasAny ? "✓ PC & Mobile index wallpapers saved!" : "✓ Index wallpapers removed.");
         } catch (err) {
             console.error(err);
             status.textContent = "Save failed";
-            showToast("Failed to save wallpaper: " + err.message);
+            showToast("Failed to save wallpapers: " + err.message);
         } finally {
             saveBtn.disabled = false;
         }
     }
 
-    saveBtn.addEventListener("click", () => saveWallpaper(input.value.trim()));
+    saveBtn.addEventListener("click", () => saveWallpapers(input.value.trim(), mobileInput ? mobileInput.value.trim() : ""));
     clearBtn?.addEventListener("click", () => {
         input.value = "";
-        saveWallpaper("");
+        if (mobileInput) mobileInput.value = "";
+        saveWallpapers("", "");
     });
 })();
+
 
 
 
