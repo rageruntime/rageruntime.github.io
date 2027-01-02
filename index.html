@@ -9254,7 +9254,7 @@ card.dataset.size = String(app.size || "");
                 nextBtn?.addEventListener("click", () => nudge(-320));
 
                 if (viewport) {
-                    // Finger Touch Drag (Mobile / Tablet)
+                                        // Finger Touch Drag (Mobile / Tablet)
                     viewport.addEventListener("touchstart", (e) => {
                         const ctrl = feMarqueeControllers[key];
                         if (!ctrl || !e.touches || !e.touches.length) return;
@@ -9264,7 +9264,6 @@ card.dataset.size = String(app.size || "");
                         ctrl.movedDistance = 0;
                         ctrl.startX = e.touches[0].clientX;
                         ctrl.startOffset = ctrl.x;
-                        viewport.classList.add("is-dragging");
                     }, { passive: true });
 
                     viewport.addEventListener("touchmove", (e) => {
@@ -9272,6 +9271,7 @@ card.dataset.size = String(app.size || "");
                         if (!ctrl || !ctrl.isDragging || !e.touches || !e.touches.length) return;
                         const dx = e.touches[0].clientX - ctrl.startX;
                         ctrl.movedDistance = Math.max(ctrl.movedDistance, Math.abs(dx));
+                        if (ctrl.movedDistance > 6) viewport.classList.add("is-dragging");
                         const loopW = getLoopWidth();
                         ctrl.x = normalizeX(ctrl.startOffset + dx, loopW);
                         track.style.transform = `translate3d(${ctrl.x.toFixed(2)}px, 0, 0)`;
@@ -9300,7 +9300,6 @@ card.dataset.size = String(app.size || "");
                         ctrl.movedDistance = 0;
                         ctrl.startX = e.clientX;
                         ctrl.startOffset = ctrl.x;
-                        viewport.classList.add("is-dragging");
                     });
 
                     window.addEventListener("mousemove", (e) => {
@@ -9308,10 +9307,12 @@ card.dataset.size = String(app.size || "");
                         if (!ctrl || !ctrl.isDragging) return;
                         const dx = e.clientX - ctrl.startX;
                         ctrl.movedDistance = Math.max(ctrl.movedDistance, Math.abs(dx));
+                        if (ctrl.movedDistance > 6) viewport.classList.add("is-dragging");
                         const loopW = getLoopWidth();
                         ctrl.x = normalizeX(ctrl.startOffset + dx, loopW);
                         track.style.transform = `translate3d(${ctrl.x.toFixed(2)}px, 0, 0)`;
                     });
+
 
                     window.addEventListener("mouseup", () => {
                         const ctrl = feMarqueeControllers[key];
